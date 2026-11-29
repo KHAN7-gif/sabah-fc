@@ -127,7 +127,7 @@ export const referenceFixtures=[
     "away": "Sabah FC",
     "homeScore": null,
     "awayScore": null,
-    "time": "",
+    "time": "17:30",
     "venue": "Stadium Sultan Ibrahim",
     "status": "PREVIEW",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
