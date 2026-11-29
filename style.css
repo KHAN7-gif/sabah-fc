@@ -956,3 +956,13 @@ header nav[aria-label="Navigasi utama"]:not(.mobile-bottom-nav) {
 .stats-pending{display:block;max-width:115px;font-size:10px;font-weight:500;line-height:1.4;color:#f8d78a;white-space:normal}
 .stats-ranking-row:has(.stats-pending){grid-template-columns:26px 50px minmax(0,1fr) minmax(65px,100px)}
 .minutes-source{font-size:12px;color:#86dfff;text-underline-offset:3px}
+
+/* Next-match countdown (home) */
+.home-countdown{margin:14px 0 18px;text-align:center}
+.home-countdown h2{margin:6px 0 4px;font-size:20px}
+.home-countdown .muted{margin:0 0 14px;font-size:13px}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.countdown>div{background:rgba(255,255,255,.07);border:1px solid rgba(147,197,253,.16);border-radius:14px;padding:12px 4px}
+.countdown strong{display:block;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.countdown span{display:block;margin-top:6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;font-weight:700}
+footer{line-height:1.7}
