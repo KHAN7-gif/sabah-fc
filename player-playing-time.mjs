@@ -14,6 +14,7 @@ const rozacklyeRecords = [
  {date:'2026-08-24',opponent:'Star City FC',round:1,competition:'league',seconds:0,goals:0,assists:0,yellow:0,red:null}
 ];
 const shahrulnizamRecords = [
+ {date:'2026-11-28',opponent:'Selangor FC',round:8,competition:'league',seconds:600,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-11-21',opponent:'Kelantan Red Warrior FC',round:7,competition:'league',seconds:3150,goals:0,assists:0,yellow:0,red:null},
  {date:'2026-10-31',opponent:'Terengganu FC',round:6,competition:'league',seconds:5218,goals:0,assists:0,yellow:0,red:null},
  {date:'2026-10-17',opponent:'Negeri Sembilan FC',round:5,competition:'league',seconds:4706,goals:0,assists:1,yellow:0,red:null},
@@ -21,6 +22,7 @@ const shahrulnizamRecords = [
  {date:'2026-09-05',opponent:'Kuching City FC',round:3,competition:'league',seconds:0,goals:0,assists:0,yellow:0,red:null}
 ];
 const fakrulRecords = [
+ {date:'2026-11-28',opponent:'Selangor FC',round:8,competition:'league',seconds:360,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-11-21',opponent:'Kelantan Red Warrior FC',round:7,competition:'league',seconds:0,goals:0,assists:0,yellow:0,red:null},
  {date:'2026-10-31',opponent:'Terengganu FC',round:6,competition:'league',seconds:665,goals:0,assists:0,yellow:0,red:null},
  {date:'2026-10-17',opponent:'Negeri Sembilan FC',round:5,competition:'league',seconds:0,goals:0,assists:0,yellow:0,red:null},
@@ -28,6 +30,7 @@ const fakrulRecords = [
  {date:'2026-08-24',opponent:'Star City FC',round:1,competition:'league',seconds:0,goals:0,assists:0,yellow:0,red:null}
 ];
 const dominicRecords = [
+ {date:'2026-11-28',opponent:'Selangor FC',round:8,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-11-21',opponent:'Kelantan Red Warrior FC',round:7,competition:'league',seconds:4652,goals:0,assists:0,yellow:0,red:null},
  {date:'2026-10-31',opponent:'Terengganu FC',round:6,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:null},
  {date:'2026-10-17',opponent:'Negeri Sembilan FC',round:5,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:null},
@@ -37,6 +40,7 @@ const dominicRecords = [
  {date:'2026-08-24',opponent:'Star City FC',round:1,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:null}
 ];
 const juanRecords = [
+ {date:'2026-11-28',opponent:'Selangor FC',round:8,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-11-21',opponent:'Kelantan Red Warrior FC',round:7,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-10-31',opponent:'Terengganu FC',round:6,competition:'league',seconds:5218,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-10-17',opponent:'Negeri Sembilan FC',round:5,competition:'league',seconds:0,goals:0,assists:0,yellow:0,red:0},
@@ -45,6 +49,7 @@ const juanRecords = [
  {date:'2026-08-28',opponent:'Penang FC',round:2,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0}
 ];
 const daneRecords = [
+ {date:'2026-11-28',opponent:'Selangor FC',round:8,competition:'league',seconds:5040,goals:0,assists:0,yellow:1,red:0},
  {date:'2026-11-21',opponent:'Kelantan Red Warrior FC',round:7,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-10-31',opponent:'Terengganu FC',round:6,competition:'league',seconds:4617,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-09-13',opponent:'DPMM FC',round:4,competition:'league',seconds:1423,goals:0,assists:0,yellow:0,red:0},
@@ -52,6 +57,7 @@ const daneRecords = [
  {date:'2026-08-28',opponent:'Penang FC',round:2,competition:'league',seconds:3961,goals:0,assists:0,yellow:0,red:0}
 ];
 const darrenRecords = [
+ {date:'2026-11-28',opponent:'Selangor FC',round:8,competition:'league',seconds:5400,goals:0,assists:1,yellow:0,red:0},
  {date:'2026-11-21',opponent:'Kelantan Red Warrior FC',round:7,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-10-31',opponent:'Terengganu FC',round:6,competition:'league',seconds:4734,goals:0,assists:1,yellow:0,red:0},
  {date:'2026-10-17',opponent:'Negeri Sembilan FC',round:5,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0},
@@ -75,6 +81,7 @@ const dineshRecords = [
  {date:'2026-08-24',opponent:'Star City FC',round:1,competition:'league',seconds:2700,goals:0,assists:0,yellow:1,red:0}
 ];
 const joseRecords = [
+ {date:'2026-11-28',opponent:'Selangor FC',round:8,competition:'league',seconds:360,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-11-21',opponent:'Kelantan Red Warrior FC',round:7,competition:'league',seconds:5400,goals:1,assists:0,yellow:1,red:0},
  {date:'2026-10-31',opponent:'Terengganu FC',round:6,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-10-17',opponent:'Negeri Sembilan FC',round:5,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0},
@@ -83,6 +90,7 @@ const joseRecords = [
  {date:'2026-08-28',opponent:'Penang FC',round:2,competition:'league',seconds:1438,goals:0,assists:0,yellow:0,red:0}
 ];
 const shoRecords = [
+ {date:'2026-11-28',opponent:'Selangor FC',round:8,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-11-21',opponent:'Kelantan Red Warrior FC',round:7,competition:'league',seconds:3150,goals:0,assists:1,yellow:0,red:0},
  {date:'2026-10-31',opponent:'Terengganu FC',round:6,competition:'league',seconds:782,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-10-17',opponent:'Negeri Sembilan FC',round:5,competition:'league',seconds:5400,goals:0,assists:0,yellow:1,red:0},
@@ -94,6 +102,7 @@ const halimRecords = [
  {date:'2026-08-24',opponent:'Star City FC',round:1,competition:'league',seconds:4382,goals:0,assists:0,yellow:1,red:0}
 ];
 const fayadhRecords = [
+ {date:'2026-11-28',opponent:'Selangor FC',round:8,competition:'league',seconds:5400,goals:1,assists:0,yellow:0,red:0},
  {date:'2026-11-21',opponent:'Kelantan Red Warrior FC',round:7,competition:'league',seconds:747,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-10-31',opponent:'Terengganu FC',round:6,competition:'league',seconds:1665,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-10-17',opponent:'Negeri Sembilan FC',round:5,competition:'league',seconds:4569,goals:0,assists:0,yellow:0,red:0},
@@ -143,6 +152,7 @@ const hanafieRecords = [
  {date:'2026-08-24',opponent:'Star City FC',round:1,competition:'league',seconds:2700,goals:0,assists:0,yellow:0,red:0}
 ];
 const oskariRecords = [
+ {date:'2026-11-28',opponent:'Selangor FC',round:8,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-11-21',opponent:'Kelantan Red Warrior FC',round:7,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-10-31',opponent:'Terengganu FC',round:6,competition:'league',seconds:5400,goals:0,assists:0,yellow:1,red:0},
  {date:'2026-10-17',opponent:'Negeri Sembilan FC',round:5,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0},
@@ -151,6 +161,7 @@ const oskariRecords = [
  {date:'2026-08-28',opponent:'Penang FC',round:2,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0}
 ];
 const gonzaloRecords = [
+ {date:'2026-11-28',opponent:'Selangor FC',round:8,competition:'league',seconds:5400,goals:1,assists:0,yellow:0,red:0},
  {date:'2026-11-21',opponent:'Kelantan Red Warrior FC',round:7,competition:'league',seconds:3591,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-10-31',opponent:'Terengganu FC',round:6,competition:'league',seconds:5400,goals:1,assists:0,yellow:0,red:0},
  {date:'2026-10-17',opponent:'Negeri Sembilan FC',round:5,competition:'league',seconds:5400,goals:1,assists:0,yellow:0,red:0},
@@ -159,6 +170,7 @@ const gonzaloRecords = [
  {date:'2026-08-28',opponent:'Penang FC',round:2,competition:'league',seconds:3961,goals:1,assists:0,yellow:0,red:0}
 ];
 const rawilsonRecords = [
+ {date:'2026-11-28',opponent:'Selangor FC',round:8,competition:'league',seconds:4800,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-11-21',opponent:'Kelantan Red Warrior FC',round:7,competition:'league',seconds:5400,goals:0,assists:0,yellow:1,red:0},
  {date:'2026-10-17',opponent:'Negeri Sembilan FC',round:5,competition:'league',seconds:693,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-09-13',opponent:'DPMM FC',round:4,competition:'league',seconds:0,goals:0,assists:0,yellow:0,red:0},
@@ -167,6 +179,7 @@ const rawilsonRecords = [
  {date:'2026-08-24',opponent:'Star City FC',round:1,competition:'league',seconds:4719,goals:0,assists:0,yellow:0,red:0}
 ];
 const danelRecords = [
+ {date:'2026-11-28',opponent:'Selangor FC',round:8,competition:'league',seconds:5040,goals:0,assists:1,yellow:0,red:0},
  {date:'2026-11-21',opponent:'Kelantan Red Warrior FC',round:7,competition:'league',seconds:2249,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-10-31',opponent:'Terengganu FC',round:6,competition:'league',seconds:5400,goals:0,assists:0,yellow:1,red:0},
  {date:'2026-10-17',opponent:'Negeri Sembilan FC',round:5,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0},
@@ -175,6 +188,7 @@ const danelRecords = [
  {date:'2026-08-24',opponent:'Star City FC',round:1,competition:'league',seconds:5400,goals:0,assists:1,yellow:0,red:0}
 ];
 const enriqueRecords = [
+ {date:'2026-11-28',opponent:'Selangor FC',round:8,competition:'league',seconds:5400,goals:0,assists:0,yellow:0,red:0},
  {date:'2026-10-31',opponent:'Terengganu FC',round:6,competition:'league',seconds:5400,goals:1,assists:0,yellow:1},
  {date:'2026-10-17',opponent:'Negeri Sembilan FC',round:5,competition:'league',seconds:5400,goals:0,assists:0,yellow:0},
  {date:'2026-09-13',opponent:'DPMM FC',round:4,competition:'league',seconds:5400,goals:0,assists:0,yellow:0},
