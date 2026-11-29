@@ -645,7 +645,92 @@
       "homeScore": 2,
       "awayScore": 4,
       "refIndex": 7,
-      "events": [],
+      "events": [
+        {
+          "type": "goal",
+          "minute": "6′",
+          "player": "Vitor Pernambuco",
+          "team": "Selangor FC"
+        },
+        {
+          "type": "assist",
+          "minute": "6′",
+          "player": "Boumous H.",
+          "team": "Selangor FC"
+        },
+        {
+          "type": "yellow",
+          "minute": "9′",
+          "player": "Raop A.",
+          "team": "Selangor FC"
+        },
+        {
+          "type": "goal",
+          "minute": "53′",
+          "player": "Boumous H.",
+          "team": "Selangor FC"
+        },
+        {
+          "type": "assist",
+          "minute": "53′",
+          "player": "Tejan K.",
+          "team": "Selangor FC"
+        },
+        {
+          "type": "yellow",
+          "minute": "42′",
+          "player": "Ingham D.",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "goal",
+          "minute": "61′",
+          "player": "Di Renzo G.",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "assist",
+          "minute": "61′",
+          "player": "Danel F.",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "goal",
+          "minute": "71′",
+          "player": "Zulkifi F.",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "assist",
+          "minute": "71′",
+          "player": "Lok D.",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "goal",
+          "minute": "73′",
+          "player": "Cheng Q.",
+          "team": "Selangor FC"
+        },
+        {
+          "type": "assist",
+          "minute": "73′",
+          "player": "Tejan K.",
+          "team": "Selangor FC"
+        },
+        {
+          "type": "yellow",
+          "minute": "78′",
+          "player": "Izwan A.",
+          "team": "Selangor FC"
+        },
+        {
+          "type": "goal",
+          "minute": "89′",
+          "player": "Izwan A.",
+          "team": "Selangor FC"
+        }
+      ],
       "source": "Keputusan 2-4 dimaklumkan oleh pengguna. Video ulasan perlawanan dipautkan.",
       "videoUrl": "https://youtu.be/5HAWq7WukTs?si=oc1tFtlYgzkPWQIt"
     }
@@ -664,7 +749,7 @@
   ],
   "about": "Portal komuniti Sabah FC. Bukan laman rasmi kelab.",
   "schemaVersion": 1,
-  "revision": "sabah-selangor-result-20261129",
+  "revision": "sabah-selangor-events-20261129",
   "playerProfiles": {
     "2": {
       "name": "ABDUL HANAFIE BIN TOKYO ABDUL HASIM",
@@ -771,7 +856,7 @@
           "years": "1 Jan 2015 · From Lanús U20"
         }
       ],
-      "goals": 3,
+      "goals": 4,
       "assists": 0,
       "yellow": 0,
       "red": 0,
@@ -883,7 +968,7 @@
       "name": "MOHD FADZRUL DANEL BIN MOHD NIZAM",
       "position": "MID",
       "age": 27,
-      "assists": 1,
+      "assists": 2,
       "goals": 0,
       "yellow": 3,
       "red": 0,
@@ -897,7 +982,7 @@
       "name": "MOHAMMAD FAYADH BIN MOHD ZULKIFLI AMIN",
       "position": "MID",
       "age": 28,
-      "goals": 0,
+      "goals": 1,
       "assists": 3,
       "yellow": 0,
       "red": 0,
@@ -927,7 +1012,7 @@
       "age": 27,
       "goals": 2,
       "assists": 0,
-      "yellow": 1,
+      "yellow": 2,
       "red": 0,
       "nickname": "INGHAM",
       "photoUrl": "",
@@ -940,7 +1025,7 @@
       "position": "FOR",
       "age": 35,
       "goals": 1,
-      "assists": 1,
+      "assists": 2,
       "yellow": 0,
       "red": 0,
       "nickname": " LOK",
