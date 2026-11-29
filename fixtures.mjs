@@ -115,7 +115,7 @@ export const referenceFixtures=[
     "away": "Kuala Lumpur City FC",
     "homeScore": null,
     "awayScore": null,
-    "time": "",
+    "time": "17:00",
     "venue": "Stadium Likas",
     "status": "PREVIEW",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
