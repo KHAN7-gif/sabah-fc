@@ -966,3 +966,8 @@ header nav[aria-label="Navigasi utama"]:not(.mobile-bottom-nav) {
 .countdown strong{display:block;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
 .countdown span{display:block;margin-top:6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;font-weight:700}
 footer{line-height:1.7}
+
+/* Page view counter in footer */
+.visit-counter{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:18px}
+.visit-counter img{display:block;height:40px;width:auto}
+.visit-counter p{margin:0;font-size:12px;color:#94a3b8}
