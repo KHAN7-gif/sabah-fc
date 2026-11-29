@@ -732,7 +732,79 @@
         }
       ],
       "source": "Keputusan 2-4 dimaklumkan oleh pengguna. Video ulasan perlawanan dipautkan.",
-      "videoUrl": "https://youtu.be/5HAWq7WukTs?si=oc1tFtlYgzkPWQIt"
+      "videoUrl": "https://youtu.be/5HAWq7WukTs?si=oc1tFtlYgzkPWQIt",
+      "sabahMinutes": [
+        {
+          "number": "22",
+          "name": "JUAN FLERE",
+          "mins": 90
+        },
+        {
+          "number": "3",
+          "name": "RAWILSON BATUIL",
+          "mins": 80
+        },
+        {
+          "number": "23",
+          "name": "DANE JAMES INGHAM",
+          "mins": 84
+        },
+        {
+          "number": "33",
+          "name": "DOMINIC JUN JIN TAN",
+          "mins": 90
+        },
+        {
+          "number": "34",
+          "name": "ENRIQUE LOPEZ FERNANDEZ",
+          "mins": 90
+        },
+        {
+          "number": "5",
+          "name": "OSKARI JOHANNES KEKKONEN",
+          "mins": 90
+        },
+        {
+          "number": "17",
+          "name": "SHO YAMAMOTO",
+          "mins": 90
+        },
+        {
+          "number": "20",
+          "name": "MOHD FADZRUL DANEL BIN MOHD NIZAM",
+          "mins": 84
+        },
+        {
+          "number": "21",
+          "name": "MOHAMMAD FAYADH BIN MOHD ZULKIFLI AMIN",
+          "mins": 90
+        },
+        {
+          "number": "7",
+          "name": "GONZALO IGNACIO DI RENZO",
+          "mins": 90
+        },
+        {
+          "number": "28",
+          "name": "DARREN YEE DENG LOK",
+          "mins": 90
+        },
+        {
+          "number": "14",
+          "name": "JOSE ANGEL ALONSO MARTIN",
+          "mins": 6
+        },
+        {
+          "number": "72",
+          "name": "MOHD SHAHRULNIZAM ABDULLAH",
+          "mins": 10
+        },
+        {
+          "number": "70",
+          "name": "MUHAMMAD FAKRUL IMAN BIN NASZARI",
+          "mins": 6
+        }
+      ]
     }
   ],
   "teams": [
