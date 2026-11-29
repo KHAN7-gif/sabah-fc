@@ -103,7 +103,7 @@ export const referenceFixtures=[
     "away": "Melaka FC",
     "homeScore": null,
     "awayScore": null,
-    "time": "",
+    "time": "17:00",
     "venue": "Stadium Likas",
     "status": "PREVIEW",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
