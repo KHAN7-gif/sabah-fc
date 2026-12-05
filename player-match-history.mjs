@@ -39,7 +39,6 @@ export function playerMatchHistory(key, roster, matches) {
     });
     row.stats = stats;
     row.seconds = record.seconds;
-    row.minutesNote = record.minutesNote;
   }
   return rows.filter(row=>row.seconds!==0).sort((a,b)=>String(b.match.date||'').localeCompare(String(a.match.date||'')) || String(b.match.time||'').localeCompare(String(a.match.time||'')));
 }
