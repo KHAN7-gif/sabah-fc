@@ -1,3 +1,245 @@
+const melakaMatchday9Records = {
+  "JUANFLERE": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 5400,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "RAWILSONBATUIL": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 3480,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "DANEJAMESINGHAM": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 5400,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 1,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "DOMINICJUNJINTAN": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 5400,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 1,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "ENRIQUELOPEZFERNANDEZ": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 4500,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "OSKARIJOHANNESKEKKONEN": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 5400,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 1,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "SHOYAMAMOTO": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 3480,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "MOHDFADZRULDANELBINMOHDNIZAM": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 4500,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "MOHAMMADFAYADHBINMOHDZULKIFLIAMIN": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 5400,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "GONZALOIGNACIODIRENZO": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 5400,
+    "goals": 3,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "DARRENYEEDENGLOK": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 4260,
+    "goals": 0,
+    "assists": 2,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "DINESHALRAJASINGAM": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 1200,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "JOSEANGELALONSOMARTIN": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 960,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "MOHDSHAHRULNIZAMABDULLAH": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 1980,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "MUHAMMADFARHANBINROSLAN": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 960,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "MIGUELANGELGARRIDOCIFUENTES": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 1980,
+    "goals": 0,
+    "assists": 1,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "MOHAMADRAMZIMUSTAKIM": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 0,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "ABDULHANAFIEBINTOKYOABDULHASIM": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 0,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "ROZACKLYEYANAM": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 0,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  },
+  "MUHAMMADFAKRULIMANBINNASZARI": {
+    "date": "2026-12-05",
+    "opponent": "Melaka FC",
+    "round": 9,
+    "competition": "league",
+    "seconds": 0,
+    "goals": 0,
+    "assists": 0,
+    "yellow": 0,
+    "red": 0,
+    "minutesNote": "Sumber: jadual minit pemain MFL yang dibekalkan pengguna; minit dikekalkan seperti gambar."
+  }
+};
 import {faPlayingTime} from './fa-playing-time.mjs';
 const rusdiRecords = [
  {date:'2026-10-31',opponent:'Terengganu FC',round:6,competition:'league',seconds:0,goals:0,assists:0,yellow:0,red:0},
@@ -200,7 +442,8 @@ export function playingTimeRecords(player) {
  const name=String(player.name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
  const records=name==='RUSDIBINROSLAN'?rusdiRecords:name==='ROZACKLYEYANAM'?rozacklyeRecords:name==='MOHDSHAHRULNIZAMABDULLAH'?shahrulnizamRecords:name==='MUHAMMADFAKRULIMANBINNASZARI'?fakrulRecords:name==='DOMINICJUNJINTAN'?dominicRecords:name==='JUANFLERE'?juanRecords:name==='DANEJAMESINGHAM'?daneRecords:name==='DARRENYEEDENGLOK'?darrenRecords:name==='DAMIENCHIENKHAILIM'?damienRecords:name==='DINESHALRAJASINGAM'?dineshRecords:name==='JOSEANGELALONSOMARTIN'?joseRecords:name==='SHOYAMAMOTO'?shoRecords:name==='ABDULHALIMBINSAARI'?halimRecords:name==='MOHAMMADFAYADHBINMOHDZULKIFLIAMIN'?fayadhRecords:name==='MUHAMMADFARHANBINROSLAN'?farhanRecords:name==='JUNGBINPARK'?jungbinRecords:name==='MIGUELANGELGARRIDOCIFUENTES'?miguelRecords:name==='MOHAMADRAMZIMUSTAKIM'?ramziRecords:name==='ABDULHANAFIEBINTOKYOABDULHASIM'?hanafieRecords:name==='OSKARIJOHANNESKEKKONEN'?oskariRecords:name==='GONZALOIGNACIODIRENZO'?gonzaloRecords:name==='RAWILSONBATUIL'?rawilsonRecords:name.includes('ENRIQUELOPEZ')?enriqueRecords:/FADZRULDAN(?:E|IE)L/.test(name)&&name.includes('MOHDNIZAM')?danelRecords:[];
  const fa=Object.entries(faPlayingTime).find(([fullName])=>fullName.replace(/[^A-Z]/g,'')===name)?.[1]||[];
- return [...records,...fa].map(r=>({...r}));
+ const melaka=melakaMatchday9Records[name];
+ return [...(melaka?[melaka]:[]),...records,...fa].map(r=>({...r}));
 }
 export function playingTimeSummary(records) {
  const seconds=records.reduce((sum,r)=>sum+(r.seconds??0),0);
