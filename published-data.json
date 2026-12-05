@@ -805,6 +805,88 @@
           "mins": 6
         }
       ]
+    },
+    {
+      "competition": "league",
+      "home": "Sabah FC",
+      "away": "Melaka FC",
+      "date": "2026-12-05",
+      "time": "17:00",
+      "venue": "Stadium Likas",
+      "round": 9,
+      "status": "FULL TIME",
+      "homeScore": 3,
+      "awayScore": 0,
+      "refIndex": 8,
+      "events": [
+        {
+          "type": "yellow",
+          "minute": "8′",
+          "player": "Coulibaly A.",
+          "team": "Melaka FC"
+        },
+        {
+          "type": "goal",
+          "minute": "9′",
+          "player": "GONZALO IGNACIO DI RENZO",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "assist",
+          "minute": "9′",
+          "player": "DARREN YEE DENG LOK",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "goal",
+          "minute": "23′",
+          "player": "GONZALO IGNACIO DI RENZO",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "assist",
+          "minute": "23′",
+          "player": "DARREN YEE DENG LOK",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "yellow",
+          "minute": "45+2′",
+          "player": "Agbre N.",
+          "team": "Melaka FC"
+        },
+        {
+          "type": "yellow",
+          "minute": "47′",
+          "player": "OSKARI JOHANNES KEKKONEN",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "yellow",
+          "minute": "62′",
+          "player": "DOMINIC JUN JIN TAN",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "yellow",
+          "minute": "74′",
+          "player": "DANE JAMES INGHAM",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "goal",
+          "minute": "90+5′",
+          "player": "GONZALO IGNACIO DI RENZO",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "assist",
+          "minute": "90+5′",
+          "player": "MIGUEL ANGEL GARRIDO CIFUENTES",
+          "team": "Sabah FC"
+        }
+      ],
+      "source": "Keputusan dan rekod gol, assist serta kad kuning berdasarkan gambar ringkasan Sabah FC–Melaka FC yang dibekalkan pengguna. Nama pemain Sabah menggunakan nama penuh roster; nama pemain Melaka dikekalkan seperti yang terlihat dalam gambar."
     }
   ],
   "teams": [
@@ -821,7 +903,7 @@
   ],
   "about": "Portal komuniti Sabah FC. Bukan laman rasmi kelab.",
   "schemaVersion": 1,
-  "revision": "sabah-selangor-events-20261129",
+  "revision": "sabah-melaka-events-20261205",
   "playerProfiles": {
     "2": {
       "name": "ABDUL HANAFIE BIN TOKYO ABDUL HASIM",
@@ -1204,5 +1286,5 @@
       "country2": ""
     }
   },
-  "updatedAt": "2026-11-29T13:35:00.000Z"
+  "updatedAt": "2026-12-05T12:02:23.878Z"
 }
