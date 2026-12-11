@@ -185,7 +185,7 @@ const squadProfile=()=>{
  const stat=(label,key)=>'<div class="profile-stat"><strong>'+statValue(p[key])+'</strong><span>'+label+'</span></div>';
  const metric=(label,value)=>'<div class="player-feature-metric"><strong>'+value+'</strong><span>'+label+'</span></div>';
  const isKeeper=String(p.position).toUpperCase()==='GK';
- const keeperSnapshot=isKeeper&&normalizePlayerName(p.name)==='JUANFLERE';
+ const keeperSnapshot=isKeeper;
  const cleanSheets=isKeeper?verifiedKeeperCleanSheets(records,allMatches()):[];
  const keeperBreakdown=isKeeper?{all:cleanSheets.length,league:cleanSheets.filter(x=>x.record.competition==='league').length,fa:cleanSheets.filter(x=>x.record.competition==='fa').length}:null;
  const keeperFullCards=isKeeper?'<div class="profile-stat"><strong>—</strong><span>'+homeText('SAVES','SELAMATAN')+'</span></div><div class="profile-stat"><strong>'+esc(cleanSheets.length||'—')+'</strong><span>'+homeText('CLEAN SHEETS','TANPA BOLOS')+'</span></div>':'';
