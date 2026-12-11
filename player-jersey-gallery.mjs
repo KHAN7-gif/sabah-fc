@@ -5,10 +5,16 @@ export const jerseyPortraits = {
   {src:'assets/players/7-third.webp?v=two-stripe-collar-20261211',en:'Third · Mockup',bm:'Ketiga · Mockup'}
  ]
 };
-jerseyPortraits['22']=[
- {src:'assets/players/22-sky.webp',keeper:true,color:'#cbe9f4',en:'Light blue · Mockup',bm:'Biru muda · Mockup'},
- {src:'assets/players/22-green.webp',keeper:true,color:'#1d9f58',en:'Green · Mockup',bm:'Hijau · Mockup'}
-];
+for(const number of [1,22,31,36]){
+ jerseyPortraits[String(number)]=[
+  {src:`assets/players/${number}-purple.webp`,placeholder:number===36,keeper:true,color:'#8b38ad',en:'Purple · Mockup',bm:'Ungu · Mockup'},
+  {src:number===22?'assets/players/22-sky.webp':`assets/players/${number}-keeper-kits.webp`,part:number===22?undefined:0,placeholder:number===36,keeper:true,color:'#cbe9f4',en:'Light blue · Mockup',bm:'Biru muda · Mockup'}
+ ];
+}
+export function keeperKitPlaceholder(cls,color='#1d9f58',label='Photo pending'){
+ const safeLabel=label.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ return `<svg class="player-photo ${cls}" data-keeper-placeholder viewBox="0 0 300 400" role="img" aria-label="${safeLabel}"><path d="M100 75 65 87 20 160 65 188 85 160v170q65 20 130 0V160l20 28 45-28-45-73-35-12q-50 40-100 0Z" fill="${color}" stroke="#eaf1ff" stroke-width="3"/><path d="m100 75 50 32 50-32M22 157l44 29m169 0 43-29" fill="none" stroke="#fff" stroke-width="7"/><path d="m100 75 50 32 50-32" fill="none" stroke="#112b58" stroke-width="2"/><circle cx="190" cy="142" r="17" fill="#173864" stroke="white" stroke-width="2"/><text x="190" y="146" text-anchor="middle" font-size="10" fill="white">SFC</text><ellipse cx="150" cy="215" rx="57" ry="25" fill="#b89a4d"/><text x="150" y="224" text-anchor="middle" font-size="29" fill="white" font-style="italic">SAWIT</text><text x="150" y="375" text-anchor="middle" font-size="14" fill="#d8e7fa">${safeLabel}</text></svg>`;
+}
 // Each paired asset holds blue on the left and third kit on the right.
 for(const number of [2,3,5,8,9,10,13,14,17,18,20,21,23,28,33,34,70,72,76,88]){
  jerseyPortraits[String(number)]=[

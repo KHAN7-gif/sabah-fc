@@ -1,4 +1,4 @@
-"""All field players have three kits; Juan has keeper kits and other keepers retain the original portrait."""
+"""All field players have three kits; all four keepers have green, purple and sky kits."""
 import os,threading
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
@@ -21,17 +21,23 @@ with sync_playwright() as p:
    page.locator(f'[data-player-number="{key}"]').first.click()
    red=page.locator('.player-feature-picture .player-feature-photo').first
    assert red.evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgba(0, 0, 0, 0)'
-   if number in field+[22]:
+   if number in field+[22,1,31,36]:
     assert page.locator('[data-jersey-slide]').count()==3,number
     assert page.locator('[data-jersey-select] svg').count()==3
-    if number==22:
-     assert page.locator('[data-jersey-select="0"]').get_attribute('aria-label')=='Purple'
-     assert page.locator('[data-jersey-select="2"] svg path').first.get_attribute('fill')=='#1d9f58'
+    if number in [1,22,31,36]:
+     assert page.locator('[data-jersey-select="0"]').get_attribute('aria-label')=='Green · Mockup'
+     assert page.locator('[data-jersey-select="2"] svg path').first.get_attribute('fill')=='#cbe9f4'
     page.wait_for_function('Array.from(document.querySelectorAll("[data-jersey-slide] img")).every(i=>i.complete&&i.naturalWidth>0)')
     for part in [1,2]:
      page.locator(f'[data-jersey-select="{part}"]').click()
      image=page.locator('[data-jersey-slide]:visible img')
-     if number not in [7,22]:
+     if number==36:
+      assert page.locator('[data-jersey-slide]:visible [data-keeper-placeholder]').count()==1
+     elif number in [1,31]:
+      assert (f'{number}-purple.webp' if part==1 else f'{number}-keeper-kits.webp') in image.get_attribute('src')
+     if number in [1,22,31,36]:
+      assert page.locator(f'[data-jersey-select="{part}"]').get_attribute('aria-label')==['Green · Mockup','Purple · Mockup','Light blue · Mockup'][part]
+     if number in field and number!=7:
       assert image.get_attribute('data-jersey-part')==str(part-1)
       assert f'/{number}-kits.webp' in image.get_attribute('src')
       frame=page.locator('[data-jersey-slide]:visible .jersey-sprite-frame')
@@ -41,14 +47,14 @@ with sync_playwright() as p:
       assert abs(box['width']/box['height']-.75)<.01,(number,part)
       assert abs(image.bounding_box()['width']-box['width']*2)<1,(number,part)
      assert page.locator('[data-jersey-toggle]').get_attribute('data-paused')=='true'
-    if number==2:page.screenshot(path=f'/tmp/player-kits-{width}.png')
+    if number in [2,22,36]:page.screenshot(path=f'/tmp/player-kits-{number}-{width}.png')
    else:
     assert page.locator('[data-jersey-gallery]').count()==0,number
     assert page.locator('.jersey-controls').count()==0,number
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),number
    page.locator('[data-back-players]').click()
   assert not errors,errors
-  print(width,'px: 21 outfield galleries, Juan keeper kits, SVG controls and 3 other keeper exclusions passed')
+  print(width,'px: 21 outfield galleries, 4 keeper galleries in green-purple-sky order and SVG controls passed')
   page.close()
  b.close()
 srv.shutdown()
