@@ -978,3 +978,8 @@ footer{line-height:1.7}
 .stats-search-controls button{flex:none;min-height:44px;padding:9px 12px;border-radius:10px}
 .stats-search-controls button[hidden]{display:none}
 .stats-search [data-stats-search-status]{min-height:1.5em}
+
+.three-goal-results{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
+.three-goal-results button{min-height:44px;padding:9px 12px;border-radius:10px}
+.three-goal-filters input,.three-goal-filters select{background:#142b50;color:#f0f5ff;border-color:#607596}
+.three-goal-filters input::placeholder{color:#c4d1e7;opacity:1}
