@@ -10,8 +10,8 @@ test('age uses verified date of birth and handles birthdays and missing data',()
  assert.equal(ageOnDate('2026-02-31','2026-12-11'),null);
  assert.equal(ageOnDate('2027-01-01','2026-12-11'),null);
 });
-test('all 24 profiles link to sources and conflicting fields stay blank',()=>{
- assert.equal(Object.keys(data).length,24);
+test('all 30 profiles link to sources and conflicting fields stay blank',()=>{
+ assert.equal(Object.keys(data).length,30);
  for(const bio of Object.values(data)){
   assert.ok(bio.sources.length);
   for(const source of bio.sources)assert.equal(new URL(source.url).protocol,'https:');
