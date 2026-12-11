@@ -48,7 +48,7 @@
     "positions": [
       "Defender"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -81,6 +81,13 @@
           "birthPlace",
           "positions"
         ]
+      },
+      {
+        "label": "Transfermarkt · Preferred foot",
+        "url": "https://www.transfermarkt.com/hanafie-tokyo/profil/spieler/885966",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "ABDUL HANAFIE BIN TOKYO ABDUL HASIM",
@@ -100,7 +107,7 @@
     "positions": [
       "Defender"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [
@@ -143,6 +150,13 @@
           "dateOfBirth",
           "heightCm",
           "nationality"
+        ]
+      },
+      {
+        "label": "Sofascore · Preferred foot",
+        "url": "https://www.sofascore.com/football/player/rawilson-batuil/1024305",
+        "fields": [
+          "preferredFoot"
         ]
       }
     ],
@@ -451,7 +465,7 @@
     "positions": [
       "Defender"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Left",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -484,6 +498,13 @@
           "birthPlace",
           "positions"
         ]
+      },
+      {
+        "label": "Transfermarkt · Preferred foot",
+        "url": "https://www.transfermarkt.com/r-dinesh/profil/spieler/480179",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "DINESH A/L RAJASINGAM",
@@ -503,7 +524,7 @@
     "positions": [
       "Defender"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -535,6 +556,13 @@
           "heightCm",
           "birthPlace",
           "positions"
+        ]
+      },
+      {
+        "label": "Transfermarkt · Preferred foot",
+        "url": "https://www.transfermarkt.com/jose-angel/profil/spieler/160182",
+        "fields": [
+          "preferredFoot"
         ]
       }
     ],
@@ -838,7 +866,7 @@
       "Forward",
       "Defender"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -879,6 +907,13 @@
           "dateOfBirth",
           "heightCm",
           "nationality"
+        ]
+      },
+      {
+        "label": "FotMob · Preferred foot",
+        "url": "https://www.fotmob.com/players/823540/dane-ingham",
+        "fields": [
+          "preferredFoot"
         ]
       }
     ],
@@ -1014,7 +1049,7 @@
     "positions": [
       "Defender"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -1048,6 +1083,13 @@
           "heightCm",
           "nationality"
         ]
+      },
+      {
+        "label": "FotMob · Preferred foot",
+        "url": "https://www.fotmob.com/players/1055967/dominic-tan",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "DOMINIC JUN JIN TAN",
@@ -1067,7 +1109,7 @@
     "positions": [
       "Defender"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Left",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -1099,6 +1141,13 @@
           "heightCm",
           "birthPlace",
           "positions"
+        ]
+      },
+      {
+        "label": "FootballTransfers · Preferred foot",
+        "url": "https://www.footballtransfers.com/us/players/cadete-cadete",
+        "fields": [
+          "preferredFoot"
         ]
       }
     ],
@@ -1389,7 +1438,7 @@
     "heightCm": null,
     "birthPlace": null,
     "positions": [],
-    "preferredFoot": null,
+    "preferredFoot": "Left",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -1411,6 +1460,13 @@
         "fields": [
           "nationality",
           "squad"
+        ]
+      },
+      {
+        "label": "Transfermarkt · Preferred foot",
+        "url": "https://www.transfermarkt.com/rozacklye-yanam/profil/spieler/1419646",
+        "fields": [
+          "preferredFoot"
         ]
       }
     ],
