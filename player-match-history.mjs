@@ -1,5 +1,5 @@
 import {calculatePlayerStats} from './player-statistics.mjs';
-import {playingTimeRecords} from './player-playing-time.mjs';
+import {playingTimeRecords} from './player-playing-time.mjs?v=20261211-kl-city';
 
 export function playerMatchHistory(key, roster, matches) {
   const seen = new Set();
