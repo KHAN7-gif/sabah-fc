@@ -150,16 +150,26 @@ const sourcedPlayerInfo=p=>{
  const maxima=Object.fromEntries(['goals','assists','minutes','appearances','yellow','red'].map(key=>[key,Math.max(0,...metrics.map(row=>row[key]||0))]));
  return renderPlayerInfo({player:p,bio:playerBios[String(p.number)]||{},metrics:current,maxima,today:malaysiaToday(),language:getLanguage(),photo:playerPhoto(p,'bio-portrait-photo')});
 };
-const keeperCleanSheetEvidence={
- 'JUANFLERE':[
-  {date:'2026-08-28',opponent:'Penang FC',label:'Sabah 2–0 Penang',source:'https://www.soccerpunter.com/match/19770019/Sabah-vs-Pulau-Pinang'},
-  {date:'2026-12-05',opponent:'Melaka FC',label:'Sabah 3–0 Melaka',source:'https://scoutingstats.ai/super-league/sabah-v-melaka/19770082'}
- ]
+const keeperMatchSources={
+ '2026-08-28|Penang FC':'https://www.soccerpunter.com/match/19770019/Sabah-vs-Pulau-Pinang',
+ '2026-12-05|Melaka FC':'https://scoutingstats.ai/super-league/sabah-v-melaka/19770082'
 };
-const verifiedKeeperCleanSheets=(p,records,matches)=>(keeperCleanSheetEvidence[normalizePlayerName(p.name)]||[]).filter(item=>{
- if(!records.some(r=>r.competition==='league'&&r.date===item.date&&r.opponent===item.opponent&&r.seconds>=5400))return false;
- return matches.some(m=>m.date===item.date&&competitionOf(m)==='league'&&m.status==='FULL TIME'&&((m.home==='Sabah FC'&&m.away===item.opponent&&m.awayScore!=null&&m.awayScore!==''&&Number(m.awayScore)===0)||(m.away==='Sabah FC'&&m.home===item.opponent&&m.homeScore!=null&&m.homeScore!==''&&Number(m.homeScore)===0)));
-});
+const verifiedKeeperCleanSheets=(records,matches)=>{
+ const verified=new Map();
+ for(const r of records){
+  if(typeof r.seconds!=='number'||r.seconds<5400)continue;
+  const cands=matches.filter(m=>m.date===r.date&&competitionOf(m)===r.competition&&m.status==='FULL TIME'&&
+   (m.home==='Sabah FC'&&m.away===r.opponent||m.away==='Sabah FC'&&m.home===r.opponent));
+  if(cands.length!==1)continue;
+  const m=cands[0],conceded=m.home==='Sabah FC'?m.awayScore:m.homeScore;
+  if(conceded!==0&&conceded!=='0')continue;
+  verified.set(JSON.stringify([r.competition,r.date,r.opponent]),{match:m,record:r,source:keeperMatchSources[r.date+'|'+r.opponent]||safePhotoUrl(r.source)});
+ }
+ return [...verified.values()].sort((a,b)=>b.record.date.localeCompare(a.record.date));
+};
+const profileSeasonSources=(keeper,cleanSheets)=>'<details class="profile-season-sources"><summary>'+homeText('Sources & Verification','Sumber & Pengesahan')+'</summary><p>'+homeText('Minutes based on available match records.','Minit berdasarkan rekod perlawanan yang tersedia.')+'</p>'+
+ (keeper?'<p>'+homeText('Clean sheets count only verified full matches without conceding. A dash means not verified.','Tanpa bolos dikira hanya apabila penjaga gol main penuh dan pasukan tidak bolos. Tanda sengkang bermaksud belum disahkan.')+'</p>'+
+ (cleanSheets.length?'<h3>'+homeText('Clean sheet match records','Rekod perlawanan tanpa bolos')+'</h3><ul>'+cleanSheets.map(({match,record,source})=>'<li><span>'+esc(formatDate(record.date))+' · '+esc(match.home)+' '+esc(match.homeScore)+'–'+esc(match.awayScore)+' '+esc(match.away)+'</span> <button type="button" data-open-match="'+matchIndex(match)+'">'+homeText('Match Centre','Pusat Perlawanan')+'</button>'+(source?' <a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+homeText('Source','Sumber')+' ↗</a>':'')+'</li>').join('')+'</ul>':''):'')+'</details>';
 const squadProfile=()=>{
  const raw=selectedPlayer();if(!raw)return squadView();
  const p=getPlayer(raw),records=playingTimeRecords(p),total=playingTimeSummary(records);
@@ -173,17 +183,17 @@ const squadProfile=()=>{
  const metric=(label,value)=>'<div class="player-feature-metric"><strong>'+value+'</strong><span>'+label+'</span></div>';
  const isKeeper=String(p.position).toUpperCase()==='GK';
  const keeperSnapshot=isKeeper&&normalizePlayerName(p.name)==='JUANFLERE';
- const cleanSheets=keeperSnapshot?verifiedKeeperCleanSheets(p,records,allMatches()):[];
+ const cleanSheets=keeperSnapshot?verifiedKeeperCleanSheets(records,allMatches()):[];
  const displayMinutes=(keeperSnapshot?records.some(r=>r.seconds>0||r.appeared&&r.seconds===0):records.length)?durationLabel(total.seconds):'—';
  const seasonMetrics=keeperSnapshot?metric(homeText('Saves','Selamatan'),'—')+metric(homeText('Clean Sheets','Tanpa Bolos'),cleanSheets.length||'—'):metric(homeText('Goals','Gol'),statValue(p.goals))+metric(homeText('Assists','Bantuan gol'),statValue(p.assists));
- const keeperNote=keeperSnapshot?' '+homeText('Clean sheets count verified full matches only. A dash means not verified.','Tanpa bolos dikira untuk perlawanan penuh yang disahkan sahaja. Sengkang bermaksud belum disahkan.')+(cleanSheets.length?' '+cleanSheets.map(item=>'<a href="'+esc(item.source)+'" target="_blank" rel="noopener noreferrer">'+esc(item.label)+' ↗</a>').join(' · '):''):'';
+
  const extraJerseys=(jerseyPortraits[String(p.number)]||[]).filter(kit=>Boolean(kit.keeper)===isKeeper);
  const photoFallback='<svg class="player-feature-placeholder" viewBox="0 0 240 320" fill="currentColor" aria-hidden="true"><circle cx="120" cy="86" r="50"/><path d="M22 320V235a98 98 0 0 1 196 0v85z"/></svg>';
  return '<section class="squad-profile squad-profile--showcase squad-profile--compact"><button type="button" class="profile-back" data-back-players>‹ '+homeText('Back to Players','Kembali ke Pemain')+'</button>'+
  '<div class="player-feature" '+(extraJerseys.length?'data-jersey-gallery role="region" aria-label="'+homeText('Player jersey slideshow','Slaid jersi pemain')+'"':'')+'><div class="player-feature-hero"><div class="player-feature-picture">'+photoFallback+(extraJerseys.length?'<div data-jersey-slide>'+playerPhoto(p,'player-feature-photo')+'</div>'+extraJerseys.map(kit=>'<div data-jersey-slide hidden>'+ (kit.part!=null?'<div class="jersey-sprite-frame"><img class="jersey-sprite-image" data-jersey-part="'+kit.part+'" src="'+esc(kit.src)+'" alt="'+esc(p.name+' · '+kit[getLanguage()==='bm'?'bm':'en'])+'" loading="eager"></div>':'<img class="player-photo player-feature-photo" src="'+esc(kit.src)+'" alt="'+esc(p.name+' · '+kit[getLanguage()==='bm'?'bm':'en'])+'" loading="eager">')+'</div>').join(''):playerPhoto(p,'player-feature-photo'))+'</div><div class="player-feature-copy"><span class="player-feature-kicker">SABAH FC · 2026/27</span><span class="player-feature-number"><small>#</small>'+esc(p.number)+'</span><h1>'+esc(displayName)+'</h1><p class="player-feature-fullname" data-no-translate>'+esc(p.name)+'</p><span class="player-feature-position">'+positionIcon(p.position)+esc(positionLabel)+'</span></div></div>'+
  (extraJerseys.length?'<div class="jersey-controls" role="group" aria-label="'+homeText('Select jersey','Pilih jersi')+'">'+[{en:isKeeper?'Green · Mockup':'Red',bm:isKeeper?'Hijau · Mockup':'Merah',keeper:isKeeper,color:isKeeper?'#1d9f58':undefined},...extraJerseys].map((kit,i)=>'<button type="button" data-jersey-select="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+esc(kit[getLanguage()==='bm'?'bm':'en'])+'" title="'+esc(kit[getLanguage()==='bm'?'bm':'en'])+'">'+jerseyIcon(i,kit)+'</button>').join('')+'<button type="button" data-jersey-toggle>Pause</button></div>':'')+
  '<div class="player-feature-stats"><span class="player-feature-kicker">'+homeText('SEASON SNAPSHOT','RINGKASAN MUSIM')+'</span><div class="player-feature-grid">'+seasonMetrics+'<button type="button" class="player-feature-metric player-feature-minutes" data-profile-tab="minutes"><strong>'+esc(displayMinutes)+'</strong><span>'+homeText('Minutes Played','Minit Bermain')+'</span></button></div>'+
- '<div class="player-feature-meta"><span><i></i>'+statValue(p.yellow)+' '+homeText('yellow','kad kuning')+'</span><span class="player-feature-red"><i></i>'+statValue(p.red)+' '+homeText('red','kad merah')+'</span><button type="button" data-profile-stats>'+homeText('View full stats','Lihat statistik penuh')+' <span aria-hidden="true">↗</span></button></div><p class="player-feature-note">'+homeText('Minutes based on available match records.','Minit berdasarkan rekod perlawanan yang tersedia.')+keeperNote+'</p></div></div>'+
+ '<div class="player-feature-meta"><span><i></i>'+statValue(p.yellow)+' '+homeText('yellow','kad kuning')+'</span><span class="player-feature-red"><i></i>'+statValue(p.red)+' '+homeText('red','kad merah')+'</span><button type="button" data-profile-stats>'+homeText('View full stats','Lihat statistik penuh')+' <span aria-hidden="true">↗</span></button></div>'+profileSeasonSources(keeperSnapshot,cleanSheets)+'</div></div>'+
  (adminMode?'<div class="profile-actions"><button type="button" data-edit-player>✎ Edit Profile & Statistics</button></div>':'')+profileTabs()+
  (playerProfileTab==='minutes'?playerMinutesView(p):'<div data-profile-panel="overview" id="player-overview-panel" role="tabpanel" aria-labelledby="profile-overview-tab">'+sourcedPlayerInfo(p)+'<div class="profile-panel profile-complete-statistics" id="player-statistics" tabindex="-1"><span class="profile-section-kicker">'+homeText('SEASON','MUSIM')+' 2026/27</span><h2>'+homeText('Player Statistics','Statistik Pemain')+'</h2><div class="profile-stats-grid">'+stat(homeText('GOALS','GOL'),'goals')+stat(homeText('ASSISTS','BANTUAN GOL'),'assists')+stat(homeText('YELLOW CARDS','KAD KUNING'),'yellow')+stat(homeText('RED CARDS','KAD MERAH'),'red')+'</div>'+playerCompetitionBreakdown(raw)+'<p class="profile-note">'+homeText('Totals reflect the available Super League and FA Cup records. A zero means no event is recorded in this dataset; coverage may be incomplete.','Jumlah berdasarkan rekod Liga Super dan Piala FA yang tersedia. Angka 0 bermaksud tiada catatan dalam set data ini; rekod mungkin belum lengkap.')+'</p></div>'+playerMatchHistoryView(raw)+'</div>')+'</section>';
 };
