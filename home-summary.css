@@ -5,7 +5,7 @@
 .home-quick-card{padding:clamp(10px,2vw,18px);display:grid;grid-template-rows:auto 1fr;gap:8px}
 .home-quick-card:first-child{border-top:3px solid #e84162}
 .home-quick-card:nth-child(2){border-top:3px solid #37c6ec}
-.home-quick-card h2{margin:0;color:#c5d8f3;font-size:clamp(.83rem,1.5vw,1rem)}
+.home-quick-card h2{margin:0;justify-self:center;text-align:center;text-transform:uppercase;letter-spacing:.08em;color:#c5d8f3;font-size:clamp(.83rem,1.5vw,1rem)}
 .home-quick button{cursor:pointer}
 .home-quick button:focus-visible{outline:2px solid #a9e9ff;outline-offset:3px}
 button.home-quick-open{display:grid;gap:8px;width:100%;min-width:0;padding:5px 0 0;border:0;background:transparent;color:inherit;text-align:center;align-content:start}
