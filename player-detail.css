@@ -82,3 +82,5 @@
 /* The cutout already includes alpha; do not paint a tile or placeholder behind it. */
 .player-feature-picture .player-photo{background:transparent;box-shadow:none}
 .player-feature-picture .player-feature-placeholder{opacity:0}
+
+.player-feature-fullname{margin:7px 0 0;max-width:32ch;color:#dce8fa;font-size:clamp(.7rem,1.3vw,.9rem);font-weight:500;line-height:1.4;overflow-wrap:anywhere;letter-spacing:.015em}
