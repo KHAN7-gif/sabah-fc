@@ -78,3 +78,7 @@
 .jersey-sprite-frame{position:absolute;left:50%;bottom:0;height:97%;width:auto;aspect-ratio:3/4;max-width:100%;transform:translateX(-50%);overflow:hidden}
 .jersey-sprite-image{position:absolute;left:0;bottom:0;display:block;width:200%!important;max-width:none!important;height:100%!important;object-fit:fill;object-position:center bottom}
 .jersey-sprite-image[data-jersey-part="1"]{transform:translateX(-50%)}
+
+/* The cutout already includes alpha; do not paint a tile or placeholder behind it. */
+.player-feature-picture .player-photo{background:transparent;box-shadow:none}
+.player-feature-picture .player-feature-placeholder{opacity:0}

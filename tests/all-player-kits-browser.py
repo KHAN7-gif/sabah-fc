@@ -18,6 +18,8 @@ with sync_playwright() as p:
   for number in field+[1,22,31]:
    key='extra:0' if number==1 else str(number)
    page.locator(f'[data-player-number="{key}"]').first.click()
+   red=page.locator('.player-feature-picture .player-feature-photo').first
+   assert red.evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgba(0, 0, 0, 0)'
    if number in field:
     assert page.locator('[data-jersey-slide]').count()==3,number
     assert page.locator('[data-jersey-select] svg').count()==3
