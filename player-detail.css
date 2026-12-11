@@ -74,3 +74,7 @@
 .jersey-controls button{width:46px;height:44px;min-height:44px;padding:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:14px}
 .jersey-controls svg{width:28px;height:24px;display:block}
 .jersey-controls button[aria-pressed="true"]{outline:2px solid #9bd9ff;outline-offset:2px}
+
+.jersey-sprite-frame{position:absolute;inset:3% 0 0;overflow:hidden}
+.jersey-sprite-image{position:absolute;left:0;bottom:0;display:block;width:200%!important;max-width:none!important;height:100%!important;object-fit:contain;object-position:center bottom}
+.jersey-sprite-image[data-jersey-part="1"]{transform:translateX(-50%)}

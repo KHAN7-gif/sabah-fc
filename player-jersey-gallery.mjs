@@ -5,6 +5,13 @@ export const jerseyPortraits = {
   {src:'assets/players/7-third.webp?v=two-stripe-collar-20261211',en:'Third · Mockup',bm:'Ketiga · Mockup'}
  ]
 };
+// Each paired asset holds blue on the left and third kit on the right.
+for(const number of [2,3,5,8,9,10,13,14,17,18,20,21,23,28,33,34,70,72,76,88]){
+ jerseyPortraits[String(number)]=[
+  {src:`assets/players/${number}-kits.webp`,part:0,en:'Blue · Mockup',bm:'Biru · Mockup'},
+  {src:`assets/players/${number}-kits.webp`,part:1,en:'Third · Mockup',bm:'Ketiga · Mockup'}
+ ];
+}
 export function jerseyIcon(index){
  const shape='M9 3 6 4 2 9l4 3 2-2v11h12V10l2 2 4-3-4-5-3-1c0 3-6 3-6 0Z';
  const color=['#ef334e','#159bdf','#f3f5fa'][index]||'#f3f5fa';

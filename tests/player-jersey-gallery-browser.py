@@ -26,7 +26,7 @@ with sync_playwright() as p:
   assert 'Ketiga' in page.locator('[data-jersey-select="2"]').get_attribute('aria-label')
   page.emulate_media(reduced_motion='reduce')
   page.wait_for_function('document.querySelector("[data-jersey-toggle]").dataset.paused==="true"')
-  page.locator('[data-back-players]').click();page.locator('[data-player-number="33"]').first.click()
+  page.locator('[data-back-players]').click();page.locator('[data-player-number="22"]').first.click()
   assert page.locator('[data-jersey-gallery]').count()==0
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert not errors,errors
