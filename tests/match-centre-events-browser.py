@@ -31,7 +31,7 @@ with sync_playwright() as p:
   row=page.locator('.player-match-history tbody tr').first
   assert row.locator('td').nth(9).inner_text()=='1'
   assert row.locator('td').last.inner_text()==''
-  page.locator('.header-menu [data-page="admin"]').evaluate('(e)=>e.click()')
+  page.locator('.header-menu [data-page="about"]').evaluate('(e)=>e.click()');page.locator('.about-admin-access [data-page="admin"]').click()
   page.locator('[data-admin-demo]').click();page.locator('[data-toggle-admin]').click()
   with page.expect_download() as event:page.locator('[data-export-current]').click()
   exported=json.loads(Path(event.value.path()).read_text())

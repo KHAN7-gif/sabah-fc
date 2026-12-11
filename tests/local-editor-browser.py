@@ -14,7 +14,7 @@ with sync_playwright() as p:
  page.on('request',lambda r:api.append(r.url) if '/api/' in r.url else None)
  page.route('https://**',lambda r:r.abort())
  page.goto(f'http://127.0.0.1:{srv.server_port}',wait_until='networkidle')
- page.locator('.header-menu [data-page="admin"]').evaluate('(e)=>e.click()')
+ page.locator('.header-menu [data-page="about"]').evaluate('(e)=>e.click()');page.locator('.about-admin-access [data-page="admin"]').click()
  assert page.locator('.local-editor-intro').is_visible()
  page.locator('[data-admin-demo]').click()
  if 'OFF' in page.locator('[data-toggle-admin]').inner_text():page.locator('[data-toggle-admin]').click()
@@ -25,7 +25,7 @@ with sync_playwright() as p:
  assert event.value.suggested_filename=='sabah-fc-data.json'
  assert 'Local Test Team' in Path(event.value.path()).read_text()
  page.reload(wait_until='networkidle')
- page.locator('.header-menu [data-page="admin"]').evaluate('(e)=>e.click()');page.locator('[data-admin-demo]').click()
+ page.locator('.header-menu [data-page="about"]').evaluate('(e)=>e.click()');page.locator('.about-admin-access [data-page="admin"]').click();page.locator('[data-admin-demo]').click()
  assert 'Local Test Team' in page.locator('.opponent-grid').inner_text()
  assert page.locator('#adminLoginForm').count()==0
  assert not api,api

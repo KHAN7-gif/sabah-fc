@@ -998,3 +998,5 @@ footer{line-height:1.7}
 .admin-fixture-item[hidden],[data-admin-fixture-empty][hidden]{display:none!important}
 .admin-dashboard button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:520px){.admin-summary{grid-template-columns:1fr}.admin-summary>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px}.admin-summary small{margin:0}.admin-fixture-filters{grid-template-columns:1fr}.admin-fixture-item{gap:12px}.admin-fixture-item button{min-height:44px;flex-shrink:0}}
+
+.about-admin-access{margin:26px 0 10px;text-align:center}.about-admin-access a{display:inline-block;padding:8px 12px;color:#bdcbe1;font-size:12px;text-decoration:underline;text-underline-offset:3px}.about-admin-access a:hover,.about-admin-access a:focus-visible{color:#fff}
