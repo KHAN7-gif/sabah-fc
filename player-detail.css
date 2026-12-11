@@ -63,3 +63,10 @@
 .player-feature button:focus-visible,.squad-profile--compact .minutes-game :is(button,summary,a):focus-visible { outline:2px solid #a3d1ff; outline-offset:2px; }
 @media(max-width:599px){.player-feature-picture{right:1px;width:51%}.squad-profile--compact .playing-time-panel{padding-inline:10px}.squad-profile--compact .minutes-heading{gap:4px}.squad-profile--compact .minutes-heading h2{font-size:1.35rem}.squad-profile--compact .minutes-season{font-size:.7rem}}
 @media(prefers-reduced-motion:reduce){.squad-profile--compact *{scroll-behavior:auto!important}}
+
+[data-jersey-slide]{position:absolute;inset:0}
+[data-jersey-slide][hidden]{display:none!important}
+.jersey-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-top:1px solid #3c5b86}
+.jersey-controls button{min-height:40px;font-size:12px;color:#dceafd;background:#193457;border:1px solid #607596;border-radius:20px;padding:7px 12px;cursor:pointer}
+.jersey-controls button[aria-pressed="true"]{background:#2d67ab;color:white;border-color:#9acbff}
+.jersey-controls [data-jersey-toggle]{margin-left:auto}
