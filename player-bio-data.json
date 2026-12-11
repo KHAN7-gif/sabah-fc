@@ -6,7 +6,7 @@
     "heightCm": null,
     "birthPlace": null,
     "positions": [],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -29,6 +29,13 @@
           "nationality",
           "squad"
         ]
+      },
+      {
+        "label": "Transfermarkt · Preferred foot",
+        "url": "https://www.transfermarkt.com/ramzi-mustakim/profil/spieler/933905",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "MOHAMAD RAMZI MUSTAKIM",
@@ -37,7 +44,8 @@
       "value": 27,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootCheckedOn": "2026-12-12"
   },
   "2": {
     "countryCode": "MY",
@@ -177,7 +185,7 @@
     "positions": [
       "Midfielder"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -219,6 +227,13 @@
           "heightCm",
           "nationality"
         ]
+      },
+      {
+        "label": "FotMob · Preferred foot",
+        "url": "https://www.fotmob.com/players/835920/oskari-kekkonen",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "OSKARI JOHANNES KEKKONEN",
@@ -227,7 +242,8 @@
       "value": 27,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootCheckedOn": "2026-12-12"
   },
   "7": {
     "countryCode": "AR",
@@ -298,7 +314,7 @@
       "Midfielder",
       "Winger"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Left",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -340,6 +356,13 @@
           "heightCm",
           "nationality"
         ]
+      },
+      {
+        "label": "Sofascore · Preferred foot",
+        "url": "https://www.sofascore.com/football/player/mohd-farhan-roslan/861093",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "MUHAMMAD FARHAN BIN ROSLAN",
@@ -348,7 +371,8 @@
       "value": 30,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootCheckedOn": "2026-12-12"
   },
   "9": {
     "countryCode": "KR",
@@ -360,7 +384,7 @@
       "Midfielder",
       "Forward"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Both",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -393,6 +417,13 @@
           "birthPlace",
           "positions"
         ]
+      },
+      {
+        "label": "FotMob · Preferred foot",
+        "url": "https://www.fotmob.com/players/420720/park-jung-bin",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "JUNGBIN PARK",
@@ -401,7 +432,8 @@
       "value": 32,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootCheckedOn": "2026-12-12"
   },
   "10": {
     "countryCode": "ES",
@@ -413,7 +445,7 @@
       "Defender",
       "Midfielder"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -446,6 +478,13 @@
           "birthPlace",
           "positions"
         ]
+      },
+      {
+        "label": "Transfermarkt · Preferred foot",
+        "url": "https://www.transfermarkt.com/miguel-cifuentes/profil/spieler/175836",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "MIGUEL ANGEL GARRIDO CIFUENTES",
@@ -454,7 +493,8 @@
       "value": 36,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootCheckedOn": "2026-12-12"
   },
   "13": {
     "countryCode": "MY",
@@ -583,7 +623,7 @@
     "positions": [
       "Midfielder"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Both",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -616,6 +656,20 @@
           "birthPlace",
           "positions"
         ]
+      },
+      {
+        "label": "Sofascore · Preferred foot",
+        "url": "https://www.sofascore.com/football/player/sho-yamamoto/892328",
+        "fields": [
+          "preferredFoot"
+        ]
+      },
+      {
+        "label": "FootballTransfers · Preferred foot",
+        "url": "https://www.footballtransfers.com/en/players/sho-yamamoto",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "SHO YAMAMOTO",
@@ -624,7 +678,8 @@
       "value": 30,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootCheckedOn": "2026-12-12"
   },
   "18": {
     "countryCode": "MY",
@@ -635,7 +690,7 @@
     "positions": [
       "Midfielder"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [
@@ -679,6 +734,13 @@
           "heightCm",
           "nationality"
         ]
+      },
+      {
+        "label": "Sofascore · Preferred foot",
+        "url": "https://www.sofascore.com/football/player/abdul-halim-saari/985997",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "ABDUL HALIM BIN SAARI",
@@ -687,7 +749,8 @@
       "value": 32,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootCheckedOn": "2026-12-12"
   },
   "20": {
     "countryCode": "MY",
@@ -698,7 +761,7 @@
     "positions": [
       "Midfielder"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Left",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -731,6 +794,13 @@
           "birthPlace",
           "positions"
         ]
+      },
+      {
+        "label": "Sofascore · Preferred foot",
+        "url": "https://www.sofascore.com/football/player/fadzrul-danel-nizam/1012786",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "MOHD FADZRUL DANEL BIN MOHD NIZAM",
@@ -739,7 +809,8 @@
       "value": 28,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootCheckedOn": "2026-12-12"
   },
   "21": {
     "countryCode": "MY",
@@ -750,7 +821,7 @@
     "positions": [
       "Winger"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [
@@ -794,6 +865,13 @@
           "heightCm",
           "nationality"
         ]
+      },
+      {
+        "label": "Sofascore · Preferred foot",
+        "url": "https://www.sofascore.com/football/player/fayadh-zulkifli/986954",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "MOHAMMAD FAYADH BIN MOHD ZULKIFLI AMIN",
@@ -802,7 +880,8 @@
       "value": 28,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootCheckedOn": "2026-12-12"
   },
   "22": {
     "countryCode": "AR",
@@ -813,7 +892,7 @@
     "positions": [
       "Goalkeeper"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -846,6 +925,13 @@
           "birthPlace",
           "positions"
         ]
+      },
+      {
+        "label": "Transfermarkt · Preferred foot",
+        "url": "https://www.transfermarkt.co.uk/juan-flere/profil/spieler/513972",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "JUAN FLERE",
@@ -854,7 +940,8 @@
       "value": 28,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootCheckedOn": "2026-12-12"
   },
   "23": {
     "countryCode": "NZ",
@@ -934,7 +1021,7 @@
     "positions": [
       "Forward"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [
@@ -978,6 +1065,13 @@
           "heightCm",
           "nationality"
         ]
+      },
+      {
+        "label": "Transfermarkt · Preferred foot",
+        "url": "https://www.transfermarkt.com/darren-lok/profil/spieler/295234",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "DARREN YEE DENG LOK",
@@ -986,7 +1080,8 @@
       "value": 35,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootCheckedOn": "2026-12-12"
   },
   "31": {
     "countryCode": "MY",
@@ -997,7 +1092,7 @@
     "positions": [
       "Goalkeeper"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -1030,6 +1125,13 @@
           "birthPlace",
           "positions"
         ]
+      },
+      {
+        "label": "Sofascore · Preferred foot",
+        "url": "https://www.sofascore.com/football/player/damien-lim/1480380",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "DAMIEN CHIEN KHAI LIM",
@@ -1038,7 +1140,8 @@
       "value": 29,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootCheckedOn": "2026-12-12"
   },
   "33": {
     "countryCode": "MY",
@@ -1358,7 +1461,7 @@
     "heightCm": null,
     "birthPlace": null,
     "positions": [],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -1381,6 +1484,13 @@
           "nationality",
           "squad"
         ]
+      },
+      {
+        "label": "Sofascore · Preferred foot",
+        "url": "https://www.sofascore.com/football/player/iman-fakrullah/1479973",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "MUHAMMAD FAKRUL IMAN BIN NASZARI",
@@ -1389,7 +1499,8 @@
       "value": 25,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootCheckedOn": "2026-12-12"
   },
   "72": {
     "countryCode": "MY",
@@ -1485,7 +1596,7 @@
     "heightCm": null,
     "birthPlace": null,
     "positions": [],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -1508,6 +1619,13 @@
           "nationality",
           "squad"
         ]
+      },
+      {
+        "label": "Sofascore · Preferred foot",
+        "url": "https://www.sofascore.com/football/player/rusdi-roslan/1919425",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "RUSDI BIN ROSLAN",
@@ -1516,6 +1634,7 @@
       "value": 24,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootCheckedOn": "2026-12-12"
   }
 }
