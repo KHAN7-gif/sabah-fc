@@ -1,0 +1,834 @@
+{
+  "1": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": null,
+    "heightCm": null,
+    "birthPlace": null,
+    "positions": [],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      }
+    ]
+  },
+  "2": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": "1999-03-25",
+    "heightCm": null,
+    "birthPlace": "Tongod, Sabah, Malaysia",
+    "positions": [
+      "Defender"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Hanafie_Tokyo",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      }
+    ]
+  },
+  "3": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": "1994-04-29",
+    "heightCm": null,
+    "birthPlace": "Kota Marudu, Sabah, Malaysia",
+    "positions": [
+      "Defender"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [
+      "heightCm"
+    ],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Rawilson_Batuil",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      },
+      {
+        "label": "National Football Teams",
+        "url": "https://www.national-football-teams.com/player/71952/Rawilson_Batuil.html",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "nationality"
+        ]
+      }
+    ]
+  },
+  "5": {
+    "countryCode": "PH",
+    "nationality": "Philippines",
+    "dateOfBirth": "1999-09-24",
+    "heightCm": 174,
+    "birthPlace": "Kotka, Finland",
+    "positions": [
+      "Midfielder"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Oskari_Kekkonen",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      },
+      {
+        "label": "National Football Teams",
+        "url": "https://www.national-football-teams.com/player/84897/Oskari_Kekkonen.html",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "nationality"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "countryCode": "AR",
+    "nationality": "Argentina",
+    "dateOfBirth": "1995-12-30",
+    "heightCm": 187,
+    "birthPlace": "Bahía Blanca, Argentina",
+    "positions": [
+      "Winger"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Gonzalo_Di_Renzo",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      }
+    ]
+  },
+  "8": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": "1996-12-03",
+    "heightCm": 154,
+    "birthPlace": "Kedah, Malaysia",
+    "positions": [
+      "Midfielder",
+      "Winger"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Farhan_Roslan",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      },
+      {
+        "label": "National Football Teams",
+        "url": "https://www.national-football-teams.com/player/76117/Farhan_Roslan.html",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "nationality"
+        ]
+      }
+    ]
+  },
+  "9": {
+    "countryCode": "KR",
+    "nationality": "South Korea",
+    "dateOfBirth": "1994-02-22",
+    "heightCm": 177,
+    "birthPlace": "Busan, South Korea",
+    "positions": [
+      "Midfielder",
+      "Forward"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Park_Jung-bin",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      }
+    ]
+  },
+  "10": {
+    "countryCode": "ES",
+    "nationality": "Spain",
+    "dateOfBirth": "1990-10-05",
+    "heightCm": 174,
+    "birthPlace": "Zújar, Spain",
+    "positions": [
+      "Defender",
+      "Midfielder"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Cifu_(footballer%2C_born_1990)",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      }
+    ]
+  },
+  "13": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": "1998-02-13",
+    "heightCm": 171,
+    "birthPlace": "Selangor",
+    "positions": [
+      "Defender"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Dinesh_Rajasingam",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      }
+    ]
+  },
+  "14": {
+    "countryCode": "ES",
+    "nationality": "Spain",
+    "dateOfBirth": "1989-03-02",
+    "heightCm": 184,
+    "birthPlace": "Salamanca, Spain",
+    "positions": [
+      "Defender"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Jos%C3%A9_%C3%81ngel_(footballer%2C_born_March_1989)",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      }
+    ]
+  },
+  "17": {
+    "countryCode": "JP",
+    "nationality": "Japan",
+    "dateOfBirth": "1996-11-12",
+    "heightCm": 174,
+    "birthPlace": "Kasukabe, Saitama, Japan",
+    "positions": [
+      "Midfielder"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Sho_Yamamoto",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      }
+    ]
+  },
+  "18": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": "1994-11-14",
+    "heightCm": null,
+    "birthPlace": "Kulim, Kedah, Malaysia",
+    "positions": [
+      "Midfielder"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [
+      "heightCm"
+    ],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Abdul_Halim_Saari",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      },
+      {
+        "label": "National Football Teams",
+        "url": "https://www.national-football-teams.com/player/73867/Abdul_Halim_Saari.html",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "nationality"
+        ]
+      }
+    ]
+  },
+  "20": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": "1998-01-14",
+    "heightCm": 182,
+    "birthPlace": "Sungai Petani, Kedah, Malaysia",
+    "positions": [
+      "Midfielder"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Fadzrul_Danel",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      }
+    ]
+  },
+  "21": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": null,
+    "heightCm": 160,
+    "birthPlace": "Baling, Malaysia",
+    "positions": [
+      "Winger"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [
+      "dateOfBirth"
+    ],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Fayadh_Zulkifli",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      },
+      {
+        "label": "National Football Teams",
+        "url": "https://www.national-football-teams.com/player/84272/Fayadh_Zulkifli.html",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "nationality"
+        ]
+      }
+    ]
+  },
+  "22": {
+    "countryCode": "AR",
+    "nationality": "Argentina",
+    "dateOfBirth": "1998-05-12",
+    "heightCm": 182,
+    "birthPlace": "Bariloche, Argentina",
+    "positions": [
+      "Goalkeeper"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Juan_Flere",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      }
+    ]
+  },
+  "23": {
+    "countryCode": "NZ",
+    "nationality": "New Zealand",
+    "dateOfBirth": "1999-06-08",
+    "heightCm": 186,
+    "birthPlace": "Lismore, New South Wales, Australia",
+    "positions": [
+      "Forward",
+      "Defender"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Dane_Ingham",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      },
+      {
+        "label": "National Football Teams",
+        "url": "https://www.national-football-teams.com/player/67625/Dane_Ingham.html",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "nationality"
+        ]
+      }
+    ]
+  },
+  "28": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": null,
+    "heightCm": 174,
+    "birthPlace": "Hailsham, England",
+    "positions": [
+      "Forward"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [
+      "dateOfBirth"
+    ],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Darren_Lok",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      },
+      {
+        "label": "National Football Teams",
+        "url": "https://www.national-football-teams.com/player/65492/Darren_Lok.html",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "nationality"
+        ]
+      }
+    ]
+  },
+  "31": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": "1997-02-15",
+    "heightCm": 176,
+    "birthPlace": "Kuala Lumpur, Malaysia",
+    "positions": [
+      "Goalkeeper"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Damien_Lim",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      }
+    ]
+  },
+  "34": {
+    "countryCode": "ES",
+    "nationality": "Spain",
+    "dateOfBirth": "1994-06-24",
+    "heightCm": 186,
+    "birthPlace": "Madrid, Spain",
+    "positions": [
+      "Defender"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Cadete",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      }
+    ]
+  },
+  "70": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": null,
+    "heightCm": null,
+    "birthPlace": null,
+    "positions": [],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      }
+    ]
+  },
+  "72": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": null,
+    "heightCm": null,
+    "birthPlace": null,
+    "positions": [],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      }
+    ]
+  },
+  "76": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": null,
+    "heightCm": null,
+    "birthPlace": null,
+    "positions": [],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      }
+    ]
+  },
+  "88": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": null,
+    "heightCm": null,
+    "birthPlace": null,
+    "positions": [],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      }
+    ]
+  },
+  "33": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": "1997-03-12",
+    "heightCm": 183,
+    "birthPlace": "Singapore",
+    "positions": [
+      "Defender"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Dominic_Tan",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      },
+      {
+        "label": "National Football Teams",
+        "url": "https://www.national-football-teams.com/player/74410/Dominic_Tan.html",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "nationality"
+        ]
+      }
+    ]
+  }
+}
