@@ -5,6 +5,10 @@ export const jerseyPortraits = {
   {src:'assets/players/7-third.webp?v=two-stripe-collar-20261211',en:'Third · Mockup',bm:'Ketiga · Mockup'}
  ]
 };
+jerseyPortraits['22']=[
+ {src:'assets/players/22-sky.webp',keeper:true,color:'#cbe9f4',en:'Light blue · Mockup',bm:'Biru muda · Mockup'},
+ {src:'assets/players/22-green.webp',keeper:true,color:'#1d9f58',en:'Green · Mockup',bm:'Hijau · Mockup'}
+];
 // Each paired asset holds blue on the left and third kit on the right.
 for(const number of [2,3,5,8,9,10,13,14,17,18,20,21,23,28,33,34,70,72,76,88]){
  jerseyPortraits[String(number)]=[
@@ -12,10 +16,10 @@ for(const number of [2,3,5,8,9,10,13,14,17,18,20,21,23,28,33,34,70,72,76,88]){
   {src:`assets/players/${number}-kits.webp`,part:1,en:'Third · Mockup',bm:'Ketiga · Mockup'}
  ];
 }
-export function jerseyIcon(index){
+export function jerseyIcon(index,kit={}){
  const shape='M9 3 6 4 2 9l4 3 2-2v11h12V10l2 2 4-3-4-5-3-1c0 3-6 3-6 0Z';
- const color=['#ef334e','#159bdf','#f3f5fa'][index]||'#f3f5fa';
- return `<svg viewBox="0 0 28 24" aria-hidden="true" focusable="false"><path d="${shape}" fill="${color}" stroke="#d8e7fa" stroke-width="1.2" stroke-linejoin="round"/>${index===2?'<path d="M9 6v14" stroke="#ed334e" stroke-width="3"/><path d="M19 6v14" stroke="#138ed0" stroke-width="3"/>':''}<path d="M11 4q3 3 6 0" fill="none" stroke="white" stroke-width="1"/><circle cx="18" cy="9" r="1.3" fill="white"/></svg>`;
+ const color=kit.color||['#ef334e','#159bdf','#f3f5fa'][index]||'#f3f5fa';
+ return `<svg viewBox="0 0 28 24" aria-hidden="true" focusable="false"><path d="${shape}" fill="${color}" stroke="#d8e7fa" stroke-width="1.2" stroke-linejoin="round"/>${index===2&&!kit.keeper?'<path d="M9 6v14" stroke="#ed334e" stroke-width="3"/><path d="M19 6v14" stroke="#138ed0" stroke-width="3"/>':''}<path d="M11 4q3 3 6 0" fill="none" stroke="white" stroke-width="1"/><circle cx="18" cy="9" r="1.3" fill="white"/></svg>`;
 }
 export function mountJerseyGallery(root,{language='en',interval=5000}={}){
  const slides=[...root.querySelectorAll('[data-jersey-slide]')];
