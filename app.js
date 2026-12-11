@@ -172,10 +172,11 @@ const squadProfile=()=>{
  const stat=(label,key)=>'<div class="profile-stat"><strong>'+statValue(p[key])+'</strong><span>'+label+'</span></div>';
  const metric=(label,value)=>'<div class="player-feature-metric"><strong>'+value+'</strong><span>'+label+'</span></div>';
  const isKeeper=String(p.position).toUpperCase()==='GK';
- const cleanSheets=isKeeper?verifiedKeeperCleanSheets(p,records,allMatches()):[];
- const displayMinutes=(isKeeper?records.some(r=>r.seconds>0||r.appeared&&r.seconds===0):records.length)?durationLabel(total.seconds):'—';
- const seasonMetrics=isKeeper?metric(homeText('Saves','Selamatan'),'—')+metric(homeText('Clean Sheets','Tanpa Bolos'),cleanSheets.length||'—'):metric(homeText('Goals','Gol'),statValue(p.goals))+metric(homeText('Assists','Bantuan gol'),statValue(p.assists));
- const keeperNote=isKeeper?' '+homeText('Clean sheets count verified full matches only. A dash means not verified.','Tanpa bolos dikira untuk perlawanan penuh yang disahkan sahaja. Sengkang bermaksud belum disahkan.')+(cleanSheets.length?' '+cleanSheets.map(item=>'<a href="'+esc(item.source)+'" target="_blank" rel="noopener noreferrer">'+esc(item.label)+' ↗</a>').join(' · '):''):'';
+ const keeperSnapshot=isKeeper&&normalizePlayerName(p.name)==='JUANFLERE';
+ const cleanSheets=keeperSnapshot?verifiedKeeperCleanSheets(p,records,allMatches()):[];
+ const displayMinutes=(keeperSnapshot?records.some(r=>r.seconds>0||r.appeared&&r.seconds===0):records.length)?durationLabel(total.seconds):'—';
+ const seasonMetrics=keeperSnapshot?metric(homeText('Saves','Selamatan'),'—')+metric(homeText('Clean Sheets','Tanpa Bolos'),cleanSheets.length||'—'):metric(homeText('Goals','Gol'),statValue(p.goals))+metric(homeText('Assists','Bantuan gol'),statValue(p.assists));
+ const keeperNote=keeperSnapshot?' '+homeText('Clean sheets count verified full matches only. A dash means not verified.','Tanpa bolos dikira untuk perlawanan penuh yang disahkan sahaja. Sengkang bermaksud belum disahkan.')+(cleanSheets.length?' '+cleanSheets.map(item=>'<a href="'+esc(item.source)+'" target="_blank" rel="noopener noreferrer">'+esc(item.label)+' ↗</a>').join(' · '):''):'';
  const extraJerseys=(jerseyPortraits[String(p.number)]||[]).filter(kit=>Boolean(kit.keeper)===isKeeper);
  const photoFallback='<svg class="player-feature-placeholder" viewBox="0 0 240 320" fill="currentColor" aria-hidden="true"><circle cx="120" cy="86" r="50"/><path d="M22 320V235a98 98 0 0 1 196 0v85z"/></svg>';
  return '<section class="squad-profile squad-profile--showcase squad-profile--compact"><button type="button" class="profile-back" data-back-players>‹ '+homeText('Back to Players','Kembali ke Pemain')+'</button>'+
