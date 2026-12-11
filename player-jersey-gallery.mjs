@@ -7,8 +7,8 @@ export const jerseyPortraits = {
 };
 for(const number of [1,22,31,36]){
  jerseyPortraits[String(number)]=[
-  {src:`assets/players/${number}-purple.webp?v=20261211-juan-game`,keeper:true,color:'#8b38ad',en:'Purple · Mockup',bm:'Ungu · Mockup'},
-  {src:[22,36].includes(number)?`assets/players/${number}-sky.webp?v=20261211-juan-game`:`assets/players/${number}-keeper-kits.webp`,part:[22,36].includes(number)?undefined:0,keeper:true,color:'#cbe9f4',en:'Light blue · Mockup',bm:'Biru muda · Mockup'}
+  {src:`assets/players/${number}-purple.webp?v=${number===36?'20261211-liwisleo-layered-sponsors':'20261211-juan-game'}`,keeper:true,color:'#8b38ad',en:'Purple · Mockup',bm:'Ungu · Mockup'},
+  {src:[22,36].includes(number)?`assets/players/${number}-sky.webp?v=${number===36?'20261211-liwisleo-layered-sponsors':'20261211-juan-game'}`:`assets/players/${number}-keeper-kits.webp`,part:[22,36].includes(number)?undefined:0,keeper:true,color:'#cbe9f4',en:'Light blue · Mockup',bm:'Biru muda · Mockup'}
  ];
 }
 // Each paired asset holds blue on the left and third kit on the right.
