@@ -39,5 +39,6 @@ button.home-quick-standing{display:grid;grid-template-columns:minmax(0,1fr) auto
 .home-calendar .cal-day:has(.cal-score){min-height:clamp(48px,6vw,70px)}
 
 /* Today is a neutral white outline, never a match outcome colour. */
-.home-calendar .cal-day.cal-today:not(:focus-visible){outline:1px solid #f4f8ff;outline-offset:-2px;border-radius:10px}
-.home-calendar .cal-day.cal-today .cal-date{background:#233855;color:#f4f8ff}
+.home-calendar .cal-day.cal-today:not(:focus-visible){outline:0}
+.home-calendar .cal-day.cal-today .cal-date{background:#233855;color:#f4f8ff;outline:1px solid #f4f8ff;outline-offset:3px;border-radius:50%}
+.home-calendar .cal-day.cal-today .cal-fixture{outline:1px solid #f4f8ff;outline-offset:3px;border-radius:10px}
