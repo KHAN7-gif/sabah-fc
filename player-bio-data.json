@@ -224,7 +224,7 @@
     "positions": [
       "Winger"
     ],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -256,6 +256,13 @@
           "heightCm",
           "birthPlace",
           "positions"
+        ]
+      },
+      {
+        "label": "FotMob · Preferred foot",
+        "url": "https://www.fotmob.com/players/617248/gonzalo-di-renzo",
+        "fields": [
+          "preferredFoot"
         ]
       }
     ],
@@ -998,218 +1005,6 @@
       "origin": "MFL roster screenshot supplied by user"
     }
   },
-  "34": {
-    "countryCode": "ES",
-    "nationality": "Spain",
-    "dateOfBirth": "1994-06-24",
-    "heightCm": 186,
-    "birthPlace": "Madrid, Spain",
-    "positions": [
-      "Defender"
-    ],
-    "preferredFoot": null,
-    "playingStyle": null,
-    "checkedOn": "2026-12-11",
-    "conflicts": [],
-    "sources": [
-      {
-        "label": "MFL roster · user-supplied screenshot",
-        "url": "https://www.malaysianfootballleague.com/Home/Sport?&WHurl=%2Fteam%2F5337%2Froster",
-        "origin": "user-supplied screenshot",
-        "fields": [
-          "rosterName",
-          "number",
-          "squadPosition",
-          "ageSnapshot"
-        ]
-      },
-      {
-        "label": "Sabah squad · Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
-        "fields": [
-          "nationality",
-          "squad"
-        ]
-      },
-      {
-        "label": "Player profile · DBpedia",
-        "url": "https://dbpedia.org/resource/Cadete",
-        "fields": [
-          "dateOfBirth",
-          "heightCm",
-          "birthPlace",
-          "positions"
-        ]
-      }
-    ],
-    "rosterName": "ENRIQUE LOPEZ FERNANDEZ",
-    "squadPosition": "Defender",
-    "ageSnapshot": {
-      "value": 32,
-      "recordedOn": "2026-12-11",
-      "origin": "MFL roster screenshot supplied by user"
-    }
-  },
-  "70": {
-    "countryCode": "MY",
-    "nationality": "Malaysia",
-    "dateOfBirth": null,
-    "heightCm": null,
-    "birthPlace": null,
-    "positions": [],
-    "preferredFoot": null,
-    "playingStyle": null,
-    "checkedOn": "2026-12-11",
-    "conflicts": [],
-    "sources": [
-      {
-        "label": "MFL roster · user-supplied screenshot",
-        "url": "https://www.malaysianfootballleague.com/Home/Sport?&WHurl=%2Fteam%2F5337%2Froster",
-        "origin": "user-supplied screenshot",
-        "fields": [
-          "rosterName",
-          "number",
-          "squadPosition",
-          "ageSnapshot"
-        ]
-      },
-      {
-        "label": "Sabah squad · Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
-        "fields": [
-          "nationality",
-          "squad"
-        ]
-      }
-    ],
-    "rosterName": "MUHAMMAD FAKRUL IMAN BIN NASZARI",
-    "squadPosition": "Midfielder",
-    "ageSnapshot": {
-      "value": 25,
-      "recordedOn": "2026-12-11",
-      "origin": "MFL roster screenshot supplied by user"
-    }
-  },
-  "72": {
-    "countryCode": "MY",
-    "nationality": "Malaysia",
-    "dateOfBirth": null,
-    "heightCm": null,
-    "birthPlace": null,
-    "positions": [],
-    "preferredFoot": null,
-    "playingStyle": null,
-    "checkedOn": "2026-12-11",
-    "conflicts": [],
-    "sources": [
-      {
-        "label": "MFL roster · user-supplied screenshot",
-        "url": "https://www.malaysianfootballleague.com/Home/Sport?&WHurl=%2Fteam%2F5337%2Froster",
-        "origin": "user-supplied screenshot",
-        "fields": [
-          "rosterName",
-          "number",
-          "squadPosition",
-          "ageSnapshot"
-        ]
-      },
-      {
-        "label": "Sabah squad · Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
-        "fields": [
-          "nationality",
-          "squad"
-        ]
-      }
-    ],
-    "rosterName": "MOHD SHAHRULNIZAM ABDULLAH",
-    "squadPosition": "Defender",
-    "ageSnapshot": {
-      "value": 20,
-      "recordedOn": "2026-12-11",
-      "origin": "MFL roster screenshot supplied by user"
-    }
-  },
-  "76": {
-    "countryCode": "MY",
-    "nationality": "Malaysia",
-    "dateOfBirth": null,
-    "heightCm": null,
-    "birthPlace": null,
-    "positions": [],
-    "preferredFoot": null,
-    "playingStyle": null,
-    "checkedOn": "2026-12-11",
-    "conflicts": [],
-    "sources": [
-      {
-        "label": "MFL roster · user-supplied screenshot",
-        "url": "https://www.malaysianfootballleague.com/Home/Sport?&WHurl=%2Fteam%2F5337%2Froster",
-        "origin": "user-supplied screenshot",
-        "fields": [
-          "rosterName",
-          "number",
-          "squadPosition",
-          "ageSnapshot"
-        ]
-      },
-      {
-        "label": "Sabah squad · Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
-        "fields": [
-          "nationality",
-          "squad"
-        ]
-      }
-    ],
-    "rosterName": "ROZACKLYE YANAM",
-    "squadPosition": "Defender",
-    "ageSnapshot": {
-      "value": 25,
-      "recordedOn": "2026-12-11",
-      "origin": "MFL roster screenshot supplied by user"
-    }
-  },
-  "88": {
-    "countryCode": "MY",
-    "nationality": "Malaysia",
-    "dateOfBirth": null,
-    "heightCm": null,
-    "birthPlace": null,
-    "positions": [],
-    "preferredFoot": null,
-    "playingStyle": null,
-    "checkedOn": "2026-12-11",
-    "conflicts": [],
-    "sources": [
-      {
-        "label": "MFL roster · user-supplied screenshot",
-        "url": "https://www.malaysianfootballleague.com/Home/Sport?&WHurl=%2Fteam%2F5337%2Froster",
-        "origin": "user-supplied screenshot",
-        "fields": [
-          "rosterName",
-          "number",
-          "squadPosition",
-          "ageSnapshot"
-        ]
-      },
-      {
-        "label": "Sabah squad · Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
-        "fields": [
-          "nationality",
-          "squad"
-        ]
-      }
-    ],
-    "rosterName": "RUSDI BIN ROSLAN",
-    "squadPosition": "Midfielder",
-    "ageSnapshot": {
-      "value": 24,
-      "recordedOn": "2026-12-11",
-      "origin": "MFL roster screenshot supplied by user"
-    }
-  },
   "33": {
     "countryCode": "MY",
     "nationality": "Malaysia",
@@ -1259,6 +1054,58 @@
     "squadPosition": "Defender",
     "ageSnapshot": {
       "value": 29,
+      "recordedOn": "2026-12-11",
+      "origin": "MFL roster screenshot supplied by user"
+    }
+  },
+  "34": {
+    "countryCode": "ES",
+    "nationality": "Spain",
+    "dateOfBirth": "1994-06-24",
+    "heightCm": 186,
+    "birthPlace": "Madrid, Spain",
+    "positions": [
+      "Defender"
+    ],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "MFL roster · user-supplied screenshot",
+        "url": "https://www.malaysianfootballleague.com/Home/Sport?&WHurl=%2Fteam%2F5337%2Froster",
+        "origin": "user-supplied screenshot",
+        "fields": [
+          "rosterName",
+          "number",
+          "squadPosition",
+          "ageSnapshot"
+        ]
+      },
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      },
+      {
+        "label": "Player profile · DBpedia",
+        "url": "https://dbpedia.org/resource/Cadete",
+        "fields": [
+          "dateOfBirth",
+          "heightCm",
+          "birthPlace",
+          "positions"
+        ]
+      }
+    ],
+    "rosterName": "ENRIQUE LOPEZ FERNANDEZ",
+    "squadPosition": "Defender",
+    "ageSnapshot": {
+      "value": 32,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
     }
@@ -1451,6 +1298,166 @@
     "squadPosition": "Defender",
     "ageSnapshot": {
       "value": 20,
+      "recordedOn": "2026-12-11",
+      "origin": "MFL roster screenshot supplied by user"
+    }
+  },
+  "70": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": null,
+    "heightCm": null,
+    "birthPlace": null,
+    "positions": [],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "MFL roster · user-supplied screenshot",
+        "url": "https://www.malaysianfootballleague.com/Home/Sport?&WHurl=%2Fteam%2F5337%2Froster",
+        "origin": "user-supplied screenshot",
+        "fields": [
+          "rosterName",
+          "number",
+          "squadPosition",
+          "ageSnapshot"
+        ]
+      },
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      }
+    ],
+    "rosterName": "MUHAMMAD FAKRUL IMAN BIN NASZARI",
+    "squadPosition": "Midfielder",
+    "ageSnapshot": {
+      "value": 25,
+      "recordedOn": "2026-12-11",
+      "origin": "MFL roster screenshot supplied by user"
+    }
+  },
+  "72": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": null,
+    "heightCm": null,
+    "birthPlace": null,
+    "positions": [],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "MFL roster · user-supplied screenshot",
+        "url": "https://www.malaysianfootballleague.com/Home/Sport?&WHurl=%2Fteam%2F5337%2Froster",
+        "origin": "user-supplied screenshot",
+        "fields": [
+          "rosterName",
+          "number",
+          "squadPosition",
+          "ageSnapshot"
+        ]
+      },
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      }
+    ],
+    "rosterName": "MOHD SHAHRULNIZAM ABDULLAH",
+    "squadPosition": "Defender",
+    "ageSnapshot": {
+      "value": 20,
+      "recordedOn": "2026-12-11",
+      "origin": "MFL roster screenshot supplied by user"
+    }
+  },
+  "76": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": null,
+    "heightCm": null,
+    "birthPlace": null,
+    "positions": [],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "MFL roster · user-supplied screenshot",
+        "url": "https://www.malaysianfootballleague.com/Home/Sport?&WHurl=%2Fteam%2F5337%2Froster",
+        "origin": "user-supplied screenshot",
+        "fields": [
+          "rosterName",
+          "number",
+          "squadPosition",
+          "ageSnapshot"
+        ]
+      },
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      }
+    ],
+    "rosterName": "ROZACKLYE YANAM",
+    "squadPosition": "Defender",
+    "ageSnapshot": {
+      "value": 25,
+      "recordedOn": "2026-12-11",
+      "origin": "MFL roster screenshot supplied by user"
+    }
+  },
+  "88": {
+    "countryCode": "MY",
+    "nationality": "Malaysia",
+    "dateOfBirth": null,
+    "heightCm": null,
+    "birthPlace": null,
+    "positions": [],
+    "preferredFoot": null,
+    "playingStyle": null,
+    "checkedOn": "2026-12-11",
+    "conflicts": [],
+    "sources": [
+      {
+        "label": "MFL roster · user-supplied screenshot",
+        "url": "https://www.malaysianfootballleague.com/Home/Sport?&WHurl=%2Fteam%2F5337%2Froster",
+        "origin": "user-supplied screenshot",
+        "fields": [
+          "rosterName",
+          "number",
+          "squadPosition",
+          "ageSnapshot"
+        ]
+      },
+      {
+        "label": "Sabah squad · Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sabah_F.C._(Malaysia)",
+        "fields": [
+          "nationality",
+          "squad"
+        ]
+      }
+    ],
+    "rosterName": "RUSDI BIN ROSLAN",
+    "squadPosition": "Midfielder",
+    "ageSnapshot": {
+      "value": 24,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
     }

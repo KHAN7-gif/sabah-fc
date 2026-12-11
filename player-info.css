@@ -23,3 +23,5 @@
 .bio-sources a{color:#9ef0ec;overflow-wrap:anywhere}.bio-sources li{margin:8px 0}
 @media(max-width:700px){.bio-content{width:100%}.bio-photo{display:none}.bio-visuals{gap:5px;grid-template-columns:65px minmax(100px,1fr) 65px}.bio-role{font-size:12px}.bio-facts>div{gap:9px}.bio-identity small{font-size:8px}.bio-radar text{font-size:10px}}
 .player-info-game>.bio-heading{display:block;position:static;min-height:0;padding:0;margin:0 0 18px;border:0;border-radius:0;box-shadow:none;background:none;backdrop-filter:none}
+
+.bio-facts dd.bio-nationality{display:flex;align-items:center;justify-content:flex-end;gap:8px}.bio-nationality-flag{object-fit:contain;flex:none;border-radius:3px}
