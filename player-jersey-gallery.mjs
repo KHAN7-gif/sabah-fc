@@ -2,7 +2,7 @@
 export const jerseyPortraits = {
  '7': [
   {src:'assets/players/7-blue.webp?v=actual-kit-20261211',en:'Blue · Mockup',bm:'Biru · Mockup'},
-  {src:'assets/players/7-third.webp?v=actual-third-20261211',en:'Third · Mockup',bm:'Ketiga · Mockup'}
+  {src:'assets/players/7-third.webp?v=two-stripe-collar-20261211',en:'Third · Mockup',bm:'Ketiga · Mockup'}
  ]
 };
 export function jerseyIcon(index){
