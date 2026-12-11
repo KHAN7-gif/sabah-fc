@@ -1269,7 +1269,7 @@
     "heightCm": null,
     "birthPlace": null,
     "positions": [],
-    "preferredFoot": null,
+    "preferredFoot": "Right",
     "playingStyle": null,
     "checkedOn": "2026-12-11",
     "conflicts": [],
@@ -1284,6 +1284,13 @@
           "squadPosition",
           "ageSnapshot"
         ]
+      },
+      {
+        "label": "Football Manager 26 · Preferred foot (provisional)",
+        "url": "https://database.footballmanagerblog.org/fm26/players/2000400167-liwisleo-subin",
+        "fields": [
+          "preferredFoot"
+        ]
       }
     ],
     "rosterName": "LIWISLEO SUBIN",
@@ -1292,7 +1299,9 @@
       "value": 20,
       "recordedOn": "2026-12-11",
       "origin": "MFL roster screenshot supplied by user"
-    }
+    },
+    "preferredFootStatus": "provisional-fm26",
+    "preferredFootCheckedOn": "2026-12-12"
   },
   "37": {
     "countryCode": null,
