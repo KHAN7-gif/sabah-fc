@@ -1,7 +1,7 @@
 // Additional jersey portraits are mockups, kept separate from the original player photo.
 export const jerseyPortraits = {
  '7': [
-  {src:'assets/players/7-blue.webp',en:'Blue · Mockup',bm:'Biru · Mockup'},
+  {src:'assets/players/7-blue.webp?v=actual-kit-20261211',en:'Blue · Mockup',bm:'Biru · Mockup'},
   {src:'assets/players/7-third.webp',en:'Third · Mockup',bm:'Ketiga · Mockup'}
  ]
 };
