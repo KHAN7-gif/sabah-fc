@@ -37,3 +37,7 @@ button.home-quick-standing{display:grid;grid-template-columns:minmax(0,1fr) auto
 .home-calendar .cal-score--draw{background:#475569}
 .home-calendar .cal-score--loss{background:#a12e48}
 .home-calendar .cal-day:has(.cal-score){min-height:clamp(48px,6vw,70px)}
+
+/* Today is a neutral white outline, never a match outcome colour. */
+.home-calendar .cal-day.cal-today:not(:focus-visible){outline:1px solid #f4f8ff;outline-offset:-2px;border-radius:10px}
+.home-calendar .cal-day.cal-today .cal-date{background:#233855;color:#f4f8ff}
