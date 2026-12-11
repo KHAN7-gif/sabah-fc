@@ -32,7 +32,7 @@ with sync_playwright() as p:
      page.locator(f'[data-jersey-select="{part}"]').click()
      image=page.locator('[data-jersey-slide]:visible img')
      if number==36:
-      assert page.locator('[data-jersey-slide]:visible [data-keeper-placeholder]').count()==1
+      assert ('36-purple.webp' if part==1 else '36-sky.webp') in image.get_attribute('src')
      elif number in [1,31]:
       assert (f'{number}-purple.webp' if part==1 else f'{number}-keeper-kits.webp') in image.get_attribute('src')
      if number in [1,22,31,36]:
