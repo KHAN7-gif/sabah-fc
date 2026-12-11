@@ -887,6 +887,76 @@
         }
       ],
       "source": "Keputusan dan rekod gol, assist serta kad kuning berdasarkan gambar ringkasan Sabah FC–Melaka FC yang dibekalkan pengguna. Nama pemain Sabah menggunakan nama penuh roster; nama pemain Melaka dikekalkan seperti yang terlihat dalam gambar."
+    },
+    {
+      "competition": "league",
+      "home": "Sabah FC",
+      "away": "Kuala Lumpur City FC",
+      "date": "2026-12-11",
+      "time": "17:00",
+      "venue": "Stadium Likas",
+      "round": 10,
+      "status": "FULL TIME",
+      "homeScore": 0,
+      "awayScore": 2,
+      "refIndex": 9,
+      "events": [
+        {
+          "type": "yellow",
+          "minute": "33′",
+          "player": "GONZALO IGNACIO DI RENZO",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "goal",
+          "minute": "38′",
+          "player": "Sadat F.",
+          "team": "Kuala Lumpur City FC"
+        },
+        {
+          "type": "assist",
+          "minute": "38′",
+          "player": "Amir F.",
+          "team": "Kuala Lumpur City FC"
+        },
+        {
+          "type": "yellow",
+          "minute": "42′",
+          "player": "Azizi M. K.",
+          "team": "Kuala Lumpur City FC"
+        },
+        {
+          "type": "goal",
+          "minute": "44′",
+          "player": "Amir F.",
+          "team": "Kuala Lumpur City FC"
+        },
+        {
+          "type": "yellow",
+          "minute": "46′",
+          "player": "Gallifuoco G.",
+          "team": "Kuala Lumpur City FC"
+        },
+        {
+          "type": "yellow",
+          "minute": "67′",
+          "player": "MOHD FADZRUL DANEL BIN MOHD NIZAM",
+          "team": "Sabah FC"
+        },
+        {
+          "type": "yellow",
+          "minute": "67′",
+          "player": "Amir F.",
+          "team": "Kuala Lumpur City FC"
+        },
+        {
+          "type": "yellow",
+          "minute": "90+5′",
+          "player": "Bakri H.",
+          "team": "Kuala Lumpur City FC"
+        }
+      ],
+      "source": "Keputusan, gol, assist dan kad kuning berdasarkan gambar ringkasan Sabah FC–Kuala Lumpur City yang dibekalkan pengguna. Nama penuh pemain Sabah mengikut roster; nama pemain KL City dikekalkan seperti dalam gambar."
     }
   ],
   "teams": [
@@ -903,7 +973,7 @@
   ],
   "about": "Portal komuniti Sabah FC. Bukan laman rasmi kelab.",
   "schemaVersion": 1,
-  "revision": "sabah-melaka-events-20261205",
+  "revision": "sabah-kl-city-events-20261211",
   "playerProfiles": {
     "2": {
       "name": "ABDUL HANAFIE BIN TOKYO ABDUL HASIM",
@@ -1286,5 +1356,5 @@
       "country2": ""
     }
   },
-  "updatedAt": "2026-12-05T12:02:23.878Z"
+  "updatedAt": "2026-12-11T11:10:40.429Z"
 }
