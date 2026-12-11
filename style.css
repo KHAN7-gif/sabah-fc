@@ -983,3 +983,18 @@ footer{line-height:1.7}
 .three-goal-results button{min-height:44px;padding:9px 12px;border-radius:10px}
 .three-goal-filters input,.three-goal-filters select{background:#142b50;color:#f0f5ff;border-color:#607596}
 .three-goal-filters input::placeholder{color:#c4d1e7;opacity:1}
+
+.admin-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.admin-summary>div{padding:16px;border:1px solid #526b91;border-radius:14px;background:#193457;min-width:0}
+.admin-summary small,.admin-summary strong{display:block;overflow-wrap:anywhere}
+.admin-summary small{color:#c4d1e7;margin-bottom:8px}
+.admin-help{line-height:1.6;color:#d9e4f7}
+.admin-fixture-filters{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:16px 0}
+.admin-fixture-filters label{display:grid;gap:7px;min-width:0}
+.admin-fixture-filters input,.admin-fixture-filters select{width:100%;min-width:0;min-height:44px;background:#142b50;color:#f0f5ff;border:1px solid #607596;border-radius:10px;padding:10px}
+.admin-fixture-item>span{min-width:0;overflow-wrap:anywhere}
+.admin-fixture-item strong,.admin-fixture-item small{display:block}
+.admin-fixture-item small{color:#c4d1e7;margin-top:7px}
+.admin-fixture-item[hidden],[data-admin-fixture-empty][hidden]{display:none!important}
+.admin-dashboard button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:520px){.admin-summary{grid-template-columns:1fr}.admin-summary>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px}.admin-summary small{margin:0}.admin-fixture-filters{grid-template-columns:1fr}.admin-fixture-item{gap:12px}.admin-fixture-item button{min-height:44px;flex-shrink:0}}
