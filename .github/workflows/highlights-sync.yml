@@ -1,0 +1,39 @@
+name: Sync MFL match highlights
+on:
+  schedule:
+    - cron: '23 2,14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: sync-mfl-highlights
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 1
+      - name: Verify matcher and sync official videos
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test tests/highlights-sync.test.mjs
+          if [[ -z "$YOUTUBE_API_KEY" ]]; then
+            echo "::notice::Add the YOUTUBE_API_KEY repository secret to activate video syncing."
+            exit 0
+          fi
+          git fetch --depth=1 origin highlights-data
+          work="$(mktemp -d)"
+          git worktree add --detach "$work" FETCH_HEAD
+          node scripts/sync-highlights.mjs published-data.json "$work/highlights.json"
+          git -C "$work" add highlights.json
+          if git -C "$work" diff --cached --quiet; then exit 0; fi
+          git -C "$work" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Sync official Sabah FC highlights"
+          git -C "$work" push origin HEAD:refs/heads/highlights-data
