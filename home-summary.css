@@ -29,3 +29,11 @@ button.home-quick-standing{display:grid;grid-template-columns:minmax(0,1fr) auto
  .home-quick-games{grid-template-columns:repeat(2,minmax(0,1fr))}
  button.home-quick-standing{grid-template-columns:minmax(0,1fr) auto auto auto;gap:clamp(10px,3vw,34px)}
 }
+
+/* Calendar: only completed matches have a colour-coded score under the crest. */
+.home-calendar .cal-fixture{display:grid;justify-items:center;align-content:center;gap:2px;min-width:0}
+.home-calendar .cal-score{border-radius:.35rem;padding:1px 4px;font-size:clamp(.68rem,1.1vw,.88rem);line-height:1.2;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+.home-calendar .cal-score--win{color:#bbf7d0;background:#124b3a}
+.home-calendar .cal-score--draw{color:#f1f5f9;background:#475569}
+.home-calendar .cal-score--loss{color:#ffe4e6;background:#762841}
+.home-calendar .cal-day:has(.cal-score){min-height:clamp(48px,6vw,70px)}
