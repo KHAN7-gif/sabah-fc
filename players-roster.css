@@ -1,0 +1,60 @@
+/* Public roster controls only. Keep the existing player cards and grid. */
+.portal-page--players .squad-page--roster .squad-header {
+  margin: 0 0 14px;
+  padding: 14px 18px;
+}
+.squad-page--roster .squad-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+.portal-page--players .squad-page--roster .squad-header h2 {
+  margin: 0;
+  line-height: 1.18;
+}
+.squad-page--roster .squad-count {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #e1edff;
+  white-space: nowrap;
+}
+.portal-page--players .squad-page--roster .squad-search {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  margin: 0 0 10px;
+}
+.portal-page--players .squad-page--roster .squad-search input {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding-block: 9px;
+  font-size: 16px;
+}
+.squad-page--roster .squad-filter-short { display: none; }
+@media (max-width: 599px) {
+  .portal-page--players .squad-page--roster .squad-header {
+    margin-bottom: 12px;
+    padding: 11px 13px;
+  }
+  .portal-page--players .squad-page--roster .squad-header h2 {
+    font-size: clamp(20px, 5.6vw, 25px);
+  }
+  .squad-page--roster nav.squad-position-filters {
+    flex-wrap: nowrap;
+    gap: 5px;
+    margin-bottom: 12px !important;
+    padding: 0 !important;
+  }
+  .squad-page--roster .squad-position-filters button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 42px;
+    padding: 4px 1px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .squad-page--roster .squad-filter-full { display: none; }
+  .squad-page--roster .squad-filter-short { display: inline; }
+}
