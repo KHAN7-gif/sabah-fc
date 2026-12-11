@@ -1,0 +1,65 @@
+/* Public profile refresh. Roster cards, player data and Admin stay unchanged. */
+.squad-profile--compact { --profile-line:#3c5b86; --profile-blue:#a7c9ef; }
+.squad-profile--compact .profile-back { min-height:38px; margin:0 0 10px; padding:5px 12px; font-weight:700; }
+.player-feature { border:1px solid var(--profile-line); border-radius:18px; overflow:hidden; background:#0d203b; }
+.player-feature-hero { position:relative; display:flex; align-items:center; min-height:clamp(226px,32vw,328px); padding:18px clamp(16px,4vw,42px); isolation:isolate; background:radial-gradient(ellipse at 74% 38%,#2e65b2 0,transparent 57%),linear-gradient(145deg,#102745,#152e5e 48%,#1b4792); }
+.player-feature-hero:before { content:""; position:absolute; z-index:-1; inset:0; background:repeating-linear-gradient(129deg,transparent 0 46px,#b7d5ff18 47px,transparent 48px 63px); pointer-events:none; }
+.player-feature-copy { position:relative; z-index:1; width:52%; min-width:0; }
+.player-feature-kicker { display:block; letter-spacing:.12em; color:var(--profile-blue); font-size:clamp(.62rem,1.4vw,.77rem); font-weight:800; }
+.player-feature-number { display:block; margin-top:12px; font-weight:900; font-size:clamp(3.35rem,8vw,6.2rem); line-height:.9; color:#ff697f; letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
+.player-feature-number small { font-size:.48em; margin-right:.09em; }
+.player-feature-copy h1 { color:#fff; margin:8px 0 0; max-width:18ch; font-size:clamp(1.3rem,5.6vw,3.15rem); line-height:.98; font-weight:900; overflow-wrap:anywhere; text-transform:uppercase; letter-spacing:-.045em; }
+.player-feature-position { display:inline-flex; align-items:center; gap:6px; color:#eef5ff; margin-top:10px; padding:5px 9px; border:1px solid #9bb5df66; border-radius:999px; background:#10264fd9; font-size:clamp(.65rem,1.6vw,.8rem); font-weight:700; }
+.player-feature-position i, .player-feature-meta i { display:inline-block; flex:none; width:6px; height:6px; border-radius:100%; background:#ff6d84; }
+.player-feature-picture { position:absolute; right:clamp(0px,5vw,75px); bottom:0; width:50%; height:100%; pointer-events:none; color:#a5c6ed; mask-image:linear-gradient(#000 0 83%,transparent 100%); }
+.player-feature-picture .player-feature-photo, .player-feature-placeholder { position:absolute; inset:auto 0 0; display:block; width:100%; height:97%; object-fit:contain; object-position:bottom; }
+.player-feature-placeholder { opacity:.22; height:78%; }
+.player-feature-picture:has(.player-feature-photo[style*="display: none"]) .player-feature-placeholder { opacity:.28; }
+.player-feature-stats { padding:11px clamp(12px,3vw,24px) 10px; color:#edf5ff; }
+.player-feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:7px 0 4px; }
+.player-feature-grid .player-feature-metric { display:grid; align-content:center; justify-items:center; gap:2px; border:1px solid #3a577e; border-radius:10px; min-height:64px; padding:6px 4px; background:#1b3150;color:#f5f8ff; text-align:center; font:inherit; min-width:0; }
+.player-feature-metric strong { font-size:clamp(1.38rem,3.5vw,2rem); line-height:1; font-variant-numeric:tabular-nums; }
+.player-feature-metric span { font-size:clamp(.61rem,1.3vw,.8rem); color:#d3e2f7; }
+.player-feature-grid .player-feature-minutes { background:#1c4173; cursor:pointer; }
+.player-feature-minutes:hover { border-color:#82b9f7; }
+.player-feature-meta { display:flex; align-items:center; gap:5px 10px; flex-wrap:wrap; font-size:.72rem; min-height:27px; }
+.player-feature-meta > span { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+.player-feature-meta i { width:6px; height:8px; border-radius:1px; background:#f7cc63; }
+.player-feature-meta .player-feature-red i { background:#ff6682; }
+.player-feature-meta button { margin-left:auto; padding:3px 0; cursor:pointer; background:none; border:0; color:#c1dfff; font:inherit; font-weight:750; }
+.player-feature-note { color:#b0c4df; font-size:.72rem; margin:1px 0 0; }
+.squad-profile--compact .player-profile-tabs { margin:13px 0 12px; padding:0; gap:7px; }
+.squad-profile--compact .player-profile-tabs button { min-height:41px; padding:7px 9px; font-size:clamp(.75rem,2.5vw,.95rem); }
+.squad-profile--compact .profile-information, .squad-profile--compact .playing-time-panel { margin-top:0; }
+.squad-profile--compact .profile-information .profile-fields { display:grid; grid-template-columns:1fr; gap:0; }
+.squad-profile--compact .profile-information .profile-fields > div { display:grid; grid-template-columns:minmax(76px,30%) minmax(0,1fr); align-items:center; gap:7px; border:0; border-top:1px solid #43608575; border-radius:0; padding:9px 0; background:none; box-shadow:none; min-height:0; }
+.squad-profile--compact .profile-information .profile-fields small { margin:0; text-transform:none; letter-spacing:0; font-size:.75rem; }
+.squad-profile--compact .profile-information .profile-fields strong { font-size:.86rem; overflow-wrap:anywhere; min-width:0; }
+.squad-profile--compact #playing-time-panel,.squad-profile--compact #player-statistics { scroll-margin-top:90px; }
+.squad-profile--compact .minutes-summary { margin:9px 0 14px; }
+.squad-profile--compact .minutes-total { padding:12px 14px; }
+.squad-profile--compact .minutes-metrics { gap:6px; }
+.squad-profile--compact .minutes-metric { padding:9px 5px; }
+.squad-profile--compact .minutes-game-log { gap:8px; }
+.squad-profile--compact .minutes-game { padding:10px 11px; }
+.minutes-compact-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:center; }
+.minutes-compact-row .minutes-opponent { display:flex; align-items:center; gap:7px; min-width:0; }
+.minutes-compact-row .minutes-opponent div { min-width:0; }
+.minutes-compact-row .minutes-opponent strong { display:block; font-size:clamp(.78rem,2.7vw,1rem); overflow-wrap:anywhere; }
+.minutes-compact-row .minutes-opponent small { display:block; font-size:.65rem; margin-top:2px; color:#bfd0e6; line-height:1.35; }
+.minutes-compact-row .minutes-duration { font-size:clamp(1.15rem,4vw,1.6rem); text-align:right; font-variant-numeric:tabular-nums; }
+.minutes-compact-row .minutes-duration small { font-size:.63rem; }
+.minutes-compact-row .minutes-pending { display:block; max-width:75px; line-height:1.2; }
+.squad-profile--compact .minutes-bar { margin:7px 0 4px; height:4px; }
+.squad-profile--compact .minutes-bar--pending { background:repeating-linear-gradient(90deg,#47607d 0 6px,transparent 6px 10px); }
+.minutes-compact-actions { display:flex; justify-content:space-between; align-items:center; gap:6px 10px; min-height:22px; }
+.minutes-compact-actions > span { font-size:.69rem; color:#b7c9e1; overflow-wrap:anywhere; }
+.minutes-compact-actions button,.minutes-record-note summary,.minutes-record-events a { font:inherit; font-weight:700; color:#c3e1ff; cursor:pointer; }
+.minutes-compact-actions button { flex:none; font-size:.68rem; background:none; border:0; padding:4px 0; }
+.minutes-record-note { color:#becfe4; font-size:.72rem; }
+.minutes-record-note summary { padding:4px 0; }
+.minutes-record-note p { margin:3px 0; }
+.minutes-record-events { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:4px 0; }
+.player-feature button:focus-visible,.squad-profile--compact .minutes-game :is(button,summary,a):focus-visible { outline:2px solid #a3d1ff; outline-offset:2px; }
+@media(max-width:599px){.player-feature-picture{right:1px;width:51%}.squad-profile--compact .playing-time-panel{padding-inline:10px}.squad-profile--compact .minutes-heading{gap:4px}.squad-profile--compact .minutes-heading h2{font-size:1.35rem}.squad-profile--compact .minutes-season{font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){.squad-profile--compact *{scroll-behavior:auto!important}}
