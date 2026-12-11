@@ -25,3 +25,8 @@
 .player-info-game>.bio-heading{display:block;position:static;min-height:0;padding:0;margin:0 0 18px;border:0;border-radius:0;box-shadow:none;background:none;backdrop-filter:none}
 
 .bio-facts dd.bio-nationality{display:flex;align-items:center;justify-content:flex-end;gap:8px}.bio-nationality-flag{object-fit:contain;flex:none;border-radius:3px}
+
+/* Dominant footprint matches the side shown and the text label. */
+.bio-feet [data-foot-side]{fill:#77739a;stroke:#a9a4c6;stroke-width:1;opacity:.43}
+.bio-feet[data-dominant-foot="left"] [data-foot-side="left"],.bio-feet[data-dominant-foot="right"] [data-foot-side="right"],.bio-feet[data-dominant-foot="both"] [data-foot-side]{fill:#91f5d8;stroke:#cefff1;stroke-width:1.5;opacity:1}
+.bio-identity .bio-foot-label b{color:#a0f7df;font-weight:850}
