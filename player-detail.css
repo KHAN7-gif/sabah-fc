@@ -88,3 +88,5 @@
 .player-feature-position .player-position-icon{width:16px;height:16px;flex:none;color:#d7edff}
 
 .profile-season-sources{border-top:1px solid #3a577e80;margin-top:4px;color:#b9cee9;font-size:.75rem}.profile-season-sources summary{cursor:pointer;width:max-content;max-width:100%;padding:7px 0;color:#bfe1ff;font-weight:750}.profile-season-sources p{margin:2px 0 7px}.profile-season-sources h3{font-size:.77rem;margin:9px 0 4px}.profile-season-sources ul{margin:4px 0 7px;padding-left:19px}.profile-season-sources li{margin-bottom:6px}.profile-season-sources button{background:none;border:0;color:#c5e5ff;font:inherit;text-decoration:underline;cursor:pointer}.profile-season-sources a{color:#c5e5ff}
+
+.squad-profile--compact .profile-stats-grid--keeper{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-stats-grid--keeper .profile-stat span{font-size:clamp(.6rem,2vw,.82rem);overflow-wrap:anywhere}.player-competition-breakdown--keeper{overflow-x:auto}.player-competition-breakdown--keeper table{min-width:440px}.player-competition-breakdown--keeper:focus-visible{outline:2px solid #a3d1ff;outline-offset:2px}
