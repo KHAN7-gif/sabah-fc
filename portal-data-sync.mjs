@@ -9,12 +9,12 @@ export function selectPortalData({ published, localData, localProfiles, metadata
   const draft = isObject(localData) && metadata?.pending === true;
   const deploying = remote && admin && metadata?.pending === false && metadata.previousRevision === published.revision &&
     typeof metadata.baseRevision === 'string' && metadata.baseRevision !== published.revision;
-  const useLocal = !remote || draft || deploying;
+  const useLocal = !remote || (draft && admin) || deploying;
   return {
     data: structuredClone(useLocal && isObject(localData) ? localData : remote ? published : fallback),
     profiles: structuredClone(useLocal && isObject(localProfiles) ? localProfiles : remote ? published.playerProfiles || {} : {}),
-    pending: !!draft,
-    baseRevision: (draft || deploying) ? metadata.baseRevision : remote ? published.revision : null,
+    pending: !!(draft && useLocal),
+    baseRevision: ((draft && useLocal) || deploying) ? metadata.baseRevision : remote ? published.revision : null,
     deploying: !!deploying,
     preserveLocal: remote && !useLocal && (isObject(localData) || isObject(localProfiles))
   };

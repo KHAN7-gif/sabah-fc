@@ -8,9 +8,18 @@ const select=extra=>selectPortalData({published,localData,localProfiles,metadata
 test('public viewers use published data rather than stale legacy browser storage',()=>{
  const state=select();assert.equal(state.data.players[0].name,'New player');assert.equal(state.profiles[7].nickname,'NEW');assert.equal(state.preserveLocal,true);
 });
-test('pending edits resume after closing the browser or a remote revision change',()=>{
- for (const admin of [true,false]) for (const baseRevision of ['new','old']) {
-  const state=select({admin,metadata:{pending:true,baseRevision}});
+test('public views keep published events even when an old local draft exists',()=>{
+ for (const baseRevision of ['new','old']) {
+  const state=select({metadata:{pending:true,baseRevision}});
+  assert.equal(state.data.matches[0].events[0].player,'New scorer');
+  assert.equal(state.profiles[7].nickname,'NEW');
+  assert.equal(state.pending,false);assert.equal(state.baseRevision,'new');
+  assert.equal(state.preserveLocal,true);
+ }
+});
+test('admin and offline views can resume pending local edits without losing drafts',()=>{
+ for (const baseRevision of ['new','old']) {
+  const state=select({admin:true,metadata:{pending:true,baseRevision}});
   assert.equal(state.data.players[0].name,'Old player');
   assert.equal(state.profiles[7].nickname,'OLD');
   assert.equal(state.pending,true);assert.equal(state.baseRevision,baseRevision);
