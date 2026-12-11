@@ -58,3 +58,12 @@
   .squad-page--roster .squad-filter-full { display: none; }
   .squad-page--roster .squad-filter-short { display: inline; }
 }
+
+/* Juan's source portrait has a wider body crop; match the other keeper head sizes. */
+.squad-player--portrait .squad-avatar .player-photo[data-local-photo="assets/players/22"] {
+  transform: scale(1.16);
+  transform-origin: 50% 2%;
+}
+.squad-player--portrait:hover .squad-avatar .player-photo[data-local-photo="assets/players/22"] {
+  transform: scale(1.189);
+}
