@@ -5,6 +5,11 @@ export const jerseyPortraits = {
   {src:'assets/players/7-third.webp',en:'Third · Mockup',bm:'Ketiga · Mockup'}
  ]
 };
+export function jerseyIcon(index){
+ const shape='M9 3 6 4 2 9l4 3 2-2v11h12V10l2 2 4-3-4-5-3-1c0 3-6 3-6 0Z';
+ const color=['#ef334e','#159bdf','#f3f5fa'][index]||'#f3f5fa';
+ return `<svg viewBox="0 0 28 24" aria-hidden="true" focusable="false"><path d="${shape}" fill="${color}" stroke="#d8e7fa" stroke-width="1.2" stroke-linejoin="round"/>${index===2?'<path d="M9 6v14" stroke="#ed334e" stroke-width="3"/><path d="M19 6v14" stroke="#138ed0" stroke-width="3"/>':''}<path d="M11 4q3 3 6 0" fill="none" stroke="white" stroke-width="1"/><circle cx="18" cy="9" r="1.3" fill="white"/></svg>`;
+}
 export function mountJerseyGallery(root,{language='en',interval=5000}={}){
  const slides=[...root.querySelectorAll('[data-jersey-slide]')];
  if(slides.length<2)return ()=>{};
@@ -15,8 +20,10 @@ export function mountJerseyGallery(root,{language='en',interval=5000}={}){
  const update=()=>{
   slides.forEach((slide,i)=>{slide.hidden=i!==current});
   buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===current)));
-  toggle.textContent=language==='bm'?(paused?'Main':'Jeda'):(paused?'Play':'Pause');
+  toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+(paused?'<path d="m8 5 11 7-11 7Z" fill="currentColor"/>':'<path d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="4"/>')+'</svg>';
+  toggle.dataset.paused=String(paused);
   toggle.setAttribute('aria-label',language==='bm'?(paused?'Main slaid automatik':'Jeda slaid automatik'):(paused?'Play automatic slideshow':'Pause automatic slideshow'));
+  toggle.title=toggle.getAttribute('aria-label');
  };
  buttons.forEach((button,i)=>button.addEventListener('click',()=>{current=i;paused=true;update()},options));
  toggle.addEventListener('click',()=>{paused=!paused;update()},options);

@@ -21,11 +21,11 @@ with sync_playwright() as p:
   page.wait_for_function('document.querySelector("[data-jersey-select=\\"1\\"]").getAttribute("aria-pressed")==="true"',timeout=7500)
   page.locator('[data-jersey-select="2"]').click()
   assert '7-third.webp' in page.locator('[data-jersey-slide]:visible img').get_attribute('src')
-  assert page.locator('[data-jersey-toggle]').inner_text()=='Play'
+  assert page.locator('[data-jersey-toggle]').get_attribute('aria-label')=='Play automatic slideshow'
   page.locator('[data-language="bm"]').click()
-  assert 'Ketiga' in page.locator('.jersey-controls').inner_text()
+  assert 'Ketiga' in page.locator('[data-jersey-select="2"]').get_attribute('aria-label')
   page.emulate_media(reduced_motion='reduce')
-  page.wait_for_function('document.querySelector("[data-jersey-toggle]").textContent==="Main"')
+  page.wait_for_function('document.querySelector("[data-jersey-toggle]").dataset.paused==="true"')
   page.locator('[data-back-players]').click();page.locator('[data-player-number="33"]').first.click()
   assert page.locator('[data-jersey-gallery]').count()==0
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

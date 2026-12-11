@@ -70,3 +70,7 @@
 .jersey-controls button{min-height:40px;font-size:12px;color:#dceafd;background:#193457;border:1px solid #607596;border-radius:20px;padding:7px 12px;cursor:pointer}
 .jersey-controls button[aria-pressed="true"]{background:#2d67ab;color:white;border-color:#9acbff}
 .jersey-controls [data-jersey-toggle]{margin-left:auto}
+
+.jersey-controls button{width:46px;height:44px;min-height:44px;padding:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:14px}
+.jersey-controls svg{width:28px;height:24px;display:block}
+.jersey-controls button[aria-pressed="true"]{outline:2px solid #9bd9ff;outline-offset:2px}
