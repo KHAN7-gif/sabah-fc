@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '23 2,14 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/highlights-sync.yml'
+      - 'scripts/sync-highlights.mjs'
+      - 'tests/highlights-sync.test.mjs'
 
 permissions:
   contents: write
