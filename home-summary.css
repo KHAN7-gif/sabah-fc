@@ -1,0 +1,31 @@
+/* A compact match centre ahead of the existing schedule and calendar. */
+.home-quick{display:grid;gap:12px;margin:0 0 clamp(18px,3vw,34px)}
+.home-quick-games{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.home-quick-card,.home-quick-standing{min-width:0;border:1px solid #44638c;border-radius:16px;background:linear-gradient(150deg,#18385e,#142b4b);color:#f0f6ff}
+.home-quick-card{padding:clamp(10px,2vw,18px);display:grid;grid-template-rows:auto 1fr;gap:8px}
+.home-quick-card:first-child{border-top:3px solid #e84162}
+.home-quick-card:nth-child(2){border-top:3px solid #37c6ec}
+.home-quick-card h2{margin:0;color:#c5d8f3;font-size:clamp(.83rem,1.5vw,1rem)}
+.home-quick button{cursor:pointer}
+.home-quick button:focus-visible{outline:2px solid #a9e9ff;outline-offset:3px}
+button.home-quick-open{display:grid;gap:8px;width:100%;min-width:0;padding:5px 0 0;border:0;background:transparent;color:inherit;text-align:center;align-content:start}
+.home-quick-match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(5px,1.2vw,16px)}
+.home-quick-club{display:grid;justify-items:center;gap:5px;min-width:0}
+.home-quick-club strong{font-size:clamp(.7rem,1.45vw,.98rem);line-height:1.18;overflow-wrap:anywhere}
+.home-quick-crest{width:clamp(30px,4vw,46px);height:clamp(30px,4vw,46px);display:grid;place-items:center}
+.home-quick-crest img{width:100%;height:100%;object-fit:contain}
+.home-quick-score{font-size:clamp(1.35rem,3vw,2.05rem);font-weight:850;white-space:nowrap;letter-spacing:-.045em}
+.home-quick-details{font-size:.75rem;line-height:1.45;color:#c4d9f6}
+.home-quick-count{display:flex;justify-content:center;gap:5px;color:#c8f2ff;font-size:.75rem;font-variant-numeric:tabular-nums}
+.home-quick-count>span{background:#091d37;border-radius:5px;padding:2px 6px}
+button.home-quick-standing{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;width:100%;padding:10px 14px;text-align:left}
+.home-quick-standing-label{display:grid;gap:2px;min-width:0;line-height:1.25}
+.home-quick-standing-label strong{font-size:.9rem}
+.home-quick-standing-label small{font-size:.73rem;color:#bdd4f4}
+.home-quick-ranking,.home-quick-table{white-space:nowrap}
+.home-quick-table{color:#b9eeff;font-size:.78rem;text-align:right;font-weight:700}
+.home-quick-form{justify-content:start}
+@media(min-width:700px){
+ .home-quick-games{grid-template-columns:repeat(2,minmax(0,1fr))}
+ button.home-quick-standing{grid-template-columns:minmax(0,1fr) auto auto auto;gap:clamp(10px,3vw,34px)}
+}
