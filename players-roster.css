@@ -67,3 +67,10 @@
 .squad-player--portrait:hover .squad-avatar .player-photo[data-local-photo="assets/players/22"] {
   transform: scale(1.189);
 }
+
+/* Consistent position icons across filter chips and profile cards. */
+.squad-page--roster .squad-position-filters button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.squad-page--roster .player-position-icon{width:15px;height:15px;flex:none;color:currentColor}
+.squad-page--roster .squad-player-copy .player-position-icon{width:17px;height:17px}
+@media(max-width:599px){.squad-page--roster .squad-position-filters button{gap:3px;padding-inline:1px}.squad-page--roster .squad-position-filters .player-position-icon{width:13px;height:13px}}
+@media(max-width:360px){.squad-page--roster .squad-position-filters button{font-size:11px;gap:2px}.squad-page--roster .squad-position-filters .player-position-icon{width:11px;height:11px}}

@@ -84,3 +84,5 @@
 .player-feature-picture .player-feature-placeholder{opacity:0}
 
 .player-feature-fullname{margin:7px 0 0;max-width:32ch;color:#dce8fa;font-size:clamp(.7rem,1.3vw,.9rem);font-weight:500;line-height:1.4;overflow-wrap:anywhere;letter-spacing:.015em}
+
+.player-feature-position .player-position-icon{width:16px;height:16px;flex:none;color:#d7edff}
