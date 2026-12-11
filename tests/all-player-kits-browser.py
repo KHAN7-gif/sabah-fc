@@ -28,6 +28,12 @@ with sync_playwright() as p:
      if number!=7:
       assert image.get_attribute('data-jersey-part')==str(part-1)
       assert f'/{number}-kits.webp' in image.get_attribute('src')
+      frame=page.locator('[data-jersey-slide]:visible .jersey-sprite-frame')
+      slot=page.locator('.player-feature-picture').bounding_box();box=frame.bounding_box()
+      assert abs(box['x']+box['width']/2-(slot['x']+slot['width']/2))<1,(number,part)
+      assert abs(box['height']-slot['height']*.97)<1,(number,part)
+      assert abs(box['width']/box['height']-.75)<.01,(number,part)
+      assert abs(image.bounding_box()['width']-box['width']*2)<1,(number,part)
      assert page.locator('[data-jersey-toggle]').get_attribute('data-paused')=='true'
     if number==2:page.screenshot(path=f'/tmp/player-kits-{width}.png')
    else:
