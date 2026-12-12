@@ -288,7 +288,46 @@
         "https://nokomen.com/event/sabah-vs-selangor-r16-1-2026-27/",
         "https://nokomen.com/event/selangor-vs-sabah-r16-2-2026-27/"
       ],
-      "refIndex": 23
+      "refIndex": 23,
+      "matchStats": {
+        "corners": [
+          7,
+          2
+        ],
+        "offsides": [
+          0,
+          2
+        ],
+        "shots": [
+          15,
+          8
+        ],
+        "shotsOffTarget": [
+          4,
+          5
+        ],
+        "shotsOnTarget": [
+          10,
+          3
+        ]
+      },
+      "goalkeeperTeamSaves": {
+        "team": "Sabah FC",
+        "saves": 8,
+        "estimated": true,
+        "method": "opponent shots on target minus goals conceded",
+        "keepers": [
+          {
+            "name": "JUAN FLERE",
+            "minutes": 64
+          },
+          {
+            "name": "DAMIEN CHIEN KHAI LIM",
+            "minutes": 24
+          }
+        ],
+        "individualAllocation": null
+      }
     },
     {
       "round": 2,
