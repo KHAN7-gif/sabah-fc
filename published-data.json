@@ -197,7 +197,17 @@
         "https://nokomen.com/event/selangor-vs-sabah-r16-2-2026-27/"
       ],
       "statsNote": "Statistik pasukan dan kad kuning Sabah berdasarkan gambar MFL. Rekod assist dan kad Selangor berdasarkan rujukan terdahulu.",
-      "refIndex": 22
+      "refIndex": 22,
+      "goalkeeperSaves": [
+        {
+          "number": "22",
+          "name": "JUAN FLERE",
+          "minutes": 90,
+          "saves": 2,
+          "method": "opponent shots on target minus goals conceded",
+          "estimated": true
+        }
+      ]
     },
     {
       "competition": "fa",
