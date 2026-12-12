@@ -16,7 +16,7 @@ export function translateText(value, target=language){
  if(target==='en')result=result.replace(/^Hari Perlawanan (\d+(?:\/22)?)$/,'Matchday $1');
  return match[1]+result+match[3];
 }
-export function languageSwitch(){return '<div class="language-switch" role="group" aria-label="Bahasa / Language">'+[['bm','BM','Bahasa Melayu'],['en','EN','English']].map(([key,label,title])=>'<button type="button" data-language="'+key+'" lang="'+(key==='bm'?'ms':'en')+'" title="'+title+'" aria-pressed="'+(language===key)+'">'+label+'</button>').join('')+'</div>'}
+export function languageSwitch(){return '<div class="language-switch language-dropdown"><details><summary aria-label="Language / Bahasa">'+language.toUpperCase()+' <span aria-hidden="true">⌄</span></summary><div class="language-options">'+[['en','English'],['bm','Bahasa Melayu']].map(([key,title])=>'<button type="button" data-language="'+key+'" lang="'+(key==='bm'?'ms':'en')+'" aria-pressed="'+(language===key)+'">'+title+(language===key?' ✓':'')+'</button>').join('')+'</div></details></div>'}
 export function localizePage(root){
  document.documentElement.lang=language==='bm'?'ms':'en';
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
