@@ -1010,3 +1010,6 @@ footer{line-height:1.7}
 .standing-mode-form .standing-form-dot{width:20px;height:20px;min-width:0;font-size:11px}
 .standing-mode-full td:nth-child(2){min-width:120px}
 .standing-comp-tabs [data-standing-mode]{flex:1;justify-content:center}
+
+/* Sabah highlight without relegation-like red stripe */
+.standing-table tbody tr.sabah-highlight,.standing-table tbody tr.sabah-highlight td:first-child{box-shadow:none!important}
