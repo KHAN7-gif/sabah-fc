@@ -1013,3 +1013,11 @@ footer{line-height:1.7}
 
 /* Sabah highlight without relegation-like red stripe */
 .standing-table tbody tr.sabah-highlight,.standing-table tbody tr.sabah-highlight td:first-child{box-shadow:none!important}
+
+.language-switch.language-dropdown{position:relative;overflow:visible;flex:0 0 auto;padding:0;min-width:0;width:auto;z-index:100}
+.language-dropdown details{position:relative}
+.language-dropdown summary{list-style:none;cursor:pointer;padding:12px 13px;border-radius:12px;background:linear-gradient(135deg,#2878e7,#20c6df);color:white;font-weight:800;white-space:nowrap}
+.language-dropdown summary::-webkit-details-marker{display:none}
+.language-dropdown .language-options{position:absolute;right:0;top:calc(100% + 8px);min-width:165px;background:#142b50;border:1px solid #526b90;border-radius:12px;padding:5px;box-shadow:0 8px 24px #0005;z-index:101}
+.language-dropdown .language-options button{display:block;width:100%;text-align:left;padding:10px;white-space:nowrap;color:white;background:transparent;border:0;border-radius:8px}
+.language-dropdown .language-options button[aria-pressed=true]{background:#24548a}
