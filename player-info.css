@@ -30,3 +30,6 @@
 .bio-feet [data-foot-side]{fill:#77739a;stroke:#a9a4c6;stroke-width:1;opacity:.43}
 .bio-feet[data-dominant-foot="left"] [data-foot-side="left"],.bio-feet[data-dominant-foot="right"] [data-foot-side="right"],.bio-feet[data-dominant-foot="both"] [data-foot-side]{fill:#91f5d8;stroke:#cefff1;stroke-width:1.5;opacity:1}
 .bio-identity .bio-foot-label b{color:#a0f7df;font-weight:850}
+
+.player-feature-copy .player-feature-nationality{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:.85rem;font-weight:700;line-height:1.2;color:inherit;overflow-wrap:anywhere}
+.player-feature-nationality .bio-nationality-flag{display:block}
