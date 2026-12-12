@@ -196,7 +196,7 @@
         "https://nokomen.com/event/sabah-vs-selangor-r16-1-2026-27/",
         "https://nokomen.com/event/selangor-vs-sabah-r16-2-2026-27/"
       ],
-      "statsNote": "Statistik pasukan dan kad kuning Sabah berdasarkan gambar MFL. Rekod assist dan kad Selangor berdasarkan rujukan terdahulu.",
+      "statsNote": "Statistik Piala FA Leg 1 berdasarkan gambar pengguna. Juan Flere #22 disahkan bermain penuh 90 minit; 2 saves ialah anggaran (shots on target Selangor 4 − gol 2), bukan rekod saves rasmi.",
       "refIndex": 22,
       "goalkeeperSaves": [
         {
@@ -327,7 +327,8 @@
           }
         ],
         "individualAllocation": null
-      }
+      },
+      "statsNote": "Statistik Piala FA Leg 2 berdasarkan gambar pengguna; biru Selangor FC, merah Sabah FC. Jumlah anggaran saves Sabah FC = 10 shots on target Selangor − 2 gol = 8. Juan Flere 64 minit dan Damien Chien Khai Lim 24 minit; agihan saves individu belum diketahui dan tidak ditambah pada jumlah pemain."
     },
     {
       "round": 2,
@@ -1112,7 +1113,7 @@
   ],
   "about": "Portal komuniti Sabah FC. Bukan laman rasmi kelab.",
   "schemaVersion": 1,
-  "revision": "mfl-roster-30-20261211",
+  "revision": "fa-cup-gk-saves-20261212-leg1-leg2",
   "playerProfiles": {
     "2": {
       "name": "ABDUL HANAFIE BIN TOKYO ABDUL HASIM",
