@@ -320,10 +320,10 @@ export const faPlayingTime = {
       "competition": "fa",
       "round": 1,
       "leg": 1,
-      "seconds": null,
+      "seconds": 1440,
       "appeared": true,
       "source": "https://www.matchendirect.fr/live-score/sabah-selangor_t7kh4tlw2lh2k8wdlcmh9tec.html",
-      "minutesNote": "Masuk 90+3′; tempoh belum disahkan"
+      "minutesNote": "Tempoh 24 minit disahkan pengguna"
     },
     {
       "date": "2026-09-09",
