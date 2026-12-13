@@ -316,3 +316,20 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-hero-trophy figcaption{position:absolute;z-index:1;right:9px;bottom:7px;font-size:clamp(8px,.7vw,11px);color:#eff4ffe3}
 
 .tv-mode .tv-hub:has(.tv-feature-compact)>.tv-shelf{margin-inline:0}
+
+/* Three featured match slides, with a pause button and remote-selectable indicators. */
+.tv-feature-carousel{position:relative;min-width:0}
+.tv-feature-slide[hidden]{display:none!important}
+.tv-carousel-controls{
+  display:flex;align-items:center;justify-content:center;gap:2px;
+  position:absolute;z-index:2;left:50%;bottom:clamp(5px,1.3vh,14px);transform:translateX(-50%);
+  padding:1px 5px;background:#0b142cbb;border:1px solid #bddcff3f;border-radius:999px;
+}
+.tv-carousel-controls>button{
+  flex:none;display:grid;place-items:center;min-width:clamp(21px,2.2vw,36px);min-height:clamp(21px,2.2vw,36px);padding:0;
+  border:0;background:transparent;color:#edf6ff;border-radius:999px;font-size:clamp(10px,1.05vw,16px);cursor:pointer;
+}
+.tv-carousel-dot>span{display:block;width:6px;height:6px;border-radius:999px;background:#b8c8e39c}
+.tv-carousel-dot[aria-current=true]>span{width:14px;background:#f7faff}
+.tv-carousel-controls>button:focus-visible{outline:2px solid #dfefff!important;outline-offset:-2px!important}
+@media(prefers-reduced-motion:no-preference){.tv-feature-slide:not([hidden]){animation:tvFeatureIn .32s ease both}@keyframes tvFeatureIn{from{opacity:.6;transform:translateX(7px)}to{opacity:1;transform:translateX(0)}}}

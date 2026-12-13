@@ -68,11 +68,50 @@
     shade.addEventListener('click',()=>setMenu(false));
     app.append(trigger,shade);
   }
+  let carouselPaused=false, carouselTimer;
+  function mountCarousel(){
+    clearTimeout(carouselTimer);
+    const carousel=app.querySelector('.tv-feature-carousel');
+    if(!carousel)return;
+    const slides=[...carousel.querySelectorAll('[data-tv-slide]')];
+    const dots=[...carousel.querySelectorAll('[data-tv-slide-select]')];
+    const pause=carousel.querySelector('[data-tv-carousel-pause]');
+    if(slides.length<2)return;
+    let index=0;
+    function show(i){
+      index=(i+slides.length)%slides.length;
+      slides.forEach((slide,n)=>{slide.hidden=n!==index;});
+      dots.forEach((dot,n)=>{if(n===index)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
+    }
+    function setPauseLabel(){
+      if(!pause)return;
+      const label=carouselPaused?'Play automatic slides':'Pause automatic slides';
+      pause.setAttribute('aria-label',label);
+      pause.title=label;
+      pause.querySelector('span').textContent=carouselPaused?'▶':'Ⅱ';
+    }
+    function schedule(){
+      clearTimeout(carouselTimer);
+      if(carouselPaused)return;
+      carouselTimer=setTimeout(()=>{
+        if(!carousel.isConnected)return;
+        const box=carousel.getBoundingClientRect(),viewport=main()?.getBoundingClientRect();
+        const visible=viewport&&Math.min(box.bottom,viewport.bottom)-Math.max(box.top,viewport.top)>box.height/2;
+        if(!document.hidden&&!open&&visible&&!carousel.contains(document.activeElement))show(index+1);
+        schedule();
+      },8000);
+    }
+    dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);schedule();}));
+    pause?.addEventListener('click',()=>{carouselPaused=!carouselPaused;setPauseLabel();if(!carouselPaused)app.querySelector('.tv-menu-toggle')?.focus({preventScroll:true});schedule();});
+    setPauseLabel();
+    schedule();
+  }
   function decorate() {
     const nav=side();
     if(!nav.length || previous===nav[0])return;
     previous=nav[0];
     enhanceAbout();
+    mountCarousel();
     nav[0].parentElement.id='tv-floating-nav';
     nav[0].parentElement.setAttribute('aria-label','TV navigation');
     for(const button of nav){
