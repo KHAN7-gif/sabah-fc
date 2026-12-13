@@ -1,5 +1,11 @@
 const clubColors=['#8f203e','#3659b1','#276e47','#7034a1','#2c5898','#a05e20','#168182','#a93141','#4835a4','#226ba0','#8b5427','#8a254f'];
 const symbols={matches:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M7 3v4m10-4v4M4 10h16"/>',standing:'<path d="M4 19h16M6 15v-3m6 3V8m6 7V4"/>',stats:'<path d="M3 13h4l3-6 4 11 3-5h4"/>','tree-goals':'<circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-2 5h-4l-2-5zM12 8V3m4 8 5-1m-7 6 3 4m-7-4-3 4m1-9-5-1"/>','honor-roll':'<circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/>',players:'<circle cx="10" cy="8" r="4"/><path d="M2 21v-2a8 8 0 0 1 16 0v2m1-17a4 4 0 0 1 0 8m1 3a5 5 0 0 1 2 4v2"/>'};
+// TV card metadata, matched by league fixture date and home/away clubs.
+// Sabah–DPMM: MFL fixture calendar LS4. Negeri Sembilan–Sabah: nsfc1923.com/event/negeri-sembilan-fc-vs-sabah-fc/.
+const verifiedTvPast=new Map([
+  ['2026-09-13|Sabah FC|DPMM FC',{time:'19:30',venue:'Stadium Likas'}],
+  ['2026-10-17|Negeri Sembilan FC|Sabah FC',{time:'17:00',venue:'Stadium Tuanku Abdul Rahman, Paroi'}],
+]);
 export function renderTvHub(section,d){
   const {escape:e,clubLogo,matchIndex,formatDate,formatTime,playerPhoto,positionLabel}=d;
   const icon=id=>'<svg class="tv-hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">'+symbols[id]+'</svg>';
@@ -20,7 +26,10 @@ export function renderTvHub(section,d){
   const player=p=>'<button type="button" class="tv-player-tile" aria-label="'+e(p.name)+'" data-player-number="'+e(p.rosterKey??p.number)+'">'+playerPhoto(p,'tv-tile-portrait')+'<span class="tv-player-tag"><b>'+e(String(p.nickname||p.name).trim())+'</b><small>#'+e(p.number)+' · '+e(positionLabel(p.position))+'</small></span></button>';
   const teams=d.clubs.map((name,i)=>'<button type="button" class="tv-club-tile" style="--club-tone:'+clubColors[i%clubColors.length]+'" data-go="'+(name==='Sabah FC'?'players':'standing')+'" aria-label="'+e(name+(name==='Sabah FC'?' · Players':' · League table'))+'">'+clubLogo(name,'tv-club-mark')+'<span>'+e(name)+'</span></button>').join('');
   const tile=(page,label,description,i)=>'<button type="button" class="tv-collection-tile tv-collection-'+i+'" data-go="'+page+'">'+icon(page)+'<b>'+label+'</b><small>'+description+'</small></button>';
-  const upcoming=d.upcoming.map(({m})=>m), past=d.past, live=d.live;
+  const upcoming=d.upcoming.map(({m})=>m), past=d.past.map(m=>{
+    const info=isLeague(m)?verifiedTvPast.get([m.date,m.home,m.away].join('|')):null;
+    return info?{...m,time:m.time||info.time,venue:m.venue||info.venue}:m;
+  }), live=d.live;
   if(section==='players'){
     return '<div class="tv-hub tv-squad-hub"><section class="tv-hub-banner"><span>Sabah FC</span><h1>Player Profiles</h1><p>Meet the squad</p></section>'+['Goalkeeper','Defender','Midfielder','Forward','Player'].map(pos=>{
       const list=d.players.filter(p=>pos==='Player'?!['Goalkeeper','Defender','Midfielder','Forward'].includes(positionLabel(p.position)):positionLabel(p.position)===pos);
