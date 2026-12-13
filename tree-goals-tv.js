@@ -26,12 +26,59 @@
     }
   };
   const move=step=>{page+=step;rebuild();};
+  const competitions=[['league','Super League','Liga Super'],['fa','FA Cup','Piala FA'],['malaysia','Piala Malaysia','Piala Malaysia']];
+  let pendingLeagueFocus='';
+  function decorateFilters(){
+    const filters=board.querySelector('.three-goal-filters');
+    const select=filters?.querySelector('#threeGoalLeague');
+    if(!select)return true;
+    if(!competitions.some(([key])=>key===select.value)){
+      select.value='league';
+      select.dispatchEvent(new Event('change',{bubbles:true}));
+      return false;
+    }
+    select.closest('label').hidden=true;
+    const player=filters.querySelector('#threeGoalPlayer');
+    if(player){
+      player.closest('label').hidden=true;
+      if(player.value){player.value='';player.dispatchEvent(new Event('input',{bubbles:true}));}
+    }
+    const block=document.createElement('div');block.className='tv-goal-league-block';
+    const caption=document.createElement('span');caption.textContent=label('Competition','Pertandingan');
+    const group=document.createElement('div');group.className='tv-goal-league-tabs';group.setAttribute('role','group');
+    group.setAttribute('aria-label',caption.textContent);
+    for(const [key,en,bm] of competitions){
+      const b=document.createElement('button');b.type='button';b.textContent=label(en,bm);b.dataset.tvGoalLeague=key;
+      b.setAttribute('aria-pressed',String(select.value===key));
+      b.addEventListener('click',()=>{
+        if(select.value===key)return;
+        pendingLeagueFocus=key;
+        select.value=key;
+        select.dispatchEvent(new Event('change',{bubbles:true}));
+      });
+      group.append(b);
+    }
+    block.append(caption,group);filters.prepend(block);
+    const half=filters.querySelector('.three-goal-half');
+    if(half){
+      half.querySelector(':scope > span').textContent=label('Time','Masa');
+      half.querySelector('[data-goal-half=all]').textContent=label('All','Semua');
+      half.querySelector('[data-goal-half=first]').textContent=label('1st Half','Separuh 1');
+      half.querySelector('[data-goal-half=second]').textContent=label('2nd Half','Separuh 2');
+      block.after(half);
+    }
+    if(pendingLeagueFocus){
+      group.querySelector('[data-tv-goal-league="'+pendingLeagueFocus+'"]')?.focus({preventScroll:true});
+      pendingLeagueFocus='';
+    }
+    return true;
+  }
   const mount=()=>{
     const next=app.querySelector(rootSelector);
     if(next===board)return;
     observer?.disconnect(); observer=null;
     board=next;page=0;pager=null;
-    if(!board)return;
+    if(!board||!decorateFilters())return;
     const results=board.querySelector('.three-goal-results');
     if(!results)return;
     pager=document.createElement('div');pager.className='tv-goal-pager';pager.setAttribute('role','group');

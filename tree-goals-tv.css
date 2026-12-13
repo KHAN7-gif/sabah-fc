@@ -44,3 +44,15 @@
  .tv-mode .portal-page--tree-goals .stats-board-header{display:none}
  .tv-mode .portal-page--tree-goals .stats-goal-row{padding-block:2px}
 }
+
+/* Direct remote controls replace the web-only player search and competition select. */
+.tv-mode .portal-page--tree-goals .three-goal-filters{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,.6fr)}
+.tv-mode .portal-page--tree-goals .three-goal-filters label[hidden]{display:none!important}
+.tv-mode .portal-page--tree-goals .tv-goal-league-block{min-width:0}
+.tv-mode .portal-page--tree-goals .tv-goal-league-block>span{display:block;font-size:var(--tg-small);font-weight:800;color:#e6eefc}
+.tv-mode .portal-page--tree-goals .tv-goal-league-tabs{display:flex;gap:3px;margin-top:4px}
+.tv-mode .portal-page--tree-goals .tv-goal-league-tabs button{flex:1;min-width:0;white-space:normal;background:#192f52;color:#e9f2ff;border:1px solid #607596;font-weight:750}
+.tv-mode .portal-page--tree-goals .three-goal-filters button[aria-pressed=true]{color:#09172c;border-color:#a8dcff;background:#a8dcff}
+@media(max-width:740px){
+ .tv-mode .portal-page--tree-goals .tv-goal-league-tabs button{padding-inline:3px}
+}
