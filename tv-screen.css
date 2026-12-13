@@ -557,3 +557,10 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
   display:grid;align-content:start;
 }
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile>small{display:none}
+
+/* A subdued Featured palette lets the white artwork carry each tile. */
+.tv-mode .portal-page--home .tv-collection-tile{background:linear-gradient(145deg,#203d66,#101e35)}
+.tv-mode .portal-page--home .tv-collection-1{background:linear-gradient(145deg,#50324e,#261c31)}
+.tv-mode .portal-page--home .tv-collection-2{background:linear-gradient(145deg,#234d4b,#122827)}
+.tv-mode .portal-page--home .tv-collection-3{background:linear-gradient(145deg,#42375b,#231e37)}
+.tv-mode .portal-page--home .tv-collection-4{background:linear-gradient(145deg,#534432,#2e261f)}
