@@ -434,3 +434,15 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-player-profile .tv-profile-metrics>div{padding:clamp(6px,.95vw,18px)}
 .tv-player-profile .tv-player-infographic{padding-block:clamp(5px,1.15vh,14px)}
 .tv-player-profile .tv-profile-actions{margin-top:clamp(2px,.4vh,6px)}
+/* TV Table: one competition button, with choices shown only when opened. */
+.tv-standing-picker{position:relative;width:max-content;margin:0 0 6px;z-index:5;color:#edf5ff}
+.tv-standing-picker summary{display:flex;align-items:center;gap:clamp(5px,.65vw,11px);list-style:none;cursor:pointer;padding:3px 9px;border:1px solid #a9c9ee5c;border-radius:9px;background:#1a3250;font-size:clamp(11px,1.18vw,19px);font-weight:750;line-height:1.16}
+.tv-standing-picker summary::-webkit-details-marker{display:none}
+.tv-standing-picker :is(summary,button) img{width:clamp(14px,2.1vh,23px);height:clamp(14px,2.1vh,23px);object-fit:contain}
+.tv-standing-picker :is(summary,button):focus-visible{outline:2px solid #e9f4ff;outline-offset:2px}
+.tv-picker-chevron{margin-left:.5em;color:#bbd6f8}
+.tv-standing-options{position:absolute;left:0;top:calc(100% + 5px);display:grid;gap:3px;min-width:clamp(155px,16vw,275px);padding:5px;border:1px solid #a9c9ee5c;border-radius:11px;background:#132940;box-shadow:0 9px 22px #0008}
+.tv-standing-picker:not([open]) .tv-standing-options{display:none}
+.tv-standing-options button{display:flex;align-items:center;gap:8px;text-align:left;color:#eef6ff;font-size:clamp(11px,1.25vw,21px);font-weight:730;background:transparent;border:0;border-radius:7px;padding:5px 8px}
+.tv-standing-options button[aria-pressed=true]{background:#35668f}
+.tv-standing-reference{color:#c6d6ef;font-size:clamp(9px,1.62vh,16px);white-space:nowrap}
