@@ -673,3 +673,15 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-sabah-play-brand strong{font-size:clamp(12px,2vh,24px)}
 .tv-mode .tv-sabah-play-brand small{font-size:clamp(8px,1.2vh,13px);color:#d4e4fa}
 .tv-mode .tv-about-unofficial{color:#bee0ff}
+
+/* Featured TV tiles share the tall footprint of the Featured Players cards. */
+.tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile{
+  aspect-ratio:.95;height:auto;min-height:clamp(128px,25vh,250px);
+  gap:clamp(9px,1.8vh,20px);
+}
+.tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile>.tv-hub-icon{
+  width:clamp(32px,8.5vh,90px);height:clamp(32px,8.5vh,90px);
+}
+.tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile>b{
+  font-size:clamp(14px,2.8vh,32px);align-content:center;
+}
