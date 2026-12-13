@@ -1,0 +1,7 @@
+/* Scheduled estimations on the web; TV has its own styles. */
+html:not(.tv-mode) [data-countdown][hidden]{display:none!important}
+html:not(.tv-mode) [data-web-fixture-clock]{white-space:normal;line-height:1.2}
+html:not(.tv-mode) [data-web-fixture-clock][data-tv-fixture-state=estimated]{color:#ffd3da!important;background:#651c39!important;border:1px solid #be546f;border-radius:6px;padding:.25em .5em}
+html:not(.tv-mode) [data-web-fixture-clock][data-tv-fixture-state=awaiting]{color:#ffe1a9!important}
+html:not(.tv-mode) .compact-status[data-web-fixture-clock]{max-width:9em;text-align:center}
+html:not(.tv-mode) .fixture-status[data-web-fixture-clock]{text-align:center}
