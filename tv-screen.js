@@ -128,26 +128,31 @@
   let collectionObserver;
   function mountFeaturedPeek(){
     collectionObserver?.disconnect();
-    collectionObserver=null;
-    const strip=app.querySelector('.portal-page--home .tv-collection-shelf');
-    if(!strip)return;
-    const shelf=strip.closest('.tv-shelf');
-    if(!shelf)return;
-    shelf.classList.add('tv-featured-peek');
-    const cue=document.createElement('span');
-    cue.className='tv-featured-next-cue';
-    cue.setAttribute('aria-hidden','true');
-    cue.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
-    shelf.appendChild(cue);
-    function update(){
-      cue.hidden=strip.scrollWidth-strip.clientWidth-strip.scrollLeft<=2;
+    collectionObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
+      for(const {target} of entries)target.dispatchEvent(new Event('tv-shelf-resize'));
+    }):null;
+    const strips=app.querySelectorAll('.portal-page--home .tv-collection-shelf,.portal-page--home .tv-match-shelf,.portal-page--home .tv-club-shelf');
+    for(const strip of strips){
+      const shelf=strip.closest('.tv-shelf');
+      if(!shelf)continue;
+      const featured=strip.classList.contains('tv-collection-shelf');
+      if(!featured&&!strip.classList.contains('tv-club-shelf')&&!['Upcoming Matches','Past Matches'].includes(shelf.querySelector('h2')?.textContent.trim()))continue;
+      shelf.classList.add('tv-shelf-has-next');
+      if(featured)shelf.classList.add('tv-featured-peek');
+      const cue=document.createElement('span');
+      cue.className='tv-featured-next-cue';
+      cue.setAttribute('aria-hidden','true');
+      cue.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
+      shelf.appendChild(cue);
+      const update=()=>{
+        cue.hidden=strip.scrollWidth-strip.clientWidth-strip.scrollLeft<=2;
+        cue.style.top=(strip.offsetTop+strip.clientHeight/2)+'px';
+      };
+      strip.addEventListener('scroll',update,{passive:true});
+      strip.addEventListener('tv-shelf-resize',update);
+      collectionObserver?.observe(strip);
+      update();
     }
-    strip.addEventListener('scroll',update,{passive:true});
-    if(typeof ResizeObserver==='function'){
-      collectionObserver=new ResizeObserver(update);
-      collectionObserver.observe(strip);
-    }
-    update();
   }
   function decorate() {
     const nav=side();

@@ -643,7 +643,7 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 }
 
 /* Featured starts with four cards and half of the next card in view. */
-.tv-mode .portal-page--home .tv-featured-peek{position:relative}
+.tv-mode .portal-page--home .tv-shelf-has-next{position:relative}
 .tv-mode .portal-page--home .tv-collection-shelf{
   --tv-featured-gap:clamp(8px,1.15vw,23px);
   display:flex;gap:var(--tv-featured-gap);overflow-x:auto;overflow-y:hidden;
@@ -654,7 +654,7 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
   width:auto;
 }
 .tv-mode .tv-featured-next-cue{
-  position:absolute;z-index:4;pointer-events:none;right:clamp(3px,.55vw,12px);bottom:clamp(42px,9.5vh,105px);
+  position:absolute;z-index:4;pointer-events:none;right:clamp(3px,.55vw,12px);top:50%;transform:translateY(-50%);
   width:clamp(26px,4.9vh,54px);height:clamp(26px,4.9vh,54px);display:grid;place-items:center;
   color:#fff;background:#111e37e6;border:1px solid #d2e8ff70;border-radius:50%;
   box-shadow:0 2px 12px #040a19b3;
