@@ -5,10 +5,11 @@ export function renderTvHub(section,d){
   const icon=id=>'<svg class="tv-hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">'+symbols[id]+'</svg>';
   const shelf=(title,body,kind='')=>body?'<section class="tv-shelf"><h2>'+e(title)+'</h2><div class="tv-shelf-cards '+kind+'">'+body+'</div></section>':'';
   const isLeague=m=>!m.competition||m.competition==='league';
-  const type=m=>isLeague(m)?'Super League 26/27':({fa:'FA Cup',malaysia:'Piala Malaysia'}[m.competition]||String(m.competition));
+  const type=m=>isLeague(m)?'Super League 26/27':({fa:'FA Cup 26/27',malaysia:'Piala Malaysia'}[m.competition]||String(m.competition));
   // MFL's 2026/27 fixture calendar is numbered LS1–LS22.
   const seasonMatchdays=22;
   const round=m=>{
+    if(m.competition==='fa')return [m.stage,m.leg?'Leg '+m.leg:''].filter(Boolean).join(' · ');
     const value=String(m.round??'').trim();
     return isLeague(m)&&/^[1-9]\d*$/.test(value)&&Number(value)<=seasonMatchdays?'Matchday '+value+'/'+seasonMatchdays:'';
   };
@@ -42,5 +43,5 @@ export function renderTvHub(section,d){
   ].join(''),'tv-collection-shelf')+shelf('Featured Players',[
     d.heroPlayer,...['Goalkeeper','Defender','Midfielder'].map(pos=>d.players.find(p=>positionLabel(p.position)===pos))
   ].filter(Boolean).map(player).join(''),'tv-player-shelf')+shelf('All Clubs',teams,'tv-club-shelf'):'';
-  return '<div class="tv-hub">'+(section==='home'?hero:'')+shelf('Live',live.map(match).join(''),'tv-match-shelf')+shelf('Upcoming Matches',upcoming.slice(0,section==='home'?6:undefined).map(match).join(''),'tv-match-shelf')+shelf('Past Matches',past.slice(0,section==='home'?8:undefined).map(match).join(''),'tv-match-shelf')+extras+(section==='matches'?shelf('Postponed',d.postponed.map(match).join(''),'tv-match-shelf'):'')+'</div>';
+  return '<div class="tv-hub'+(section==='matches'?' tv-matches-grid':'')+'">'+(section==='home'?hero:'')+shelf('Live',live.map(match).join(''),'tv-match-shelf')+shelf('Upcoming Matches',upcoming.slice(0,section==='home'?6:undefined).map(match).join(''),'tv-match-shelf')+shelf('Past Matches',past.slice(0,section==='home'?8:undefined).map(match).join(''),'tv-match-shelf')+extras+(section==='matches'?shelf('Postponed',d.postponed.map(match).join(''),'tv-match-shelf'):'')+'</div>';
 }

@@ -344,3 +344,7 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-highlight-close{padding:6px 14px;border:0;border-radius:99px;background:#fff;color:#080d17;font:inherit;font-weight:bold}
 .tv-highlight-close:focus-visible{outline:3px solid #8de1ff;outline-offset:2px}
 .tv-highlight-dialog iframe{display:block;width:100%;height:100%;border:0;background:#000}
+/* Matches page: all fixtures and results in rows, navigated vertically. */
+.tv-matches-grid .tv-match-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(145px,19vw,290px),1fr));overflow:visible;scroll-snap-type:none}
+.tv-matches-grid .tv-match-tile{width:100%;min-height:clamp(112px,17vh,190px);aspect-ratio:auto}
+.tv-matches-grid .tv-match-tile .tv-tile-clubs{min-height:clamp(28px,7vh,70px)}
