@@ -429,3 +429,8 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-player-infographic .bio-radar{max-height:clamp(67px,17.2vh,205px);width:100%}
 .tv-player-infographic .bio-radar text{font-size:12px}
 .tv-player-infographic .bio-pitch{width:auto;height:clamp(52px,12.2vh,155px);margin:0 auto 4px}
+/* Leave a reading gutter between the portrait and profile content. */
+.tv-player-profile .tv-profile-summary{padding-inline-start:clamp(14px,2.2vw,44px)}
+.tv-player-profile .tv-profile-metrics>div{padding:clamp(6px,.95vw,18px)}
+.tv-player-profile .tv-player-infographic{padding-block:clamp(5px,1.15vh,14px)}
+.tv-player-profile .tv-profile-actions{margin-top:clamp(2px,.4vh,6px)}
