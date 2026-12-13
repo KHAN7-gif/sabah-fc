@@ -175,3 +175,20 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
   padding-top:0!important;
 }
 .tv-mode.tv-float-ready .portal-page--matches>.portal-page-heading{margin-top:0!important}
+
+/* TV only: section titles stay clear of the floating chip; omit repeated season labels. */
+.tv-mode .portal-page-heading>.portal-eyebrow,
+.tv-mode .stats-heading>.eyebrow{display:none!important}
+.tv-mode.tv-float-ready #app>main:has(.portal-page):not(:has(.portal-page--home,.portal-page--standing)){
+  top:calc(var(--tv-float-edge) + var(--tv-chip-row) + clamp(7px,1.15vh,14px))!important;
+  padding-top:0!important;
+}
+.tv-mode.tv-float-ready .portal-page>.portal-page-heading{margin-top:0!important}
+
+.tv-mode.tv-float-ready #app>header>nav{position:static!important;inset:auto!important;transform:none!important;margin:0!important}
+@media(max-height:580px){
+  .tv-mode.tv-float-ready #app>main:has(.portal-page--home){
+    top:calc(var(--tv-float-edge) + var(--tv-chip-row) + 7px)!important;
+    padding-top:0!important;
+  }
+}
