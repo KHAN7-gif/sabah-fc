@@ -5,7 +5,7 @@
 }
 .tv-mode .portal-page--tree-goals .stats-board{padding:clamp(7px,1.45vh,18px);margin:0;overflow:visible}
 .tv-mode .portal-page--tree-goals .stats-board-header{justify-content:flex-start;min-height:0}
-.tv-mode .portal-page--tree-goals .stats-board-header>span{font-size:var(--tg-small);color:#b9cdea}
+.tv-mode .portal-page--tree-goals .stats-board-header>span{display:none!important}
 .tv-mode .portal-page--tree-goals .three-goal-filters{
  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.74fr) minmax(0,.74fr) minmax(0,1.27fr);
  gap:clamp(5px,1.1vw,18px);margin:var(--tg-space) 0;
