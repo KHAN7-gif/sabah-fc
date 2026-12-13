@@ -744,4 +744,6 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-position-heading-icon>.player-position-icon{display:block;width:clamp(23px,4.6vh,53px);height:clamp(23px,4.6vh,53px);margin:0}
 
 .tv-mode.tv-float-ready{--tv-featured-page-left:clamp(12px,2.6vw,50px)}
-.tv-mode.tv-float-ready #app>main:has(.portal-page--matches,.portal-page--standing,.tv-position-pages,.portal-page--stats,.portal-page--tree-goals,.portal-page--honor-roll){padding-left:var(--tv-featured-page-left)!important}
+.tv-mode.tv-float-ready #app>main:has(.portal-page--matches,.portal-page--standing,.tv-position-pages,.portal-page--stats,.portal-page--tree-goals,.portal-page--honor-roll,.portal-page--about){padding-left:var(--tv-featured-page-left)!important}
+
+.tv-mode.tv-float-ready .portal-page--about>:is(.tv-about,.panel){width:100%;max-width:clamp(650px,74vw,1140px);box-sizing:border-box;padding:clamp(13px,1.8vh,23px);margin-inline:0}
