@@ -33,10 +33,17 @@ export function renderTvHub(section,d){
     return info?{...m,time:m.time||info.time,venue:m.venue||info.venue}:m;
   }), live=d.live;
   if(section==='players'){
-    return '<div class="tv-hub tv-squad-hub"><section class="tv-hub-banner"><span>Sabah FC</span><h1>Player Profiles</h1><p>Meet the squad</p></section>'+['Goalkeeper','Defender','Midfielder','Forward','Player'].map(pos=>{
-      const list=d.players.filter(p=>pos==='Player'?!['Goalkeeper','Defender','Midfielder','Forward'].includes(positionLabel(p.position)):positionLabel(p.position)===pos);
-      return shelf(pos==='Player'?'Other players':pos+'s',list.map(p=>player(p)).join(''),'tv-player-shelf');
-    }).join('')+'</div>';
+    const positions=['Goalkeeper','Defender','Midfielder','Forward'];
+    const known=Object.fromEntries(positions.map(position=>[position,[]]));
+    const other=[];
+    d.players.forEach(p=>(known[positionLabel(p.position)]||other).push(p));
+    const groups=positions.map(position=>[position+'s',known[position]]);
+    if(other.length)groups.push(['Other players',other]);
+    return '<div class="tv-hub tv-squad-hub tv-position-pages">'+groups.map(([title,list],i)=>
+      '<section class="tv-shelf tv-position-page" data-tv-position-page="'+i+'" aria-label="'+e(title)+'"'+(i?' hidden':'')+'>'+
+      '<h2>'+e(title)+'</h2><span class="tv-position-index" aria-hidden="true">'+(i+1)+' / '+groups.length+'</span>'+
+      '<div class="tv-shelf-cards tv-player-shelf tv-position-strip">'+(list.length?list.map(p=>player(p)).join(''):'<button type="button" class="tv-position-empty" aria-disabled="true">No players listed</button>')+'</div>'+
+      '<p class="tv-position-help">'+(i>0?'↑ '+e(groups[i-1][0])+' &nbsp; ':'')+(i+1<groups.length?'↓ '+e(groups[i+1][0]):'')+'</p></section>').join('')+'</div>';
   }
   const latestResult=past.find(m=>score(m));
   const [nextMatch,followingMatch]=upcoming.filter(m=>d.fixturePhase(m)!=='awaiting');

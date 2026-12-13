@@ -22,7 +22,7 @@
     const card = document.createElement('section');
     card.className = 'tv-about';
     card.setAttribute('aria-label','TV settings');
-    card.innerHTML = '<h2>Sabah Play</h2><p class="tv-about-unofficial">Unofficial Fan App</p><h3>TV Settings</h3><p><strong>Auto-refresh</strong> · Every 5 minutes while open</p><button type="button">Refresh Now</button><p class="tv-version"><strong>Latest APK release: v0.4.1</strong> · Sabah Play<br><span>Refresh Now updates the TV content, not the installed APK.</span></p><div class="tv-release-notes" aria-label="Release notes"><h3>What’s New</h3><p><strong>APK v0.4.1</strong> · Sabah Play name and icon, with a simpler Play symbol.</p><p><strong>TV display</strong> · 13 Dec 2026</p><ul><li>Home opens with the next match first. Featured cards match Featured Players in size, with larger SVG icons and arrows. Upcoming matches have a clearer preview with scheduled live estimates. JDT vs Sabah also shows a kickoff countdown.</li><li>Remote: Down enters content, Back returns one screen.</li><li>Player profiles: full names, Performance icons and card totals.</li></ul><h3>Version History</h3><ul><li><strong>v0.4.1</strong> · Simpler Play icon without a frame.</li><li><strong>v0.4.0</strong> · Sabah Play name and TV launcher branding.</li><li><strong>v0.3.0</strong> · TV Autoplay preview.</li><li><strong>v0.2.0</strong> · 16:9 TV layout and floating navigation.</li><li><strong>v0.1.0</strong> · Initial TV preview.</li></ul></div>';
+    card.innerHTML = '<h2>Sabah Play</h2><p class="tv-about-unofficial">Unofficial Fan App</p><h3>TV Settings</h3><p><strong>Auto-refresh</strong> · Every 5 minutes while open</p><button type="button">Refresh Now</button><p class="tv-version"><strong>Latest APK release: v0.4.1</strong> · Sabah Play<br><span>Refresh Now updates the TV content, not the installed APK.</span></p><div class="tv-release-notes" aria-label="Release notes"><h3>What’s New</h3><p><strong>APK v0.4.1</strong> · Sabah Play name and icon, with a simpler Play symbol.</p><p><strong>TV display</strong> · 13 Dec 2026</p><ul><li>Home opens with the next match first. Featured cards match Featured Players in size, with larger SVG icons and arrows. Upcoming matches have a clearer preview with scheduled live estimates. JDT vs Sabah also shows a kickoff countdown.</li><li>Remote: Down enters content, Back returns one screen.</li><li>Player Profiles: one screen per position with larger portraits and remote arrows. Individual profiles keep the same stats.</li></ul><h3>Version History</h3><ul><li><strong>v0.4.1</strong> · Simpler Play icon without a frame.</li><li><strong>v0.4.0</strong> · Sabah Play name and TV launcher branding.</li><li><strong>v0.3.0</strong> · TV Autoplay preview.</li><li><strong>v0.2.0</strong> · 16:9 TV layout and floating navigation.</li><li><strong>v0.1.0</strong> · Initial TV preview.</li></ul></div>';
     card.querySelector('button').addEventListener('click', () => {
       try { sessionStorage.setItem('sabah-tv-refresh-about','1'); } catch {}
       location.reload();
@@ -138,13 +138,13 @@
     collectionObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
       for(const {target} of entries)target.dispatchEvent(new Event('tv-shelf-resize'));
     }):null;
-    const strips=app.querySelectorAll('.portal-page--home .tv-collection-shelf,.portal-page--home .tv-match-shelf,.portal-page--home .tv-club-shelf');
+    const strips=app.querySelectorAll('.portal-page--home .tv-collection-shelf,.portal-page--home .tv-match-shelf,.portal-page--home .tv-club-shelf,.tv-position-strip');
     for(const strip of strips){
       const shelf=strip.closest('.tv-shelf');
       const heading=shelf?.querySelector('h2');
       if(!heading)continue;
       const featured=strip.classList.contains('tv-collection-shelf');
-      if(!featured&&!strip.classList.contains('tv-club-shelf')&&!['Upcoming Matches','Past Matches'].includes(heading.textContent.trim()))continue;
+      if(!featured&&!strip.classList.contains('tv-position-strip')&&!strip.classList.contains('tv-club-shelf')&&!['Upcoming Matches','Past Matches'].includes(heading.textContent.trim()))continue;
       shelf.classList.add('tv-shelf-has-next');
       if(featured)shelf.classList.add('tv-featured-peek');
       const cue=document.createElement('span');
@@ -211,6 +211,44 @@
       setMenu(false,false,false);
     }
   },true);
+  function showRosterPosition(panel,focusNew){
+    const roster=panel?.closest('.tv-position-pages');
+    if(!roster)return;
+    roster.querySelectorAll('[data-tv-position-page]').forEach(page=>{page.hidden=page!==panel;});
+    panel.querySelector('.tv-position-strip')?.dispatchEvent(new Event('tv-shelf-resize'));
+    if(focusNew){
+      const tile=panel.querySelector('[data-player-number],.tv-position-empty');
+      tile?.focus({preventScroll:true});
+      main()?.scrollTo({top:0,behavior:'instant'});
+      tile?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    }
+  }
+  app.addEventListener('tv-position-reveal',e=>showRosterPosition(e.target,false));
+  function rosterDirection(f,key){
+    const panel=f?.closest('[data-tv-position-page]');
+    if(!panel)return false;
+    if(key==='ArrowUp'||key==='ArrowDown'){
+      const next=key==='ArrowUp'?panel.previousElementSibling:panel.nextElementSibling;
+      if(next)showRosterPosition(next,true);
+      else if(key==='ArrowUp')trigger?.focus({preventScroll:true});
+      return true;
+    }
+    const next=key==='ArrowLeft'?f.previousElementSibling:f.nextElementSibling;
+    if(next?.matches('.tv-player-tile')){
+      next.focus({preventScroll:true});
+      next.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    }
+    return true;
+  }
+  let lastRosterWheel=0;
+  app.addEventListener('wheel',e=>{
+    const panel=e.target.closest('[data-tv-position-page]');
+    if(open||!panel||Math.abs(e.deltaY)<12||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+    e.preventDefault();
+    if(performance.now()-lastRosterWheel<300)return;
+    const next=e.deltaY>0?panel.nextElementSibling:panel.previousElementSibling;
+    if(next){lastRosterWheel=performance.now();showRosterPosition(next,true);}
+  },{passive:false});
   function chooseDirectional(focused,key){
     const a=focused.getBoundingClientRect();
     const ax=(a.left+a.right)/2, ay=(a.top+a.bottom)/2;
@@ -253,6 +291,7 @@
         e.preventDefault();
       }
     }else if(main()?.contains(f)){
+      if(rosterDirection(f,e.key)){e.preventDefault();return;}
       const next=chooseDirectional(f,e.key);
       if(next){
         const shelfStrip=f.closest('.tv-shelf-has-next>.tv-shelf-cards');
