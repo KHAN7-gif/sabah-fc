@@ -788,3 +788,6 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .portal-page--honor-roll .tv-honor-icon.is-promotion{background:#223f67;color:#c8e0ff;border-radius:clamp(4px,.65vw,10px)}
 @media(orientation:landscape) and (max-height:420px){.tv-mode .portal-page--honor-roll .tv-honor-card{padding-block:5px}.tv-mode .portal-page--honor-roll .tv-honor-art{height:clamp(36px,9.8vh,44px)}.tv-mode .portal-page--honor-roll .tv-honor-seasons :is(th,td){padding-block:2px}.tv-mode .portal-page--honor-roll .tv-honor-seasons h2{margin-top:6px}.tv-mode .portal-page--honor-roll .tv-honor-icon{height:clamp(16px,3.8vh,22px)}}
 @media(orientation:portrait) and (max-width:560px){.tv-mode .portal-page--honor-roll .tv-honor-cards{grid-template-columns:1fr}.tv-mode .portal-page--honor-roll .tv-honor-card h3{font-size:16px}}
+
+.tv-mode .portal-page--honor-roll .tv-honor-icon.is-trophy{background:#3a3445;color:var(--honor-gold);border-radius:clamp(4px,.65vw,10px)}
+@media(orientation:landscape) and (max-height:520px){.tv-mode .portal-page--honor-roll .tv-honor-seasons :is(th,td){padding-block:1px}.tv-mode .portal-page--honor-roll .tv-honor-icon{height:clamp(15px,3.8vh,21px)}}
