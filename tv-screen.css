@@ -485,3 +485,21 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
   margin-block-start:max(0px,calc(var(--tv-float-edge) - clamp(8px,1.35vh,18px)));
 }
 .tv-mode.tv-float-ready .portal-page--standing>.tv-standing-picker>summary{min-height:var(--tv-chip-row)}
+/* Separate the TV Table header from the content, and uncompress FA Cup legs. */
+.tv-mode.tv-float-ready .portal-page--standing>.tv-standing-picker{
+  margin-block-end:clamp(13px,2.05vh,24px);
+}
+.tv-mode .portal-page--standing>.fa-bracket{
+  padding:clamp(10px,1.6vh,20px) clamp(12px,1.65vw,28px)!important;
+}
+.tv-mode .portal-page--standing>.fa-bracket>.portal-eyebrow{font-size:clamp(10px,1.8vh,20px)}
+.tv-mode .portal-page--standing>.fa-bracket h2{font-size:clamp(19px,3.05vh,34px)!important;margin:4px 0 clamp(8px,1.2vh,15px)!important}
+.tv-mode .portal-page--standing>.fa-bracket .fa-sabah{padding:clamp(8px,1.2vh,15px) clamp(10px,1.2vw,20px);margin:0 0 clamp(8px,1.2vh,15px)}
+.tv-mode .portal-page--standing>.fa-bracket .fa-sabah :is(span,small){font-size:clamp(11px,1.72vh,20px)}
+.tv-mode .portal-page--standing>.fa-bracket .fa-sabah strong{font-size:clamp(16px,2.65vh,30px)}
+.tv-mode .portal-page--standing>.fa-bracket .fa-tie{padding:clamp(6px,1vh,12px) clamp(8px,1.15vw,18px);margin-bottom:clamp(7px,1.1vh,14px)}
+.tv-mode .portal-page--standing>.fa-bracket .fa-tie small{font-size:clamp(11px,1.73vh,20px)}
+.tv-mode .portal-page--standing>.fa-bracket .fa-team{padding:clamp(3px,.65vh,8px) 4px;gap:clamp(7px,1.25vw,20px)}
+.tv-mode .portal-page--standing>.fa-bracket .fa-team+.fa-team{padding-top:clamp(3px,.65vh,8px)}
+.tv-mode .portal-page--standing>.fa-bracket .fa-team :is(span,b){font-size:clamp(15px,2.5vh,29px)}
+.tv-mode .portal-page--standing>.fa-bracket .fa-team .club-logo{width:clamp(22px,3.4vh,39px);height:clamp(22px,3.4vh,39px);flex-basis:clamp(22px,3.4vh,39px)}
