@@ -481,3 +481,7 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .standing-panel .tv-standing-meta{font-size:clamp(9px,1.48vh,16px)}
 .tv-mode.tv-float-ready .portal-page--standing>.tv-standing-picker{margin-inline-start:auto;margin-inline-end:0}
 .tv-standing-picker>.tv-standing-options{left:auto;right:0}
+.tv-mode.tv-float-ready .portal-page--standing>.tv-standing-picker{
+  margin-block-start:max(0px,calc(var(--tv-float-edge) - clamp(8px,1.35vh,18px)));
+}
+.tv-mode.tv-float-ready .portal-page--standing>.tv-standing-picker>summary{min-height:var(--tv-chip-row)}
