@@ -1,0 +1,22 @@
+@media(max-width:700px){
+  html:not(.tv-mode) .standing-panel:has(.mobile-league-all)>.standing-comp-tabs,
+  html:not(.tv-mode) .standing-panel:has(.mobile-league-all)>.standing-table-scroll{display:none!important}
+  html:not(.tv-mode) .standing-panel:has(.mobile-league-all){padding-inline:clamp(5px,1.6vw,12px)!important}
+  html:not(.tv-mode) .mobile-league-all[hidden]{display:block!important;margin-block:10px 5px;border:1px solid #7ab1ec40;border-radius:10px;overflow:hidden}
+  .mobile-league-caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+  .mobile-league-table{width:100%;table-layout:fixed;border-collapse:collapse;color:#eff6ff;font-size:clamp(9px,2.65vw,13px);line-height:1.16;font-variant-numeric:tabular-nums}
+  .mobile-league-table .mob-rank{width:6%}.mobile-league-table .mob-stat{width:7%}.mobile-league-table .mob-goals{width:13%}.mobile-league-table .mob-diff{width:9%}.mobile-league-table .mob-pts{width:10%}
+  .mobile-league-table :is(th,td){padding:6px 1px;text-align:center;border-bottom:1px solid #7ab1ec25;white-space:nowrap}
+  .mobile-league-table thead th{font-size:clamp(8px,2.45vw,12px);color:#d6edff;background:#a8dcff19}
+  .mobile-league-table tbody tr:nth-child(even){background:#9cd4ff09}
+  .mobile-league-table tbody tr.sabah-highlight{background:#55aaff33}
+  .mobile-league-table :is(th:nth-child(2),.mobile-league-club){text-align:left;white-space:normal}
+  .mobile-league-table .mobile-league-club{padding-left:3px}
+  .mobile-league-club>span:first-child{display:flex;gap:3px;align-items:center;overflow-wrap:anywhere}
+  .mobile-league-crest.club-logo{width:clamp(15px,4.25vw,23px);height:clamp(15px,4.25vw,23px);background:none;border:0;border-radius:0;overflow:visible}
+  .mobile-league-crest.club-logo img{padding:0}
+  .mobile-league-form.standing-form{display:flex;justify-content:flex-start;flex-wrap:nowrap;gap:2px;margin:3px 0 0}
+  .mobile-league-form .standing-form-dot{width:clamp(10px,2.9vw,15px);min-width:0;height:clamp(10px,2.9vw,15px);font-size:clamp(7px,2vw,9px);padding:0}
+  .mobile-league-table .standing-points{font-weight:850;color:#fff}
+  .mobile-league-table .outcome-w{color:#86efac}.mobile-league-table .outcome-l{color:#fda4af}
+}
