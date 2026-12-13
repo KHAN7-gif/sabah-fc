@@ -125,12 +125,37 @@
     setPauseLabel();
     schedule();
   }
+  let collectionObserver;
+  function mountFeaturedPeek(){
+    collectionObserver?.disconnect();
+    collectionObserver=null;
+    const strip=app.querySelector('.portal-page--home .tv-collection-shelf');
+    if(!strip)return;
+    const shelf=strip.closest('.tv-shelf');
+    if(!shelf)return;
+    shelf.classList.add('tv-featured-peek');
+    const cue=document.createElement('span');
+    cue.className='tv-featured-next-cue';
+    cue.setAttribute('aria-hidden','true');
+    cue.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
+    shelf.appendChild(cue);
+    function update(){
+      cue.hidden=strip.scrollWidth-strip.clientWidth-strip.scrollLeft<=2;
+    }
+    strip.addEventListener('scroll',update,{passive:true});
+    if(typeof ResizeObserver==='function'){
+      collectionObserver=new ResizeObserver(update);
+      collectionObserver.observe(strip);
+    }
+    update();
+  }
   function decorate() {
     const nav=side();
     if(!nav.length || previous===nav[0])return;
     previous=nav[0];
     enhanceAbout();
     mountCarousel();
+    mountFeaturedPeek();
     nav[0].parentElement.id='tv-floating-nav';
     nav[0].parentElement.setAttribute('aria-label','TV navigation');
     for(const button of nav){
