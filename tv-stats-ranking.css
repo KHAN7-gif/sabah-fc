@@ -16,7 +16,7 @@
 .tv-mode .tv-stats-card .tv-player-tag{display:flex;justify-content:space-between;align-items:end;gap:.5em;width:100%;box-sizing:border-box;padding:clamp(8px,1.4vw,21px);background:linear-gradient(transparent,#091628ee 44%)}
 .tv-mode .tv-stats-card .tv-player-tag b{font-size:clamp(14px,2.8vh,35px);white-space:normal;overflow-wrap:anywhere}
 .tv-mode .tv-stats-card .tv-player-tag small{display:block;font-size:clamp(10px,1.7vh,20px)}
-.tv-mode .tv-stats-card .tv-player-tag strong{font-size:clamp(21px,5vh,63px);font-variant-numeric:tabular-nums;line-height:.95;color:#fce0a4;flex:none}
+.tv-mode .tv-stats-card .tv-stats-number{position:absolute;z-index:2;top:clamp(7px,1.35vh,15px);right:clamp(7px,1.05vw,20px);padding:.13em .26em .16em;background:#08162de8;border:1px solid #c4e1ff38;border-radius:.25em;color:#ffe3a4;font-size:clamp(25px,6.6vh,78px);font-weight:850;font-variant-numeric:tabular-nums;line-height:.95}
 .tv-mode .tv-stats-place{position:absolute;top:8px;left:8px;z-index:1;padding:.22em .5em;border-radius:8px;background:#07172cdd;color:#fff;font-weight:750;font-size:clamp(11px,2vh,23px)}
 .tv-mode .tv-stats-empty{margin:0 4px;padding:clamp(8px,2vh,18px);border-radius:10px;color:#cee0fa;background:#1e3a5b77}
 .tv-mode .tv-stats-note{margin-inline:4px;color:#c6dcf7}
