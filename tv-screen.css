@@ -622,3 +622,15 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
   .tv-mode .tv-player-profile>.tv-profile-summary{gap:4px}
   .tv-mode .tv-player-profile .tv-profile-group{padding-block:5px}
 }
+
+/* Single Performance surface, with three icon-led statistics, not three cards. */
+.tv-mode .tv-profile-performance .tv-profile-metrics{gap:0;padding-block:clamp(3px,.7vh,9px)}
+.tv-mode .tv-profile-performance .tv-profile-metrics>.tv-profile-metric{
+  background:none;border:0;border-radius:0;
+  grid-template-columns:auto minmax(0,1fr);align-items:center;
+  gap:clamp(3px,.65vw,12px);padding:clamp(2px,.5vh,6px) clamp(3px,.65vw,12px);
+}
+.tv-mode .tv-profile-performance .tv-profile-metrics>.tv-profile-metric+.tv-profile-metric{border-inline-start:1px solid #bbd4ff22}
+.tv-mode .tv-profile-performance .tv-profile-metric-icon{display:block;width:clamp(17px,4.45vh,50px);height:auto;color:#9ed2ff;flex:none}
+.tv-mode .tv-profile-performance .tv-profile-metric-copy{display:grid;gap:2px;min-width:0}
+.tv-mode .tv-profile-performance .tv-profile-metric-copy>span{min-width:0;line-height:1.15;overflow-wrap:break-word}
