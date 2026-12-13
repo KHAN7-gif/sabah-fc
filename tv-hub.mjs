@@ -3,6 +3,7 @@ const symbols={matches:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d
 // TV card metadata, matched by league fixture date and home/away clubs.
 // Sabah–DPMM: MFL fixture calendar LS4. Negeri Sembilan–Sabah: nsfc1923.com/event/negeri-sembilan-fc-vs-sabah-fc/.
 const verifiedTvPast=new Map([
+  ['2026-11-28|Sabah FC|Selangor FC',{time:'17:00',venue:'Stadium Likas'}], // MFL fixture calendar LS8
   ['2026-09-13|Sabah FC|DPMM FC',{time:'19:30',venue:'Stadium Likas'}],
   ['2026-10-17|Negeri Sembilan FC|Sabah FC',{time:'17:00',venue:'Stadium Tuanku Abdul Rahman, Paroi'}],
 ]);
