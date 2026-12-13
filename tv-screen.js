@@ -9,13 +9,20 @@
     restoreAbout = sessionStorage.getItem('sabah-tv-refresh-about') === '1';
     sessionStorage.removeItem('sabah-tv-refresh-about');
   } catch {}
+  function mountSabahPlayBrand() {
+    if(!app.querySelector('.portal-page--home')||app.querySelector('.tv-sabah-play-brand'))return;
+    const mark=document.createElement('div');
+    mark.className='tv-sabah-play-brand';
+    mark.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></svg><div><strong>Sabah Play</strong><small>Unofficial Fan App</small></div>';
+    app.append(mark);
+  }
   function enhanceAbout() {
     const content = app.querySelector('.portal-page--about');
     if (!content || content.querySelector('.tv-about')) return;
     const card = document.createElement('section');
     card.className = 'tv-about';
     card.setAttribute('aria-label','TV settings');
-    card.innerHTML = '<h2>TV Settings</h2><p><strong>Auto-refresh</strong> · Every 5 minutes while open</p><button type="button">Refresh Now</button><p class="tv-version"><strong>v0.2.0</strong> · 16:9 TV layout and floating navigation<br><span>v0.1.0 · Initial TV preview</span></p>';
+    card.innerHTML = '<h2>Sabah Play</h2><p class="tv-about-unofficial">Unofficial Fan App</p><h3>TV Settings</h3><p><strong>Auto-refresh</strong> · Every 5 minutes while open</p><button type="button">Refresh Now</button><p class="tv-version"><strong>v0.2.0</strong> · 16:9 TV layout and floating navigation<br><span>v0.1.0 · Initial TV preview</span></p>';
     card.querySelector('button').addEventListener('click', () => {
       try { sessionStorage.setItem('sabah-tv-refresh-about','1'); } catch {}
       location.reload();
@@ -168,6 +175,7 @@
     enhanceAbout();
     mountCarousel();
     mountFeaturedPeek();
+    mountSabahPlayBrand();
     nav[0].parentElement.id='tv-floating-nav';
     nav[0].parentElement.setAttribute('aria-label','TV navigation');
     for(const button of nav){

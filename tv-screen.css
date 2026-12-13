@@ -661,3 +661,16 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 }
 .tv-mode .tv-featured-next-cue svg{width:61%;height:61%}
 .tv-mode .tv-featured-next-cue[hidden]{display:none!important}
+
+/* Sabah Play branding is TV-only and never takes remote focus. */
+.tv-mode .tv-sabah-play-brand{
+  position:fixed;top:var(--tv-float-edge);right:var(--tv-float-edge);z-index:62;pointer-events:none;
+  height:var(--tv-chip-row);display:flex;align-items:center;gap:clamp(4px,.55vw,11px);
+  color:#fff;text-align:left;text-shadow:0 1px 4px #0a1228;
+}
+.tv-mode.tv-menu-open .tv-sabah-play-brand{visibility:hidden}
+.tv-mode .tv-sabah-play-brand svg{width:clamp(20px,3.35vh,36px);height:auto}
+.tv-mode .tv-sabah-play-brand strong,.tv-mode .tv-sabah-play-brand small{display:block;line-height:1.12}
+.tv-mode .tv-sabah-play-brand strong{font-size:clamp(12px,2vh,24px)}
+.tv-mode .tv-sabah-play-brand small{font-size:clamp(8px,1.2vh,13px);color:#d4e4fa}
+.tv-mode .tv-about-unofficial{color:#bee0ff}
