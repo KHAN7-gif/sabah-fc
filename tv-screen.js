@@ -134,22 +134,29 @@
     const strips=app.querySelectorAll('.portal-page--home .tv-collection-shelf,.portal-page--home .tv-match-shelf,.portal-page--home .tv-club-shelf');
     for(const strip of strips){
       const shelf=strip.closest('.tv-shelf');
-      if(!shelf)continue;
+      const heading=shelf?.querySelector('h2');
+      if(!heading)continue;
       const featured=strip.classList.contains('tv-collection-shelf');
-      if(!featured&&!strip.classList.contains('tv-club-shelf')&&!['Upcoming Matches','Past Matches'].includes(shelf.querySelector('h2')?.textContent.trim()))continue;
+      if(!featured&&!strip.classList.contains('tv-club-shelf')&&!['Upcoming Matches','Past Matches'].includes(heading.textContent.trim()))continue;
       shelf.classList.add('tv-shelf-has-next');
       if(featured)shelf.classList.add('tv-featured-peek');
       const cue=document.createElement('span');
       cue.className='tv-featured-next-cue';
       cue.setAttribute('aria-hidden','true');
       cue.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
-      shelf.appendChild(cue);
+      heading.appendChild(cue);
+      let ticking=false;
       const update=()=>{
-        cue.hidden=strip.scrollWidth-strip.clientWidth-strip.scrollLeft<=2;
-        cue.style.top=(strip.offsetTop+strip.clientHeight/2)+'px';
+        const atEnd=strip.scrollWidth-strip.clientWidth-strip.scrollLeft<=2;
+        if(cue.hidden!==atEnd)cue.hidden=atEnd;
       };
-      strip.addEventListener('scroll',update,{passive:true});
-      strip.addEventListener('tv-shelf-resize',update);
+      const schedule=()=>{
+        if(ticking)return;
+        ticking=true;
+        requestAnimationFrame(()=>{ticking=false;if(strip.isConnected)update();});
+      };
+      strip.addEventListener('scroll',schedule,{passive:true});
+      strip.addEventListener('tv-shelf-resize',schedule);
       collectionObserver?.observe(strip);
       update();
     }
@@ -239,7 +246,13 @@
       }
     }else if(main()?.contains(f)){
       const next=chooseDirectional(f,e.key);
-      if(next){next.focus({preventScroll:true});next.scrollIntoView({block:'nearest',inline:'nearest'});e.preventDefault();}
+      if(next){
+        const shelfStrip=f.closest('.tv-shelf-has-next>.tv-shelf-cards');
+        const withinShelf=(e.key==='ArrowLeft'||e.key==='ArrowRight')&&shelfStrip?.contains(next);
+        next.focus({preventScroll:true});
+        next.scrollIntoView(withinShelf?{block:'nearest',inline:'nearest',behavior:'instant'}:{block:'nearest',inline:'nearest'});
+        e.preventDefault();
+      }
       else if(e.key==='ArrowLeft'){setMenu(true);e.preventDefault();}
     }
   });
