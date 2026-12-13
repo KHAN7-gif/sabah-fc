@@ -1,0 +1,26 @@
+/* Consistent TV-only rankings. Categories and competition filters stay unchanged. */
+.tv-mode .tv-stats-rank-board{
+ --tv-rank-columns:clamp(34px,5vw,90px) minmax(0,1fr) clamp(92px,18vw,240px);
+ --tv-rank-gap:clamp(8px,1.2vw,20px);
+}
+.tv-mode .tv-stats-rank-ga{--tv-rank-columns:clamp(34px,5vw,90px) minmax(0,1fr) repeat(2,clamp(28px,6vw,105px)) clamp(72px,12vw,175px)}
+.tv-mode .tv-stats-rank-board :is(.tv-stats-rank-columns,.tv-stats-rank-row){
+ display:grid;grid-template-columns:var(--tv-rank-columns);gap:var(--tv-rank-gap);align-items:center;
+ padding:clamp(4px,.8vh,10px) clamp(8px,1.4vw,24px);width:100%;box-sizing:border-box;
+}
+.tv-mode .tv-stats-rank-columns{font-size:clamp(12px,1.75vh,20px);font-weight:750;text-align:right;color:#c9dafa;border:1px solid transparent}
+.tv-mode .tv-stats-rank-columns span:nth-child(-n+2){text-align:left}
+.tv-mode .tv-stats-rank-board .tv-stats-rank-row{min-height:clamp(44px,7.2vh,86px);text-align:left}
+.tv-mode .tv-stats-rank-board .tv-stats-rank-row[hidden]{display:none!important}
+.tv-mode .tv-stats-rank-row .stats-place{justify-self:start;font-variant-numeric:tabular-nums}
+.tv-mode .tv-stats-rank-player{display:flex;align-items:center;gap:var(--tv-rank-gap);min-width:0}
+.tv-mode .tv-stats-rank-player .stats-rank-avatar{flex:0 0 auto;width:clamp(30px,5.1vh,62px);height:clamp(30px,5.1vh,62px)}
+.tv-mode .tv-stats-rank-player .stats-rank-details{min-width:0}
+.tv-mode .tv-stats-rank-player strong{font-size:clamp(14px,2.4vh,29px);white-space:normal;overflow-wrap:anywhere}
+.tv-mode .tv-stats-rank-player small{font-size:clamp(10px,1.55vh,18px)}
+.tv-mode .tv-stats-rank-board .tv-stats-rank-row.is-first{border-color:#5c88b5}
+.tv-mode .tv-stats-rank-row .tv-stats-rank-value,.tv-mode .tv-stats-rank-split{text-align:right;font-variant-numeric:tabular-nums}
+.tv-mode .tv-stats-rank-row .tv-stats-rank-value{font-size:clamp(17px,2.65vh,31px);color:#fce0a4;overflow-wrap:anywhere}
+.tv-mode .tv-stats-rank-row .tv-stats-rank-value small{display:block;font-size:clamp(9px,1.35vh,16px)}
+
+.tv-mode .tv-stats-rank-board .stats-board-header{display:none!important}
