@@ -46,7 +46,7 @@
 }
 
 /* Direct remote controls replace the web-only player search and competition select. */
-.tv-mode .portal-page--tree-goals .three-goal-filters{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,.6fr)}
+.tv-mode .portal-page--tree-goals .three-goal-filters{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .tv-mode .portal-page--tree-goals .three-goal-filters label[hidden]{display:none!important}
 .tv-mode .portal-page--tree-goals .tv-goal-league-block{min-width:0}
 .tv-mode .portal-page--tree-goals .tv-goal-league-block>span{display:block;font-size:var(--tg-small);font-weight:800;color:#e6eefc}

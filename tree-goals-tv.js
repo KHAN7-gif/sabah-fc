@@ -38,6 +38,11 @@
       return false;
     }
     select.closest('label').hidden=true;
+    const matchday=filters.querySelector('#threeGoalMatchday');
+    if(matchday){
+      matchday.closest('label').hidden=true;
+      if(matchday.value!=='all'){matchday.value='all';matchday.dispatchEvent(new Event('change',{bubbles:true}));}
+    }
     const player=filters.querySelector('#threeGoalPlayer');
     if(player){
       player.closest('label').hidden=true;
