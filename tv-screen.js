@@ -97,7 +97,7 @@
         if(!carousel.isConnected)return;
         const box=carousel.getBoundingClientRect(),viewport=main()?.getBoundingClientRect();
         const visible=viewport&&Math.min(box.bottom,viewport.bottom)-Math.max(box.top,viewport.top)>box.height/2;
-        if(!document.hidden&&!open&&visible&&!carousel.contains(document.activeElement))show(index+1);
+        if(!document.hidden&&!open&&visible&&!document.querySelector('.tv-highlight-dialog[open]')&&!carousel.contains(document.activeElement))show(index+1);
         schedule();
       },7000);
     }

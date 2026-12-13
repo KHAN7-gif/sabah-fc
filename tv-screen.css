@@ -336,3 +336,10 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 /* Results follow club names as plain text. */
 .tv-mode .tv-feature-compact h1>.tv-hero-line--scored{font-size:clamp(21px,3.85vw,72px)}
 .tv-hero-score{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.tv-highlight-dialog{width:min(94vw,calc((100dvh - 72px) * 1.7778));max-width:94vw;max-height:95dvh;padding:0;border:1px solid #64738a;border-radius:14px;background:#080d17;color:white}
+.tv-highlight-dialog::backdrop{background:#000e}
+.tv-highlight-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;font-size:clamp(14px,2vw,24px)}
+.tv-highlight-close{padding:6px 14px;border:0;border-radius:99px;background:#fff;color:#080d17;font:inherit;font-weight:bold}
+.tv-highlight-close:focus-visible{outline:3px solid #8de1ff;outline-offset:2px}
+.tv-highlight-dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
