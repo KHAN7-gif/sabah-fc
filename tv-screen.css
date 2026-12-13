@@ -569,3 +569,6 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-featured-player-grid>.tv-player-tile{aspect-ratio:.95;min-height:clamp(155px,25vh,270px)}
 .tv-mode .tv-featured-player-grid .tv-player-tag{padding-block-end:clamp(10px,1.8vh,21px)}
 .tv-mode .tv-featured-player-grid .tv-featured-count{display:block;color:#fff;font-size:clamp(11px,1.18vw,21px);line-height:1.15;font-weight:800}
+
+/* Align the jersey number with the player's name, not the center of the stats block. */
+.tv-mode .tv-featured-player-grid .tv-player-tag{align-items:start}
