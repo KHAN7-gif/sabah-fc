@@ -446,3 +446,36 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-standing-options button{display:flex;align-items:center;gap:8px;text-align:left;color:#eef6ff;font-size:clamp(11px,1.25vw,21px);font-weight:730;background:transparent;border:0;border-radius:7px;padding:5px 8px}
 .tv-standing-options button[aria-pressed=true]{background:#35668f}
 .tv-standing-reference{color:#c6d6ef;font-size:clamp(9px,1.62vh,16px);white-space:nowrap}
+/* Keep the Table heading for accessibility without occupying a visual row. */
+.tv-mode.tv-float-ready .portal-page--standing:has(>.tv-standing-picker)>.portal-page-heading{
+  position:absolute!important;width:1px;height:1px;min-height:0;overflow:hidden;
+  clip-path:inset(50%);padding:0!important;margin:0!important;
+}
+.tv-mode.tv-float-ready .portal-page--standing>.tv-standing-picker{
+  margin-inline-start:clamp(126px,13vw,240px);
+  margin-block-end:clamp(8px,1.1vh,13px);
+}
+.tv-mode.tv-float-ready .portal-page--standing>.tv-standing-picker>summary{
+  min-height:var(--tv-chip-row);box-sizing:border-box;
+}
+.tv-standing-meta{margin-inline-start:auto;text-align:right;white-space:nowrap;color:#c6d6ef}
+.tv-mode.tv-float-ready #app>main:has(.standing-table){--table-row:clamp(21px,calc((100vh - 144px)/13),59px)}
+@media(max-height:465px){.tv-mode.tv-float-ready #app>main:has(.standing-table){--table-row:clamp(16px,calc((100vh - 141px)/13),26px)}}
+/* Align the competition selector below Home without covering the standings. */
+.tv-mode.tv-float-ready .portal-page--standing>.tv-standing-picker{
+  margin-inline-start:0;
+  margin-block-start:calc(var(--tv-chip-row) + 12px);
+  margin-block-end:6px;
+}
+.tv-mode.tv-float-ready .portal-page--standing>.tv-standing-picker>summary{
+  min-height:clamp(24px,3.8vh,42px);
+}
+.tv-mode.tv-float-ready #app>main:has(.standing-table){--table-row:clamp(19px,calc((100vh - 157px)/13),59px)}
+@media(max-height:465px){.tv-mode.tv-float-ready #app>main:has(.standing-table){--table-row:clamp(15px,calc((100vh - 169px)/13),25px)}}
+/* Larger TV standings, with a short vertical scroll instead of compressed type. */
+.tv-mode.tv-float-ready #app>main:has(.standing-table){
+  --table-row:clamp(23px,calc((100vh - 93px)/13),68px);
+  overflow-y:auto!important;overflow-x:hidden!important;
+}
+.tv-mode .standing-panel table.unified-league-table :is(th,td){font-size:clamp(11px,2.35vh,25px)!important}
+.tv-mode .standing-panel .tv-standing-meta{font-size:clamp(9px,1.48vh,16px)}
