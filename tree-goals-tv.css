@@ -53,7 +53,7 @@
  .tv-mode .portal-page--tree-goals .tv-goal-league-tabs button{padding-inline:3px}
 }
 
-/* Two large, aligned remote-control rows: three competitions, then three halves. */
+/* Two large remote-control rows: competition, then time. */
 .tv-mode .portal-page--tree-goals .three-goal-filters{grid-template-columns:minmax(0,1fr);row-gap:clamp(5px,1.05vh,14px)}
 .tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-tabs,.three-goal-half>div){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,.9vw,16px);margin-top:4px}
 .tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-tabs,.three-goal-half>div)>button{width:100%;min-height:clamp(38px,7.7vh,88px);padding:6px 9px;font-size:clamp(13px,2.55vh,30px);text-align:center}
@@ -70,3 +70,5 @@
 /* TV: buttons carry the labels; keep the group name for assistive technology. */
 .tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-block>span,.three-goal-half>span){display:none!important}
 .tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-tabs,.three-goal-half>div){margin-top:0}
+
+.tv-mode .portal-page--tree-goals .three-goal-filters div.tv-goal-league-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
