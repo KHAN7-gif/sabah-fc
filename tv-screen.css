@@ -333,11 +333,6 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-carousel-dot[aria-current=true]>span{width:14px;background:#f7faff}
 .tv-carousel-controls>button:focus-visible{outline:2px solid #dfefff!important;outline-offset:-2px!important}
 @media(prefers-reduced-motion:no-preference){.tv-feature-slide:not([hidden]){animation:tvFeatureIn .32s ease both}@keyframes tvFeatureIn{from{opacity:.6;transform:translateX(7px)}to{opacity:1;transform:translateX(0)}}}
-/* Pair each result with its club crest and name. */
-.tv-mode .tv-feature-compact h1>.tv-hero-line--scored{
-  grid-template-columns:clamp(28px,4.9vw,82px) max-content minmax(0,1fr);
-  gap:clamp(6px,.95vw,17px);font-size:clamp(21px,3.85vw,72px);
-}
-.tv-hero-score{display:inline-grid;place-items:center;min-width:1.10em;padding:.08em .19em;border-radius:.22em;background:#ffda8b;color:#251801;font-size:1.12em;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:0}
-.tv-hero-score--winner{background:#88efb3;color:#092918}
-.tv-hero-line--scored>.tv-hero-score+span::before{content:"–";margin-inline-end:.27em;opacity:.52}
+/* Results follow club names as plain text. */
+.tv-mode .tv-feature-compact h1>.tv-hero-line--scored{font-size:clamp(21px,3.85vw,72px)}
+.tv-hero-score{white-space:nowrap;font-variant-numeric:tabular-nums}
