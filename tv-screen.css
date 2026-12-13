@@ -76,3 +76,7 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 @media (max-height:465px){.tv-mode #app>main:has(.standing-table){--table-row:clamp(16px,calc((100vh - 121px)/13),25px)}}
 .tv-mode #app{position:fixed!important;inset:0!important;box-sizing:border-box;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 .tv-mode .standing-panel:has(.standing-table) .standing-legend{display:flex!important;flex-flow:row wrap!important;justify-content:flex-start;align-items:center;gap:3px 10px!important}
+
+/* TV league table: use the original crest without a circular badge. */
+.tv-mode .standing-table .club-logo.standing-crest{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+.tv-mode .standing-table .club-logo.standing-crest img{padding:0!important;object-fit:contain}
