@@ -680,7 +680,7 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
   gap:clamp(9px,1.8vh,20px);
 }
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile>.tv-hub-icon{
-  width:clamp(32px,8.5vh,90px);height:clamp(32px,8.5vh,90px);
+  width:clamp(42px,11.5vh,120px);height:clamp(42px,11.5vh,120px);
 }
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile>b{
   font-size:clamp(14px,2.8vh,32px);align-content:center;
