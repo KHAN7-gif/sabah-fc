@@ -1,26 +1,22 @@
-/* Consistent TV-only rankings. Categories and competition filters stay unchanged. */
-.tv-mode .tv-stats-rank-board{
- --tv-rank-columns:clamp(34px,5vw,90px) minmax(0,1fr) clamp(92px,18vw,240px);
- --tv-rank-gap:clamp(8px,1.2vw,20px);
-}
-.tv-mode .tv-stats-rank-ga{--tv-rank-columns:clamp(34px,5vw,90px) minmax(0,1fr) repeat(2,clamp(28px,6vw,105px)) clamp(72px,12vw,175px)}
-.tv-mode .tv-stats-rank-board :is(.tv-stats-rank-columns,.tv-stats-rank-row){
- display:grid;grid-template-columns:var(--tv-rank-columns);gap:var(--tv-rank-gap);align-items:center;
- padding:clamp(4px,.8vh,10px) clamp(8px,1.4vw,24px);width:100%;box-sizing:border-box;
-}
-.tv-mode .tv-stats-rank-columns{font-size:clamp(12px,1.75vh,20px);font-weight:750;text-align:right;color:#c9dafa;border:1px solid transparent}
-.tv-mode .tv-stats-rank-columns span:nth-child(-n+2){text-align:left}
-.tv-mode .tv-stats-rank-board .tv-stats-rank-row{min-height:clamp(44px,7.2vh,86px);text-align:left}
-.tv-mode .tv-stats-rank-board .tv-stats-rank-row[hidden]{display:none!important}
-.tv-mode .tv-stats-rank-row .stats-place{justify-self:start;font-variant-numeric:tabular-nums}
-.tv-mode .tv-stats-rank-player{display:flex;align-items:center;gap:var(--tv-rank-gap);min-width:0}
-.tv-mode .tv-stats-rank-player .stats-rank-avatar{flex:0 0 auto;width:clamp(30px,5.1vh,62px);height:clamp(30px,5.1vh,62px)}
-.tv-mode .tv-stats-rank-player .stats-rank-details{min-width:0}
-.tv-mode .tv-stats-rank-player strong{font-size:clamp(14px,2.4vh,29px);white-space:normal;overflow-wrap:anywhere}
-.tv-mode .tv-stats-rank-player small{font-size:clamp(10px,1.55vh,18px)}
-.tv-mode .tv-stats-rank-board .tv-stats-rank-row.is-first{border-color:#5c88b5}
-.tv-mode .tv-stats-rank-row .tv-stats-rank-value,.tv-mode .tv-stats-rank-split{text-align:right;font-variant-numeric:tabular-nums}
-.tv-mode .tv-stats-rank-row .tv-stats-rank-value{font-size:clamp(17px,2.65vh,31px);color:#fce0a4;overflow-wrap:anywhere}
-.tv-mode .tv-stats-rank-row .tv-stats-rank-value small{display:block;font-size:clamp(9px,1.35vh,16px)}
-
-.tv-mode .tv-stats-rank-board .stats-board-header{display:none!important}
+/* Four competition buttons. Each statistic is a horizontal portrait gallery. */
+.tv-mode .tv-stats-shelves{display:grid;gap:clamp(9px,1.65vh,20px);min-width:0}
+.tv-mode .tv-stats-shelves .tv-stats-comp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1vw,15px);margin:0;padding:0;background:none;overflow:visible}
+.tv-mode .tv-stats-shelves .tv-stats-comp button{min-width:0;display:flex;justify-content:center;align-items:center;gap:clamp(4px,.9vw,14px);min-height:clamp(38px,7.7vh,88px);padding:5px;background:#192f52;color:#f2f7ff;border:1px solid #607596;border-radius:10px;font:inherit;font-size:clamp(12px,2.5vh,29px);font-weight:750;white-space:normal}
+.tv-mode .tv-stats-shelves .tv-stats-comp button[aria-pressed=true]{background:linear-gradient(115deg,#1967cf,#0783aa);border-color:#99e5ff}
+.tv-mode .tv-stats-comp button :is(img,svg){width:clamp(20px,4.2vh,48px);height:clamp(20px,4.2vh,48px);flex:none;object-fit:contain}
+.tv-mode .tv-stats-comp button img{background:#f2f6ff;border-radius:6px;padding:2px}
+.tv-mode .tv-stats-shelf{min-width:0}
+.tv-mode .tv-stats-shelf h2{display:flex;align-items:center;gap:.55em;margin:0 4px 3px;font-size:clamp(17px,3.25vh,38px)}
+.tv-mode .tv-stats-shelf h2>svg{width:1em;height:1em;color:#c5e4ff;flex:none}
+.tv-mode .tv-stats-shelf[data-tv-stats-category=yellow] h2>svg{color:#ffdc75}
+.tv-mode .tv-stats-shelf[data-tv-stats-category=red] h2>svg{color:#ff8294}
+.tv-mode .tv-stats-count{margin-inline-start:auto;font-size:.56em;letter-spacing:0;color:#cae3ff}
+.tv-mode .tv-stats-shelf h2 .tv-featured-next-cue{position:static;margin:0;width:1em}
+.tv-mode .tv-stats-strip>.tv-stats-card{box-sizing:border-box;position:relative;display:grid;flex:0 0 clamp(152px,29%,560px);min-width:0;height:clamp(152px,52vh,572px);aspect-ratio:auto;text-align:left;align-items:end;padding:0;border:1px solid #b9d9ff48;border-radius:clamp(10px,1.2vw,22px);overflow:hidden}
+.tv-mode .tv-stats-card .tv-player-tag{display:flex;justify-content:space-between;align-items:end;gap:.5em;width:100%;box-sizing:border-box;padding:clamp(8px,1.4vw,21px);background:linear-gradient(transparent,#091628ee 44%)}
+.tv-mode .tv-stats-card .tv-player-tag b{font-size:clamp(14px,2.8vh,35px);white-space:normal;overflow-wrap:anywhere}
+.tv-mode .tv-stats-card .tv-player-tag small{display:block;font-size:clamp(10px,1.7vh,20px)}
+.tv-mode .tv-stats-card .tv-player-tag strong{font-size:clamp(21px,5vh,63px);font-variant-numeric:tabular-nums;line-height:.95;color:#fce0a4;flex:none}
+.tv-mode .tv-stats-place{position:absolute;top:8px;left:8px;z-index:1;padding:.22em .5em;border-radius:8px;background:#07172cdd;color:#fff;font-weight:750;font-size:clamp(11px,2vh,23px)}
+.tv-mode .tv-stats-empty{margin:0 4px;padding:clamp(8px,2vh,18px);border-radius:10px;color:#cee0fa;background:#1e3a5b77}
+.tv-mode .tv-stats-note{margin-inline:4px;color:#c6dcf7}

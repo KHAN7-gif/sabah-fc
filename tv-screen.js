@@ -148,13 +148,13 @@
     collectionObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
       for(const {target} of entries)target.dispatchEvent(new Event('tv-shelf-resize'));
     }):null;
-    const strips=app.querySelectorAll('.portal-page--home .tv-collection-shelf,.portal-page--home .tv-match-shelf,.portal-page--home .tv-club-shelf,.tv-position-strip');
+    const strips=app.querySelectorAll('.portal-page--home .tv-collection-shelf,.portal-page--home .tv-match-shelf,.portal-page--home .tv-club-shelf,.tv-position-strip,.tv-stats-strip');
     for(const strip of strips){
       const shelf=strip.closest('.tv-shelf');
       const heading=shelf?.querySelector('h2');
       if(!heading)continue;
       const featured=strip.classList.contains('tv-collection-shelf');
-      if(!featured&&!strip.classList.contains('tv-position-strip')&&!strip.classList.contains('tv-club-shelf')&&!['Upcoming Matches','Past Matches'].includes(heading.textContent.trim()))continue;
+      if(!featured&&!strip.classList.contains('tv-position-strip')&&!strip.classList.contains('tv-stats-strip')&&!strip.classList.contains('tv-club-shelf')&&!['Upcoming Matches','Past Matches'].includes(heading.textContent.trim()))continue;
       shelf.classList.add('tv-shelf-has-next');
       if(featured)shelf.classList.add('tv-featured-peek');
       const cue=document.createElement('span');
@@ -162,6 +162,13 @@
       cue.setAttribute('aria-hidden','true');
       cue.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
       heading.appendChild(cue);
+      if(strip.classList.contains('tv-stats-strip')){
+        const count=document.createElement('span');count.className='tv-stats-count';count.textContent='1 / '+strip.children.length;heading.insertBefore(count,cue);
+        strip.addEventListener('focusin',e=>{
+          const i=[...strip.children].indexOf(e.target);
+          if(i>=0)count.textContent=(i+1)+' / '+strip.children.length;
+        });
+      }
       let ticking=false;
       const update=()=>{
         const atEnd=strip.scrollWidth-strip.clientWidth-strip.scrollLeft<=2;
@@ -302,6 +309,14 @@
       }
     }else if(main()?.contains(f)){
       if(rosterDirection(f,e.key)){e.preventDefault();return;}
+      const horizontal=e.key==='ArrowLeft'||e.key==='ArrowRight';
+      const row=f.closest('.tv-stats-strip,.tv-stats-comp');
+      if(horizontal&&row){
+        const all=[...row.querySelectorAll('button:not(:disabled)')],i=all.indexOf(f);
+        const target=all[i+(e.key==='ArrowLeft'?-1:1)];
+        if(target&&i>=0){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});e.preventDefault();return;}
+        if(e.key==='ArrowRight'){e.preventDefault();return;}
+      }
       const next=chooseDirectional(f,e.key);
       if(next){
         const shelfStrip=f.closest('.tv-shelf-has-next>.tv-shelf-cards');
