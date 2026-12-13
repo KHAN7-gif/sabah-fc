@@ -64,7 +64,10 @@
     block.append(caption,group);filters.prepend(block);
     const half=filters.querySelector('.three-goal-half');
     if(half){
-      half.querySelector(':scope > span').textContent=label('Time','Masa');
+      const timeLabel=label('Time','Masa');
+      half.querySelector(':scope > span').textContent=timeLabel;
+      half.setAttribute('role','group');
+      half.setAttribute('aria-label',timeLabel);
       for(const [key,en,bm] of [['all','All','Semua'],['first','1st Half','Separuh 1'],['second','2nd Half','Separuh 2']]){
         const button=half.querySelector('[data-goal-half='+key+']');
         const title=document.createElement('span');title.textContent=label(en,bm);button.replaceChildren(timeIcon(key),title);

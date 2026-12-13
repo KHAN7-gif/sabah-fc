@@ -56,13 +56,17 @@
 /* Two large, aligned remote-control rows: three competitions, then three halves. */
 .tv-mode .portal-page--tree-goals .three-goal-filters{grid-template-columns:minmax(0,1fr);row-gap:clamp(5px,1.05vh,14px)}
 .tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-tabs,.three-goal-half>div){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,.9vw,16px);margin-top:4px}
-.tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-tabs,.three-goal-half>div)>button{width:100%;min-height:clamp(29px,5.9vh,66px);padding:4px 7px;font-size:clamp(12px,2.3vh,26px);text-align:center}
+.tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-tabs,.three-goal-half>div)>button{width:100%;min-height:clamp(38px,7.7vh,88px);padding:6px 9px;font-size:clamp(13px,2.55vh,30px);text-align:center}
 
 .tv-mode .portal-page--tree-goals .stats-goal-list[data-tv-scroll-region]{overflow:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#7796bf #183452}
 .tv-mode .portal-page--tree-goals .stats-goal-list[data-tv-scroll-region]:focus-visible{outline:2px solid #ffd693;outline-offset:2px;border-radius:7px}
 
 .tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-tabs,.three-goal-half>div)>button{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,14px)}
-.tv-mode .portal-page--tree-goals :is(.tv-goal-competition-logo,.tv-goal-time-icon){width:clamp(19px,3.6vh,43px);height:clamp(19px,3.6vh,43px);flex:none;object-fit:contain}
+.tv-mode .portal-page--tree-goals :is(.tv-goal-competition-logo,.tv-goal-time-icon){width:clamp(23px,4.25vh,52px);height:clamp(23px,4.25vh,52px);flex:none;object-fit:contain}
 .tv-mode .portal-page--tree-goals .tv-goal-competition-logo{padding:2px;background:#f2f6ff;border-radius:5px}
 
 .tv-mode .portal-page--tree-goals [data-reset-goal-filters]{display:none!important}
+
+/* TV: buttons carry the labels; keep the group name for assistive technology. */
+.tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-block>span,.three-goal-half>span){display:none!important}
+.tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-tabs,.three-goal-half>div){margin-top:0}
