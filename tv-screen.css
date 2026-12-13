@@ -351,3 +351,8 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-tile-schedule{display:grid;gap:2px;min-width:0;line-height:1.15;font-size:clamp(9px,.97vw,17px);color:#c6d7ed}
 .tv-tile-schedule small{font-size:inherit}
 .tv-matches-grid .tv-tile-venue{color:#e3eeff;overflow-wrap:anywhere}
+/* TV home result: scores align independently from club-name length. */
+.tv-mode .tv-feature-compact h1>.tv-hero-line--scored{
+  grid-template-columns:clamp(28px,4.9vw,82px) minmax(0,1fr) minmax(1.3em,max-content);
+}
+.tv-hero-line--scored .tv-hero-score{justify-self:end;text-align:right;color:#fff;font-size:1.16em;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:0}

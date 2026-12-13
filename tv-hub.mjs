@@ -40,7 +40,7 @@ export function renderTvHub(section,d){
   const latestResult=past.find(m=>score(m));
   const featuredMatches=[latestResult,...upcoming.slice(0,2)].filter(Boolean);
   if(!featuredMatches.length&&live[0])featuredMatches.push(live[0]);
-  const heroLine=(name,value)=>'<span class="tv-hero-line'+(value==null?'':' tv-hero-line--scored')+'">'+clubLogo(name,'tv-hero-crest')+'<span>'+e(name)+(value==null?'':' <span class="tv-hero-score">– '+e(value)+'</span>')+'</span></span>';
+  const heroLine=(name,value)=>'<span class="tv-hero-line'+(value==null?'':' tv-hero-line--scored')+'">'+clubLogo(name,'tv-hero-crest')+'<span>'+e(name)+'</span>'+(value==null?'':'<strong class="tv-hero-score">'+e(value)+'</strong>')+'</span>';
   const heroArt=m=>isLeague(m)
     ?'<figure class="tv-hero-split tv-hero-trophy"><img src="assets/trophies/tv-liga-super.jpg?v=1" alt="Malaysia Super League trophy"><figcaption>Photo: GOAL</figcaption></figure>'
     :'<div class="tv-hero-split" aria-hidden="true"><strong>'+(score(m)?e(score(m).join(' – ')):'VS')+'</strong></div>';
