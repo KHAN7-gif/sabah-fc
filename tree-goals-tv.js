@@ -4,29 +4,24 @@
   const app=document.getElementById('app');
   if(!app) return;
   const rootSelector='.portal-page--tree-goals .stats-board';
-  let board=null, page=0, pager=null, observer=null;
-  const pageSize=()=>innerHeight>=900?5:innerHeight>=680?4:innerHeight>=460?3:2;
+  let board=null,list=null;
   const isBM=()=>document.documentElement.lang.toLowerCase().startsWith('ms');
   const label=(en,bm)=>isBM()?bm:en;
-  const rebuild=()=>{
-    if(!board||!pager)return;
-    const size=pageSize();
-    const all=[...board.querySelectorAll('.stats-goal-row')];
-    const filtered=all.filter(r=>!r.hidden);
-    const pages=Math.max(1,Math.ceil(filtered.length/size));
-    page=Math.min(Math.max(0,page),pages-1);
-    const visible=new Set(filtered.slice(page*size,(page+1)*size));
-    for(const row of all)row.toggleAttribute('data-tv-goal-other-page',!row.hidden&&!visible.has(row));
-    pager.hidden=filtered.length===0;
-    pager.querySelector('[data-tv-goal-page-count]').textContent=label('Page','Halaman')+' '+(page+1)+' / '+pages;
-    for(const [direction,off] of [['prev',page===0],['next',page+1===pages]]){
-      const b=pager.querySelector('[data-tv-goal-'+direction+']');
-      b.textContent=direction==='prev'?'‹ '+label('Previous','Sebelum') : label('Next','Seterusnya')+' ›';
-      b.setAttribute('aria-disabled',String(off));
-    }
+  const fit=()=>{
+    if(!list||!list.isConnected)return;
+    const bounds=list.getBoundingClientRect();
+    const mainBottom=list.closest('main')?.getBoundingClientRect().bottom ?? innerHeight;
+    list.style.maxHeight=Math.max(60,Math.floor(Math.min(innerHeight,mainBottom)-bounds.top-22))+'px';
   };
-  const move=step=>{page+=step;rebuild();};
   const competitions=[['league','Super League','Liga Super'],['fa','FA Cup','Piala FA'],['malaysia','Piala Malaysia','Piala Malaysia']];
+  const competitionLogos={league:'liga-super',fa:'piala-fa',malaysia:'piala-malaysia'};
+  function timeIcon(key){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.classList.add('tv-goal-time-icon');
+    const accent=key==='all'?'M12 7v5l3 2':key==='first'?'M12 4a8 8 0 0 0 0 16z':'M12 4a8 8 0 0 1 0 16z';
+    svg.innerHTML='<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="'+accent+'" '+(key==='all'?'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"':'fill="currentColor"')+'/>';
+    return svg;
+  }
   let pendingLeagueFocus='';
   function decorateFilters(){
     const filters=board.querySelector('.three-goal-filters');
@@ -53,7 +48,10 @@
     const group=document.createElement('div');group.className='tv-goal-league-tabs';group.setAttribute('role','group');
     group.setAttribute('aria-label',caption.textContent);
     for(const [key,en,bm] of competitions){
-      const b=document.createElement('button');b.type='button';b.textContent=label(en,bm);b.dataset.tvGoalLeague=key;
+      const b=document.createElement('button');b.type='button';b.dataset.tvGoalLeague=key;
+      const img=document.createElement('img');img.className='tv-goal-competition-logo';
+      img.src='assets/competition-svg/'+competitionLogos[key]+'.svg';img.alt='';
+      const title=document.createElement('span');title.textContent=label(en,bm);b.append(img,title);
       b.setAttribute('aria-pressed',String(select.value===key));
       b.addEventListener('click',()=>{
         if(select.value===key)return;
@@ -67,9 +65,10 @@
     const half=filters.querySelector('.three-goal-half');
     if(half){
       half.querySelector(':scope > span').textContent=label('Time','Masa');
-      half.querySelector('[data-goal-half=all]').textContent=label('All','Semua');
-      half.querySelector('[data-goal-half=first]').textContent=label('1st Half','Separuh 1');
-      half.querySelector('[data-goal-half=second]').textContent=label('2nd Half','Separuh 2');
+      for(const [key,en,bm] of [['all','All','Semua'],['first','1st Half','Separuh 1'],['second','2nd Half','Separuh 2']]){
+        const button=half.querySelector('[data-goal-half='+key+']');
+        const title=document.createElement('span');title.textContent=label(en,bm);button.replaceChildren(timeIcon(key),title);
+      }
       block.after(half);
     }
     if(pendingLeagueFocus){
@@ -81,35 +80,27 @@
   const mount=()=>{
     const next=app.querySelector(rootSelector);
     if(next===board)return;
-    observer?.disconnect(); observer=null;
-    board=next;page=0;pager=null;
+    board=next;list=null;
     if(!board||!decorateFilters())return;
-    const results=board.querySelector('.three-goal-results');
-    if(!results)return;
-    pager=document.createElement('div');pager.className='tv-goal-pager';pager.setAttribute('role','group');
-    pager.setAttribute('aria-label',label('Goal list pages','Halaman senarai gol'));
-    pager.innerHTML='<button type="button" data-tv-goal-prev></button><span data-tv-goal-page-count aria-live="polite" aria-atomic="true"></span><button type="button" data-tv-goal-next></button>';
-    results.append(pager);
-    const first=()=>{page=0;rebuild();};
-    board.addEventListener('input',e=>{if(e.target.id==='threeGoalPlayer')first();});
-    board.addEventListener('change',e=>{if(e.target.id==='threeGoalMatchday')first();});
-    board.addEventListener('click',e=>{if(e.target.closest('[data-goal-half]'))first();});
-    pager.addEventListener('click',e=>{
-      const b=e.target.closest('button');
-      if(b&&b.getAttribute('aria-disabled')!=='true')move(b.hasAttribute('data-tv-goal-prev')?-1:1);
+    list=board.querySelector('.stats-goal-list');
+    if(!list)return;
+    list.tabIndex=0;
+    list.setAttribute('data-tv-scroll-region','');
+    list.setAttribute('aria-label',label('Goal list. Use up and down to scroll.','Senarai gol. Guna atas dan bawah untuk skrol.'));
+    list.addEventListener('keydown',e=>{
+      if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+      if(e.key==='ArrowUp'&&list.scrollTop<=1)return;
+      const row=list.querySelector('.stats-goal-row:not([hidden])');
+      const step=Math.round((row?.getBoundingClientRect().height||50)+8);
+      e.preventDefault();e.stopPropagation();
+      list.scrollTop+=(e.key==='ArrowDown'?1:-1)*step;
     });
-    pager.addEventListener('keydown',e=>{
-      if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
-      const step=e.key==='ArrowLeft'?-1:1;
-      const b=pager.querySelector(step<0?'[data-tv-goal-prev]':'[data-tv-goal-next]');
-      if(b.getAttribute('aria-disabled')==='true')return;
-      e.preventDefault();e.stopPropagation();move(step);
+    board.addEventListener('click',e=>{
+      if(e.target.closest('button[data-goal-half]'))list.scrollTop=0;
     });
-    observer=new MutationObserver(rebuild);
-    observer.observe(board.querySelector('.stats-goal-list'),{subtree:true,attributes:true,attributeFilter:['hidden']});
-    rebuild();
+    requestAnimationFrame(fit);
   };
   new MutationObserver(mount).observe(app,{childList:true});
-  window.addEventListener('resize',rebuild,{passive:true});
+  window.addEventListener('resize',fit,{passive:true});
   mount();
 })();

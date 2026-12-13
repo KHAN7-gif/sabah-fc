@@ -44,7 +44,7 @@
   let open = false, previous, returnFocus, first = true;
   let trigger, shade, currentMenuPage = 'home';
   const shown = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility === 'visible' && !e.closest('[inert],[hidden]');
-  const controls = () => [...(main()?.querySelectorAll('button:not(:disabled),a[href],summary,[role="button"][tabindex="0"]') || [])].filter(shown);
+  const controls = () => [...(main()?.querySelectorAll('button:not(:disabled),a[href],summary,[role="button"][tabindex="0"],[data-tv-scroll-region][tabindex="0"]') || [])].filter(shown);
   const active = () => side().find(b => b.classList.contains('active')) || side().find(b => b.dataset.page === currentMenuPage) || side()[0];
   const focusContent = () => (controls()[0] || trigger)?.focus({preventScroll:true});
   function focusContentDown(){
