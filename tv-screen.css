@@ -791,3 +791,8 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 
 .tv-mode .portal-page--honor-roll .tv-honor-icon.is-trophy{background:#3a3445;color:var(--honor-gold);border-radius:clamp(4px,.65vw,10px)}
 @media(orientation:landscape) and (max-height:520px){.tv-mode .portal-page--honor-roll .tv-honor-seasons :is(th,td){padding-block:1px}.tv-mode .portal-page--honor-roll .tv-honor-icon{height:clamp(15px,3.8vh,21px)}}
+
+/* Keep the full logo inside its fixed badge on Android TV WebView. */
+.tv-mode .portal-page--honor-roll :is(.tv-honor-art,.tv-honor-icon){position:relative;overflow:hidden}
+.tv-mode .portal-page--honor-roll :is(.tv-honor-art,.tv-honor-icon) > :is(img,svg){position:absolute;inset:8%;display:block;width:84%;height:84%;min-width:0;min-height:0;max-width:84%;max-height:84%;object-fit:contain;object-position:center}
+.tv-mode .portal-page--honor-roll .tv-honor-icon.is-promotion > svg,.tv-mode .portal-page--honor-roll .tv-honor-icon.is-trophy > svg{inset:14%;width:72%;height:72%;max-width:72%;max-height:72%}
