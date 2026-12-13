@@ -168,3 +168,10 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-menu-toggle .tv-chip-icon svg{width:59%;height:59%}
 .tv-mode.tv-float-ready .tv-menu-toggle:focus{color:#f5f9ff;background:transparent;outline:0}
 .tv-mode .tv-menu-toggle:focus .tv-chip-pill{box-shadow:0 0 0 2px #d3eaff}
+
+/* Keep the fixed capsule above the Matches scroll area at every TV size. */
+.tv-mode.tv-float-ready #app>main:has(.portal-page--matches){
+  top:calc(var(--tv-float-edge) + var(--tv-chip-row) + clamp(7px,1.15vh,14px))!important;
+  padding-top:0!important;
+}
+.tv-mode.tv-float-ready .portal-page--matches>.portal-page-heading{margin-top:0!important}
