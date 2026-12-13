@@ -6,7 +6,12 @@ export function renderTvHub(section,d){
   const shelf=(title,body,kind='')=>body?'<section class="tv-shelf"><h2>'+e(title)+'</h2><div class="tv-shelf-cards '+kind+'">'+body+'</div></section>':'';
   const isLeague=m=>!m.competition||m.competition==='league';
   const type=m=>isLeague(m)?'Super League 26/27':({fa:'FA Cup',malaysia:'Piala Malaysia'}[m.competition]||String(m.competition));
-  const round=m=>isLeague(m)&&/^[1-9]\d*$/.test(String(m.round??'').trim())?'Matchday '+String(m.round).trim():'';
+  // MFL's 2026/27 fixture calendar is numbered LS1–LS22.
+  const seasonMatchdays=22;
+  const round=m=>{
+    const value=String(m.round??'').trim();
+    return isLeague(m)&&/^[1-9]\d*$/.test(value)&&Number(value)<=seasonMatchdays?'Matchday '+value+'/'+seasonMatchdays:'';
+  };
   const score=m=>['FULL TIME','LIVE'].includes(m.status)&&[m.homeScore,m.awayScore].every(v=>v!==null&&v!==''&&v!==undefined&&/^\d+$/.test(String(v)))?[m.homeScore,m.awayScore]:null;
   const status=m=>m.status==='FULL TIME'?'Final':m.status==='LIVE'?'Live':m.status==='POSTPONED'?'Postponed':'Upcoming';
   const date=m=>[m.date?formatDate(m.date):'',m.status!=='FULL TIME'&&m.time?(formatTime(m.time)||m.time)+' MYT':''].filter(Boolean).join(' · ');
