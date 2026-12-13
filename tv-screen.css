@@ -503,3 +503,9 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .portal-page--standing>.fa-bracket .fa-team+.fa-team{padding-top:clamp(3px,.65vh,8px)}
 .tv-mode .portal-page--standing>.fa-bracket .fa-team :is(span,b){font-size:clamp(15px,2.5vh,29px)}
 .tv-mode .portal-page--standing>.fa-bracket .fa-team .club-logo{width:clamp(22px,3.4vh,39px);height:clamp(22px,3.4vh,39px);flex-basis:clamp(22px,3.4vh,39px)}
+/* Featured still shows D-pad focus, but entirely inside the card. */
+.tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile:focus{
+  outline:1px solid #eaf5ff!important;
+  outline-offset:-2px!important;
+  filter:brightness(1.13);
+}
