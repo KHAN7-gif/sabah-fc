@@ -685,3 +685,42 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile>b{
   font-size:clamp(14px,2.8vh,32px);align-content:center;
 }
+
+/* Fixture details on TV only; match results and highlights retain their layout. */
+.tv-mode .tv-fixture-preview{
+  min-height:calc(100vh - var(--tv-float-edge) - var(--tv-chip-row) - clamp(20px,3vh,38px));
+  box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;
+  gap:clamp(10px,2.55vh,31px);padding:clamp(12px,3.5vh,42px) clamp(14px,4vw,80px);
+  border:1px solid #aac6f52b;border-radius:clamp(14px,2vw,35px);
+  background:radial-gradient(ellipse at 85% 58%,#74334661 0%,transparent 52%),radial-gradient(ellipse at 14% 50%,#285fa365 0%,transparent 58%),#111b32;
+  color:#fff;min-width:0;
+}
+.tv-mode .tv-fixture-header{position:static;inset:auto;display:grid;justify-items:center;gap:0;padding:0;border:0;background:none;box-shadow:none;text-align:center}
+.tv-mode .tv-fixture-competition{color:#b8d9ff;font-size:clamp(11px,2vh,24px);font-weight:730}
+.tv-mode .tv-fixture-header>h1{margin:clamp(3px,.7vh,9px) 0 0;font-size:clamp(24px,5vh,61px);letter-spacing:-.035em;line-height:1.08}
+.tv-mode .tv-fixture-header>h1:focus{outline:none}
+.tv-mode .tv-fixture-postponed{display:inline-block;margin-top:6px;color:#ffd59a;font-weight:700}
+.tv-mode .tv-fixture-faceoff{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(8px,2vw,38px);align-items:center}
+.tv-mode .tv-fixture-team{display:grid;justify-items:center;text-align:center;gap:clamp(3px,.9vh,11px);min-width:0}
+.tv-mode .tv-fixture-crest.club-logo{
+  width:clamp(57px,17vh,186px);height:clamp(57px,17vh,186px);min-width:0;max-width:100%;background:none;border:none;box-shadow:none;
+}
+.tv-mode .tv-fixture-crest.club-logo img{width:100%;height:100%;padding:0;object-fit:contain}
+.tv-mode .tv-fixture-team>strong{font-size:clamp(15px,3.55vh,40px);line-height:1.1;overflow-wrap:anywhere}
+.tv-mode .tv-fixture-team>span:not(.club-logo){color:#bad5fa;font-size:clamp(9px,1.55vh,18px);letter-spacing:.1em;text-transform:uppercase}
+.tv-mode .tv-fixture-versus{font-size:clamp(18px,4vh,50px);font-weight:850;letter-spacing:.13em;color:#ddeaff;font-style:italic}
+.tv-mode .tv-fixture-meta{margin:0;display:grid;grid-template-columns:1fr .9fr 1.45fr;border:1px solid #bed8fa35;background:#0a1528a6;border-radius:clamp(8px,1.5vw,25px)}
+.tv-mode .tv-fixture-meta>div{display:grid;min-width:0;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(5px,1.2vw,22px);padding:clamp(8px,1.9vh,23px) clamp(6px,1.8vw,32px)}
+.tv-mode .tv-fixture-meta>div+div{border-inline-start:1px solid #bed8fa35}
+.tv-mode .tv-fixture-meta svg{width:clamp(15px,4vh,45px);height:auto;color:#9ad2ff;display:block}
+.tv-mode .tv-fixture-meta dt{font-size:clamp(9px,1.6vh,19px);color:#c7ddfa}
+.tv-mode .tv-fixture-meta dd{margin:2px 0 0;font-weight:750;font-size:clamp(12px,2.6vh,31px);line-height:1.18;overflow-wrap:anywhere}
+.tv-mode .tv-fixture-note,.tv-mode .tv-fixture-aggregate{margin:0;text-align:center;color:#bdd0ed;font-size:clamp(9px,1.42vh,16px)}
+
+.tv-mode.tv-float-ready #app>main:has(.tv-fixture-preview){padding-inline:clamp(11px,2vw,38px)!important}
+
+.tv-mode .tv-fixture-status{justify-self:center;padding:.18em .65em;border-radius:99px;background:#d5e5ff16;color:#e4edff;font-size:clamp(10px,1.65vh,18px);font-weight:750}
+.tv-mode [data-tv-fixture-state="estimated"]{color:#ffacac}
+.tv-mode [data-tv-fixture-state="awaiting"]{color:#ffdd9d}
+.tv-mode .tv-fixture-watch{justify-self:center;padding:.45em 1.15em;border-radius:.55em;color:white;background:#285789;font-weight:750;text-decoration:none}
+.tv-mode .tv-fixture-watch:focus-visible{outline:2px solid white;outline-offset:-2px}
