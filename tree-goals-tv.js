@@ -5,7 +5,7 @@
   if(!app) return;
   const rootSelector='.portal-page--tree-goals .stats-board';
   let board=null, page=0, pager=null, observer=null;
-  const pageSize=()=>innerHeight>=900?6:innerHeight>=680?5:innerHeight>=495?4:innerHeight>=400?3:2;
+  const pageSize=()=>innerHeight>=900?5:innerHeight>=680?4:innerHeight>=460?3:2;
   const isBM=()=>document.documentElement.lang.toLowerCase().startsWith('ms');
   const label=(en,bm)=>isBM()?bm:en;
   const rebuild=()=>{

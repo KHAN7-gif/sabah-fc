@@ -56,3 +56,8 @@
 @media(max-width:740px){
  .tv-mode .portal-page--tree-goals .tv-goal-league-tabs button{padding-inline:3px}
 }
+
+/* Two large, aligned remote-control rows: three competitions, then three halves. */
+.tv-mode .portal-page--tree-goals .three-goal-filters{grid-template-columns:minmax(0,1fr);row-gap:clamp(5px,1.05vh,14px)}
+.tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-tabs,.three-goal-half>div){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,.9vw,16px);margin-top:4px}
+.tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-tabs,.three-goal-half>div)>button{width:100%;min-height:clamp(29px,5.9vh,66px);padding:4px 7px;font-size:clamp(12px,2.3vh,26px);text-align:center}
