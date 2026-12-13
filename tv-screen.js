@@ -22,7 +22,7 @@
     const card = document.createElement('section');
     card.className = 'tv-about';
     card.setAttribute('aria-label','TV settings');
-    card.innerHTML = '<h2>Sabah Play</h2><p class="tv-about-unofficial">Unofficial Fan App</p><h3>TV Settings</h3><p><strong>Auto-refresh</strong> · Every 5 minutes while open</p><button type="button">Refresh Now</button><p class="tv-version"><strong>v0.2.0</strong> · 16:9 TV layout and floating navigation<br><span>v0.1.0 · Initial TV preview</span></p>';
+    card.innerHTML = '<h2>Sabah Play</h2><p class="tv-about-unofficial">Unofficial Fan App</p><h3>TV Settings</h3><p><strong>Auto-refresh</strong> · Every 5 minutes while open</p><button type="button">Refresh Now</button><p class="tv-version"><strong>Latest APK release: v0.4.1</strong> · Sabah Play<br><span>Refresh Now updates the TV content, not the installed APK.</span></p>';
     card.querySelector('button').addEventListener('click', () => {
       try { sessionStorage.setItem('sabah-tv-refresh-about','1'); } catch {}
       location.reload();
