@@ -256,7 +256,9 @@ function tvPlayerProfile(){
  const keeperGames=keeper?records.map(r=>matches.find(m=>m.date===r.date&&competitionOf(m)===r.competition&&[m.home,m.away].includes(r.opponent))):[];
  const verifiedSaveTotal=keeperGames.length&&keeperGames.every(m=>m?.goalkeeperSaves?.some(r=>String(r.number)===String(p.number)&&Number.isFinite(r.saves)&&r.estimated!==true))?keeperSaveTotal(p):null;
  const fields=keeper?[[homeText('Saves','Selamatan'),verifiedSaveTotal??'—'],[homeText('Clean Sheets','Tanpa Bolos'),verifiedKeeperCleanSheets(records,matches).length||'—']]:[[homeText('Goals','Gol'),statValue(p.goals)],[homeText('Assists','Bantuan Gol'),statValue(p.assists)]];
- const title=String(p.nickname||p.name).trim(),fullName=String(p.name||'').trim(),extraJerseys=(jerseyPortraits[String(p.number)]||[]).filter(kit=>Boolean(kit.keeper)===keeper);
+ // Sabah FC's signing statement as reported by Bernama (2585291): Juan Flere Pizzuti.
+ const registeredName=String(p.name||'').trim();
+ const title=String(p.nickname||registeredName).trim(),fullName=Number(p.number)===22&&normalizePlayerName(registeredName)==='JUANFLERE'?'Juan Flere Pizzuti':registeredName,extraJerseys=(jerseyPortraits[String(p.number)]||[]).filter(kit=>Boolean(kit.keeper)===keeper);
  const kitLabel=kit=>kit[getLanguage()==='bm'?'bm':'en'];
  const original=playerPhoto(p,'tv-profile-photo');
  const portrait=extraJerseys.length?'<div data-jersey-slide>'+original+'</div>'+extraJerseys.map(kit=>'<div data-jersey-slide hidden>'+(kit.part!=null?'<div class="jersey-sprite-frame"><img class="jersey-sprite-image" data-jersey-part="'+kit.part+'" src="'+esc(kit.src)+'" alt="'+esc(p.name+' · '+kitLabel(kit))+'"></div>':'<img class="player-photo tv-profile-photo" src="'+esc(kit.src)+'" alt="'+esc(p.name+' · '+kitLabel(kit))+'">')+'</div>').join(''):original;
