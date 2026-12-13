@@ -54,7 +54,6 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 /* Fill the TV viewport and fit all twelve league clubs on one screen. */
 .tv-mode #app>header{border-radius:0!important}
 .tv-mode #app>main{position:fixed!important;inset:0 0 0 var(--tv-rail)!important;margin:0!important;width:auto!important;height:auto!important;max-width:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-.tv-mode .portal-page--standing:has(.standing-table) .portal-page-heading{display:none!important}
 .tv-mode #app>main:has(.standing-table){--table-row:clamp(21px,calc((100vh - 156px)/13),58px);padding:clamp(8px,1.35vh,18px) clamp(12px,1.6vw,28px)!important}
 .tv-mode .portal-page--standing:has(.standing-table) .standing-comp-tabs{margin:0 0 6px!important;padding:3px 5px!important;border-radius:11px!important;min-height:0!important;gap:4px!important}
 .tv-mode .portal-page--standing:has(.standing-table) .standing-comp-tabs button{min-height:0!important;padding:4px 9px!important;font-size:clamp(11px,1.18vw,19px)!important;line-height:1.16!important}
@@ -73,10 +72,19 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .standing-panel table.standing-table .standing-crest{width:calc(var(--table-row) * .58)!important;height:calc(var(--table-row) * .58)!important;flex:0 0 calc(var(--table-row) * .58)!important}
 .tv-mode .standing-panel table.standing-table .standing-form-dot{width:clamp(13px,2.7vh,31px);height:clamp(13px,2.7vh,31px);min-width:0}
 .tv-mode .standing-panel:has(.standing-table) .standing-legend{margin:4px 0 0!important;font-size:clamp(8px,1.39vh,14px)!important;gap:5px 10px}
-@media (max-height:465px){.tv-mode #app>main:has(.standing-table){--table-row:clamp(16px,calc((100vh - 121px)/13),25px)}}
+@media (max-height:465px){.tv-mode #app>main:has(.standing-table){--table-row:clamp(16px,calc((100vh - 149px)/13),25px)}}
 .tv-mode #app{position:fixed!important;inset:0!important;box-sizing:border-box;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 .tv-mode .standing-panel:has(.standing-table) .standing-legend{display:flex!important;flex-flow:row wrap!important;justify-content:flex-start;align-items:center;gap:3px 10px!important}
 
 /* TV league table: use the original crest without a circular badge. */
 .tv-mode .standing-table .club-logo.standing-crest{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
 .tv-mode .standing-table .club-logo.standing-crest img{padding:0!important;object-fit:contain}
+
+/* Shared heading and competition row on all three TV Table tabs. */
+.tv-mode #app>main:has(.portal-page--standing){padding:clamp(8px,1.35vh,18px) clamp(12px,1.6vw,28px)!important}
+.tv-mode .portal-page--standing>.portal-page-heading{display:block!important;margin:0 0 clamp(4px,.9vh,10px)!important;padding:0!important}
+.tv-mode .portal-page--standing>.portal-page-heading>.portal-eyebrow{display:block;font-size:clamp(8px,1.48vh,16px);line-height:1.15;letter-spacing:.13em}
+.tv-mode .portal-page--standing>.portal-page-heading>h1{margin:2px 0 0!important;font-size:clamp(21px,3.65vh,39px)!important;line-height:1.05}
+.tv-mode .portal-page--standing>.standing-comp-tabs{margin:0 0 6px!important;padding:3px 5px!important;border-radius:11px!important;min-height:0!important;gap:4px!important}
+.tv-mode .portal-page--standing>.standing-comp-tabs button{min-height:0!important;padding:4px 9px!important;font-size:clamp(11px,1.18vw,19px)!important;line-height:1.16!important}
+.tv-mode .portal-page--standing>.standing-comp-tabs button img{width:clamp(14px,2.1vh,23px)!important;height:clamp(14px,2.1vh,23px)!important;object-fit:contain}
