@@ -1,0 +1,35 @@
+.unified-league{margin-block:8px 4px;border:1px solid #7ab1ec40;border-radius:10px;overflow:hidden}
+.unified-caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.standing-table.unified-league-table{width:100%;table-layout:fixed;min-width:0!important;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.unified-league-table .unified-rank{width:5%}.unified-league-table .unified-stat{width:6%}.unified-league-table .unified-goals{width:10%}.unified-league-table .unified-diff{width:7%}.unified-league-table .unified-pts{width:8%}.unified-league-table .unified-form-width{width:19%}
+.unified-league-table :is(th,td){text-align:center;white-space:nowrap}
+.unified-league-table :is(.unified-club,th:nth-child(2)){white-space:normal;text-align:left}
+.unified-name{display:flex;align-items:center;gap:7px;overflow-wrap:anywhere}
+.unified-name .club-logo.standing-crest{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+.unified-name .club-logo.standing-crest img{padding:0!important}
+.unified-league-table .unified-form{display:flex;align-items:center;justify-content:center;gap:3px}
+.unified-form-inline,.unified-club-narrow{display:none}
+.tv-mode .unified-league{margin:3px 0 0}
+.tv-mode .unified-league-table .unified-name .standing-crest{margin:0}
+.tv-mode .unified-league-table .unified-form .standing-form-dot{width:clamp(12px,2.5vh,30px);height:clamp(12px,2.5vh,30px);font-size:clamp(8px,1.38vh,15px)}
+@media(max-width:700px){
+ html:not(.tv-mode) .standing-panel:has(.unified-league){padding-inline:clamp(5px,1.6vw,12px)!important}
+ html:not(.tv-mode) .unified-league-table .unified-form-col,html:not(.tv-mode) .unified-league-table .unified-club-wide{display:none!important}
+ html:not(.tv-mode) .unified-league-table .unified-form-inline,html:not(.tv-mode) .unified-league-table .unified-club-narrow{display:block}
+ html:not(.tv-mode) .unified-league-table .unified-rank{width:6%}
+ html:not(.tv-mode) .unified-league-table .unified-stat{width:7%}
+ html:not(.tv-mode) .unified-league-table .unified-goals{width:13%}
+ html:not(.tv-mode) .unified-league-table .unified-diff{width:9%}
+ html:not(.tv-mode) .unified-league-table .unified-pts{width:10%}
+ html:not(.tv-mode) .unified-league-table :is(th,td){padding:6px 1px!important;font-size:clamp(9px,2.65vw,13px)!important;line-height:1.16}
+ html:not(.tv-mode) .unified-league-table thead th{font-size:clamp(8px,2.45vw,12px)!important}
+ html:not(.tv-mode) .unified-league-table .standing-crest{width:clamp(15px,4.25vw,23px)!important;height:clamp(15px,4.25vw,23px)!important;min-width:0;flex:none}
+ html:not(.tv-mode) .unified-name{gap:3px}
+ html:not(.tv-mode) .unified-form-inline .unified-form{justify-content:flex-start;gap:2px;margin-top:3px}
+ html:not(.tv-mode) .unified-form-inline .standing-form-dot{width:clamp(10px,2.9vw,15px);min-width:0;height:clamp(10px,2.9vw,15px);font-size:clamp(7px,2vw,9px);padding:0}
+}
+.unified-league-table :is(th,td){min-width:0!important}
+.tv-mode .unified-league-table .unified-form{gap:2px}
+@media(max-width:850px){.tv-mode .unified-league-table th.unified-form-col{white-space:normal}}
+.unified-league-table .unified-form{min-width:0}
+.unified-league-table .unified-form .standing-form-dot{flex:0 0 auto}
