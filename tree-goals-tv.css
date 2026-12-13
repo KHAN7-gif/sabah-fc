@@ -1,0 +1,46 @@
+/* Tree Goals TV: readable rows and paged D-pad controls. Desktop and phone retain their own view. */
+.tv-mode .portal-page--tree-goals{
+ --tg-title:clamp(15px,3.05vh,34px);--tg-text:clamp(12px,2.65vh,29px);
+ --tg-small:clamp(9px,1.75vh,19px);--tg-space:clamp(4px,.85vh,12px);--tg-photo:clamp(32px,8.15vh,95px);
+}
+.tv-mode .portal-page--tree-goals .stats-board{padding:clamp(7px,1.45vh,18px);margin:0;overflow:visible}
+.tv-mode .portal-page--tree-goals .stats-board-header{justify-content:flex-start;min-height:0}
+.tv-mode .portal-page--tree-goals .stats-board-header>span{font-size:var(--tg-small);color:#b9cdea}
+.tv-mode .portal-page--tree-goals .three-goal-filters{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.74fr) minmax(0,.74fr) minmax(0,1.27fr);
+ gap:clamp(5px,1.1vw,18px);margin:var(--tg-space) 0;
+}
+.tv-mode .portal-page--tree-goals .three-goal-filters :is(label,.three-goal-half>span){font-size:var(--tg-small);gap:4px}
+.tv-mode .portal-page--tree-goals .three-goal-filters :is(input,select,button){font-size:clamp(10px,1.9vh,22px);line-height:1.15;padding:clamp(4px,.9vh,12px) clamp(4px,.73vw,11px);border-radius:7px;min-height:0}
+.tv-mode .portal-page--tree-goals .three-goal-half{grid-column:auto;min-width:0}
+.tv-mode .portal-page--tree-goals .three-goal-half>div{display:flex;gap:3px;margin-top:4px}
+.tv-mode .portal-page--tree-goals .three-goal-half button{flex:1;min-width:0;white-space:normal}
+.tv-mode .portal-page--tree-goals .three-goal-results{display:flex;align-items:center;gap:var(--tg-space);margin:var(--tg-space) 0;min-height:0}
+.tv-mode .portal-page--tree-goals .three-goal-count{font-size:var(--tg-text);font-weight:700;margin:0}
+.tv-mode .portal-page--tree-goals .three-goal-results button{font:inherit;font-size:clamp(10px,1.9vh,22px);font-weight:700;padding:clamp(4px,.75vh,10px) clamp(6px,1vw,17px);border:1px solid #536f96;border-radius:8px;background:#183657;color:#f1f6ff;line-height:1.1}
+.tv-mode .portal-page--tree-goals .three-goal-results button[aria-disabled=true]{opacity:.55}
+.tv-mode .portal-page--tree-goals .tv-goal-pager{margin-left:auto;display:flex;align-items:center;gap:var(--tg-space);white-space:nowrap}
+.tv-mode .portal-page--tree-goals .tv-goal-pager[hidden]{display:none!important}
+.tv-mode .portal-page--tree-goals [data-tv-goal-page-count]{font-size:var(--tg-small);font-weight:750;color:#c9deff;text-align:center}
+.tv-mode .portal-page--tree-goals button:focus-visible{outline:2px solid #ffd693;outline-offset:2px}
+.tv-mode .portal-page--tree-goals .stats-goal-list{display:grid;gap:clamp(3px,.57vh,7px);margin:0;padding:0}
+.tv-mode .portal-page--tree-goals .stats-goal-row{
+ display:grid;grid-template-columns:clamp(47px,7.6vh,98px) var(--tg-photo) minmax(0,1fr) auto minmax(0,1.13fr);
+ align-items:center;gap:clamp(5px,1.02vw,17px);min-height:0;padding:clamp(3px,.62vh,9px) clamp(6px,1.05vw,17px);
+ border-radius:8px;
+}
+.tv-mode .portal-page--tree-goals .stats-goal-row[data-tv-goal-other-page]{display:none!important}
+.tv-mode .portal-page--tree-goals .stats-goal-minute{font-size:var(--tg-title);width:auto;min-width:0;padding:0;white-space:nowrap;font-variant-numeric:tabular-nums;color:#ffdaa0}
+.tv-mode .portal-page--tree-goals .stats-goal-photo-wrap{width:var(--tg-photo);height:var(--tg-photo);min-width:0}
+.tv-mode .portal-page--tree-goals .stats-goal-photo-wrap :is(img,svg){width:100%;height:100%;object-fit:contain}
+.tv-mode .portal-page--tree-goals .stats-goal-scorer{min-width:0;font-size:var(--tg-text);line-height:1.12;overflow-wrap:anywhere}
+.tv-mode .portal-page--tree-goals .stats-goal-vs{font-size:var(--tg-small);padding:0}
+.tv-mode .portal-page--tree-goals .stats-goal-opponent{display:flex;align-items:center;gap:clamp(4px,.75vw,12px);min-width:0;font-size:var(--tg-text);line-height:1.08;overflow-wrap:anywhere}
+.tv-mode .portal-page--tree-goals .stats-goal-crest{width:clamp(23px,5.7vh,66px);height:clamp(23px,5.7vh,66px);flex:none}
+.tv-mode .portal-page--tree-goals .stats-goal-row small{font-size:var(--tg-small);line-height:1.1;margin-top:2px}
+@media(max-width:740px){.tv-mode .portal-page--tree-goals .three-goal-half button{padding-inline:3px}}
+@media (orientation:landscape) and (max-height:399px){
+ .tv-mode .portal-page--tree-goals{--tg-space:3px;--tg-photo:28px}
+ .tv-mode .portal-page--tree-goals .stats-board-header{display:none}
+ .tv-mode .portal-page--tree-goals .stats-goal-row{padding-block:2px}
+}
