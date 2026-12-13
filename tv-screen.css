@@ -356,3 +356,12 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
   grid-template-columns:clamp(28px,4.9vw,82px) minmax(0,1fr) minmax(1.3em,max-content);
 }
 .tv-hero-line--scored .tv-hero-score{justify-self:end;text-align:right;color:#fff;font-size:1.16em;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:0}
+/* Only the four featured portraits on TV Home share the whole row. */
+.tv-featured-player-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;scroll-snap-type:none}
+.tv-featured-player-grid>.tv-player-tile{width:100%;min-width:0}
+
+.tv-featured-player-grid .tv-player-tag{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:clamp(6px,.85vw,15px)}
+.tv-featured-player-copy{display:grid;gap:3px;min-width:0}
+.tv-featured-player-grid .tv-featured-jersey{font-size:clamp(27px,4.2vw,78px);font-weight:900;font-style:italic;line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.tv-featured-player-grid .tv-featured-player-copy small{display:flex;align-items:center;gap:.3em}
+.tv-featured-player-grid .tv-featured-player-copy small svg{width:1.1em;height:1.1em;flex:none}

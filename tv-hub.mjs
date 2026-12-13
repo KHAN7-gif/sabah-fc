@@ -8,7 +8,7 @@ const verifiedTvPast=new Map([
   ['2026-10-17|Negeri Sembilan FC|Sabah FC',{time:'17:00',venue:'Stadium Tuanku Abdul Rahman, Paroi'}],
 ]);
 export function renderTvHub(section,d){
-  const {escape:e,clubLogo,matchIndex,formatDate,formatTime,playerPhoto,positionLabel}=d;
+  const {escape:e,clubLogo,matchIndex,formatDate,formatTime,playerPhoto,positionLabel,positionIcon}=d;
   const icon=id=>'<svg class="tv-hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">'+symbols[id]+'</svg>';
   const shelf=(title,body,kind='')=>body?'<section class="tv-shelf"><h2>'+e(title)+'</h2><div class="tv-shelf-cards '+kind+'">'+body+'</div></section>':'';
   const isLeague=m=>!m.competition||m.competition==='league';
@@ -24,7 +24,7 @@ export function renderTvHub(section,d){
   const status=m=>m.status==='FULL TIME'?'Final':m.status==='LIVE'?'Live':m.status==='POSTPONED'?'Postponed':'Upcoming';
   const date=(m,details=false)=>[m.date?formatDate(m.date):'',(details||m.status!=='FULL TIME')&&m.time?(formatTime(m.time)||m.time)+' MYT':''].filter(Boolean).join(' · ');
   const match=(m)=>{const sc=score(m);return '<button type="button" class="tv-match-tile" data-open-match="'+matchIndex(m)+'"'+(m.status==='FULL TIME'?' data-tv-highlight':'')+' aria-label="'+e(m.home+' vs '+m.away+' · '+status(m))+'"><span class="tv-tile-meta"><b>'+status(m)+'</b><span class="tv-tile-competition"><span>'+e(type(m))+'</span>'+(round(m)?'<small>'+e(round(m))+'</small>':'')+'</span></span><span class="tv-tile-clubs">'+clubLogo(m.home,'tv-tile-crest')+'<strong>'+(sc?e(sc.join(' – ')):'VS')+'</strong>'+clubLogo(m.away,'tv-tile-crest')+'</span><span class="tv-tile-names"><span>'+e(m.home)+'</span><span>'+e(m.away)+'</span></span>'+(section==='matches'?'<span class="tv-tile-schedule"><small>'+e(date(m,true)||'Date to be confirmed')+'</small>'+(m.venue?'<small class="tv-tile-venue">'+e(m.venue)+'</small>':'')+'</span>':'<small>'+e(date(m)||'Date to be confirmed')+'</small>')+'</button>';};
-  const player=p=>'<button type="button" class="tv-player-tile" aria-label="'+e(p.name)+'" data-player-number="'+e(p.rosterKey??p.number)+'">'+playerPhoto(p,'tv-tile-portrait')+'<span class="tv-player-tag"><b>'+e(String(p.nickname||p.name).trim())+'</b><small>#'+e(p.number)+' · '+e(positionLabel(p.position))+'</small></span></button>';
+  const player=(p,featured=false)=>'<button type="button" class="tv-player-tile" aria-label="'+e(p.name)+'" data-player-number="'+e(p.rosterKey??p.number)+'">'+playerPhoto(p,'tv-tile-portrait')+'<span class="tv-player-tag">'+(featured?'<strong class="tv-featured-jersey" aria-label="Number '+e(p.number)+'">'+e(p.number)+'</strong>':'')+'<span class="tv-featured-player-copy"><b>'+e(String(p.nickname||p.name).trim())+'</b><small>'+(featured?(positionIcon?.(p.position)||''):'#'+e(p.number)+' · ')+e(positionLabel(p.position))+'</small></span></span></button>';
   const teams=d.clubs.map((name,i)=>'<button type="button" class="tv-club-tile" style="--club-tone:'+clubColors[i%clubColors.length]+'" data-go="'+(name==='Sabah FC'?'players':'standing')+'" aria-label="'+e(name+(name==='Sabah FC'?' · Players':' · League table'))+'">'+clubLogo(name,'tv-club-mark')+'<span>'+e(name)+'</span></button>').join('');
   const tile=(page,label,description,i)=>'<button type="button" class="tv-collection-tile tv-collection-'+i+'" data-go="'+page+'">'+icon(page)+'<b>'+label+'</b><small>'+description+'</small></button>';
   const upcoming=d.upcoming.map(({m})=>m), past=d.past.map(m=>{
@@ -34,7 +34,7 @@ export function renderTvHub(section,d){
   if(section==='players'){
     return '<div class="tv-hub tv-squad-hub"><section class="tv-hub-banner"><span>Sabah FC</span><h1>Player Profiles</h1><p>Meet the squad</p></section>'+['Goalkeeper','Defender','Midfielder','Forward','Player'].map(pos=>{
       const list=d.players.filter(p=>pos==='Player'?!['Goalkeeper','Defender','Midfielder','Forward'].includes(positionLabel(p.position)):positionLabel(p.position)===pos);
-      return shelf(pos==='Player'?'Other players':pos+'s',list.map(player).join(''),'tv-player-shelf');
+      return shelf(pos==='Player'?'Other players':pos+'s',list.map(p=>player(p)).join(''),'tv-player-shelf');
     }).join('')+'</div>';
   }
   const latestResult=past.find(m=>score(m));
@@ -52,6 +52,6 @@ export function renderTvHub(section,d){
     tile('honor-roll','Honor Roll','Club achievements',4)
   ].join(''),'tv-collection-shelf')+shelf('Featured Players',[
     d.heroPlayer,...['Goalkeeper','Defender','Midfielder'].map(pos=>d.players.find(p=>positionLabel(p.position)===pos))
-  ].filter(Boolean).map(player).join(''),'tv-player-shelf')+shelf('All Clubs',teams,'tv-club-shelf'):'';
+  ].filter(Boolean).map(p=>player(p,true)).join(''),'tv-player-shelf tv-featured-player-grid')+shelf('All Clubs',teams,'tv-club-shelf'):'';
   return '<div class="tv-hub'+(section==='matches'?' tv-matches-grid':'')+'">'+(section==='home'?hero:'')+shelf('Live',live.map(match).join(''),'tv-match-shelf')+shelf('Upcoming Matches',upcoming.slice(0,section==='home'?6:undefined).map(match).join(''),'tv-match-shelf')+shelf('Past Matches',past.slice(0,section==='home'?8:undefined).map(match).join(''),'tv-match-shelf')+extras+(section==='matches'?shelf('Postponed',d.postponed.map(match).join(''),'tv-match-shelf'):'')+'</div>';
 }
