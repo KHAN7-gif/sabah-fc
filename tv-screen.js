@@ -13,7 +13,7 @@
     if(!app.querySelector('.portal-page--home')||app.querySelector('.tv-sabah-play-brand'))return;
     const mark=document.createElement('div');
     mark.className='tv-sabah-play-brand';
-    mark.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></svg><div><strong>Sabah Play</strong><small>Unofficial Fan App</small></div>';
+    mark.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.5 21 12 7 20.5z" fill="currentColor"/></svg><div><strong>Sabah Play</strong><small>Unofficial Fan App</small></div>';
     app.append(mark);
   }
   function enhanceAbout() {
