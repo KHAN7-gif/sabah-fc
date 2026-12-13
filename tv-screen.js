@@ -25,10 +25,10 @@
   }
   const root = document.documentElement;
   let open = false, previous, returnFocus, first = true;
-  let trigger, shade;
+  let trigger, shade, currentMenuPage = 'home';
   const shown = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility === 'visible' && !e.closest('[inert],[hidden]');
   const controls = () => [...(main()?.querySelectorAll('button:not(:disabled),a[href],summary,[role="button"][tabindex="0"]') || [])].filter(shown);
-  const active = () => side().find(b => b.classList.contains('active')) || side()[0];
+  const active = () => side().find(b => b.classList.contains('active')) || side().find(b => b.dataset.page === currentMenuPage) || side()[0];
   const focusContent = () => (controls()[0] || trigger)?.focus({preventScroll:true});
   function setMenu(next, focus = true) {
     const panel = app.querySelector(':scope>header');
@@ -50,10 +50,16 @@
     trigger=document.createElement('button');
     trigger.type='button';
     trigger.className='tv-menu-toggle';
-    trigger.setAttribute('aria-label','Open TV menu');
+    const selected = active();
+    currentMenuPage = selected?.dataset.page || currentMenuPage;
+    const currentLabel = selected?.textContent.trim() || 'Home';
+    trigger.setAttribute('aria-label','Open TV menu · '+currentLabel);
     trigger.setAttribute('aria-controls','tv-floating-nav');
     trigger.title='Menu (←)';
-    trigger.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    trigger.innerHTML='<svg class="tv-chip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span class="tv-chip-pill"><span class="tv-chip-icon" aria-hidden="true"></span><span class="tv-chip-name"></span></span>';
+    const crest=selected?.querySelector('svg');
+    if(crest)trigger.querySelector('.tv-chip-icon').append(crest.cloneNode(true));
+    trigger.querySelector('.tv-chip-name').textContent=currentLabel;
     trigger.addEventListener('click',()=>setMenu(true));
     shade=document.createElement('div');
     shade.className='tv-menu-shade';
