@@ -734,7 +734,7 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-position-index{position:absolute;right:clamp(34px,6vh,76px);top:.25em;color:#c2defb;font-size:clamp(12px,2.4vh,26px);font-weight:750;font-variant-numeric:tabular-nums}
 .tv-mode .tv-position-page .tv-featured-next-cue{position:absolute;right:0;top:50%;transform:translateY(-50%);width:clamp(16px,3.7vh,46px);height:auto;color:#eaf4ff;pointer-events:none;background:none;border:0}
 .tv-mode .tv-position-page .tv-featured-next-cue[hidden]{display:none}
-.tv-mode .tv-position-strip>.tv-player-tile{width:clamp(148px,29%,520px);height:clamp(150px,52vh,570px);aspect-ratio:auto}
+.tv-mode .tv-position-strip>.tv-player-tile{width:clamp(148px,29%,520px);height:clamp(165px,61vh,660px);aspect-ratio:auto}
 .tv-mode .tv-position-strip .tv-player-tag b{font-size:clamp(15px,3.2vh,38px)}
 .tv-mode .tv-position-strip .tv-player-tag small{font-size:clamp(10px,2vh,24px)}
-.tv-mode .tv-position-help{margin:.14em 4px 0;color:#c2defb;font-size:clamp(11px,2vh,22px);font-weight:700}
+.tv-mode .tv-position-help{margin:.36em 4px 0;color:#c2defb;font-size:clamp(11px,2vh,22px);font-weight:700}
