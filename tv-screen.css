@@ -572,3 +572,12 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 
 /* Align the jersey number with the player's name, not the center of the stats block. */
 .tv-mode .tv-featured-player-grid .tv-player-tag{align-items:start}
+
+/* Sabah red-to-blue tint behind the featured player captions. */
+.tv-mode .tv-featured-player-grid .tv-player-tag{background:none;isolation:isolate;text-shadow:0 1px 4px #121b35}
+.tv-mode .tv-featured-player-grid .tv-player-tag::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,#63232f,#362647 49%,#173968);
+  -webkit-mask-image:linear-gradient(transparent,#000c 16%,#000f 75%);
+  mask-image:linear-gradient(transparent,#000c 16%,#000f 75%);
+}
