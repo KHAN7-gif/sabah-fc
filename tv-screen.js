@@ -15,7 +15,7 @@
     const card = document.createElement('section');
     card.className = 'tv-about';
     card.setAttribute('aria-label','TV settings');
-    card.innerHTML = '<h2>TV Settings</h2><p><strong>Auto-refresh</strong> · Every 5 minutes while open</p><button type="button">Refresh Now</button><p class="tv-version"><strong>v0.2.0</strong> · 16:9 TV layout and remote sidebar<br><span>v0.1.0 · Initial TV preview</span></p>';
+    card.innerHTML = '<h2>TV Settings</h2><p><strong>Auto-refresh</strong> · Every 5 minutes while open</p><button type="button">Refresh Now</button><p class="tv-version"><strong>v0.2.0</strong> · 16:9 TV layout and floating navigation<br><span>v0.1.0 · Initial TV preview</span></p>';
     card.querySelector('button').addEventListener('click', () => {
       try { sessionStorage.setItem('sabah-tv-refresh-about','1'); } catch {}
       location.reload();
@@ -23,63 +23,119 @@
     const heading = content.querySelector('.portal-page-heading');
     if (heading) heading.after(card); else content.prepend(card);
   }
-  let firstRender = true;
-  let previous;
-  const visible = el => el.getClientRects().length > 0 && !el.closest("[hidden],[inert]");
-  const controls = () => [...(main()?.querySelectorAll('button:not(:disabled),a[href],summary,[role="button"][tabindex="0"]') || [])].filter(visible);
+  const root = document.documentElement;
+  let open = false, previous, returnFocus, first = true;
+  let trigger, shade;
+  const shown = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility === 'visible' && !e.closest('[inert],[hidden]');
+  const controls = () => [...(main()?.querySelectorAll('button:not(:disabled),a[href],summary,[role="button"][tabindex="0"]') || [])].filter(shown);
+  const active = () => side().find(b => b.classList.contains('active')) || side()[0];
+  const focusContent = () => (controls()[0] || trigger)?.focus({preventScroll:true});
+  function setMenu(next, focus = true) {
+    const panel = app.querySelector(':scope>header');
+    if (!panel || !trigger || !shade) return;
+    if(next && !open) returnFocus = document.activeElement;
+    open = next;
+    root.classList.toggle('tv-menu-open',open);
+    app.querySelector(':scope>main')?.toggleAttribute('inert',open);
+    trigger.setAttribute('aria-expanded',String(open));
+    shade.hidden = !open;
+    panel.toggleAttribute('inert',!open);
+    panel.setAttribute('aria-hidden',String(!open));
+    if(!focus) return;
+    if(open) active()?.focus({preventScroll:true});
+    else if(returnFocus?.isConnected && shown(returnFocus)) returnFocus.focus({preventScroll:true});
+    else focusContent();
+  }
+  function buildToggle() {
+    trigger=document.createElement('button');
+    trigger.type='button';
+    trigger.className='tv-menu-toggle';
+    trigger.setAttribute('aria-label','Open TV menu');
+    trigger.setAttribute('aria-controls','tv-floating-nav');
+    trigger.title='Menu (←)';
+    trigger.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    trigger.addEventListener('click',()=>setMenu(true));
+    shade=document.createElement('div');
+    shade.className='tv-menu-shade';
+    shade.setAttribute('aria-hidden','true');
+    shade.hidden=true;
+    shade.addEventListener('click',()=>setMenu(false));
+    app.append(trigger,shade);
+  }
   function decorate() {
-    const nav = side();
-    if (!nav.length || previous === nav[0]) return;
-    previous = nav[0];
+    const nav=side();
+    if(!nav.length || previous===nav[0])return;
+    previous=nav[0];
     enhanceAbout();
-    if (restoreAbout) {
-      restoreAbout = false;
-      nav.find(b => b.dataset.page === 'about')?.click();
+    nav[0].parentElement.id='tv-floating-nav';
+    nav[0].parentElement.setAttribute('aria-label','TV navigation');
+    for(const button of nav){
+      const icon=[...app.querySelectorAll('.header-menu button')].find(b=>b.dataset.page===button.dataset.page)?.querySelector('svg');
+      if(icon)button.prepend(icon.cloneNode(true));
+    }
+    buildToggle();
+    root.classList.add('tv-float-ready');
+    setMenu(open,false);
+    if(restoreAbout){
+      restoreAbout=false;
+      nav.find(b=>b.dataset.page==='about')?.click();
       return;
     }
-    nav[0].parentElement.setAttribute("aria-label","TV navigation");
-    for (const button of nav) {
-      const icon = [...app.querySelectorAll(".header-menu button")].find(b => b.dataset.page === button.dataset.page)?.querySelector("svg");
-      if (icon) button.prepend(icon.cloneNode(true));
-    }
-    if (requested || firstRender) {
-      const choice = nav.find(b => b.dataset.page === requested) || nav.find(b => b.classList.contains("active")) || nav[0];
-      choice.focus({preventScroll:true});
-      if (requested) main()?.scrollTo(0,0);
-      requested = null;
-      firstRender = false;
-    }
+    if(requested){
+      requested=null;
+      main()?.scrollTo(0,0);
+      focusContent();
+    } else if(open)active()?.focus({preventScroll:true});
+    else if(first)trigger.focus({preventScroll:true});
+    first=false;
   }
-  new MutationObserver(decorate).observe(app, {childList:true});
+  new MutationObserver(decorate).observe(app,{childList:true});
   decorate();
-  document.addEventListener("click", e => {
-    const btn = e.target.closest("#app>header>nav>button[data-page]");
-    if (btn) requested = btn.dataset.page;
-  }, true);
-  window.addEventListener("keydown", e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || !["ArrowDown","ArrowUp","ArrowLeft","ArrowRight"].includes(e.key)) return;
-    if (app.querySelector('[aria-modal="true"],dialog[open]') || document.activeElement?.matches("input,select,textarea")) return;
-    const choices = side();
-    const focused = document.activeElement;
-    const idx = choices.indexOf(focused);
-    if (idx >= 0) {
-      let target;
-      if (e.key === "ArrowUp") target = choices[Math.max(0,idx-1)];
-      if (e.key === "ArrowDown") target = choices[Math.min(choices.length-1,idx+1)];
-      if (e.key === "ArrowRight") target = controls()[0];
-      if (target) target.focus();
-      if (target || e.key === "ArrowLeft") e.preventDefault();
-    } else if (main()?.contains(focused)) {
-      if (e.key === "ArrowLeft") {
-        const index = controls().indexOf(focused);
-        if (index > 0 && focused.getBoundingClientRect().left - controls()[index-1].getBoundingClientRect().left > 24
-          && Math.abs(focused.getBoundingClientRect().top - controls()[index-1].getBoundingClientRect().top) < 40) return;
-        (choices.find(b => b.classList.contains("active")) || choices[0])?.focus({preventScroll:true});
-        e.preventDefault();
-      }
-    } else if (focused === document.body) {
-      (choices.find(b => b.classList.contains("active")) || choices[0])?.focus({preventScroll:true});
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('#app>header>nav>button[data-page]');
+    if(btn){
+      requested=btn.dataset.page;
+      setMenu(false,false);
+    }
+  },true);
+  function chooseDirectional(focused,key){
+    const a=focused.getBoundingClientRect();
+    const ax=(a.left+a.right)/2, ay=(a.top+a.bottom)/2;
+    const horizontal=key==='ArrowLeft'||key==='ArrowRight';
+    const sign=key==='ArrowLeft'||key==='ArrowUp'?-1:1;
+    let winner,cost=Infinity;
+    for(const el of controls()){
+      if(el===focused)continue;
+      const b=el.getBoundingClientRect(), bx=(b.left+b.right)/2, by=(b.top+b.bottom)/2;
+      const along=(horizontal?bx-ax:by-ay)*sign, across=Math.abs(horizontal?by-ay:bx-ax);
+      if(along<=8)continue;
+      if(horizontal&&(a.bottom<b.top-8||b.bottom<a.top-8))continue;
+      const score=along+2.8*across;
+      if(score<cost){winner=el;cost=score;}
+    }
+    return winner;
+  }
+  window.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(open&&(e.key==='Escape'||e.key==='BrowserBack'||e.key==='GoBack')){
+      setMenu(false);e.preventDefault();return;
+    }
+    if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;
+    const f=document.activeElement;
+    if(!open&&(app.querySelector('[aria-modal="true"],dialog[open]')||f?.matches('input,select,textarea')))return;
+    if(open){
+      const links=side(), i=Math.max(0,links.indexOf(f));
+      if(e.key==='ArrowDown')links[Math.min(links.length-1,i+1)]?.focus();
+      if(e.key==='ArrowUp')links[Math.max(0,i-1)]?.focus();
+      if(e.key==='ArrowRight'){setMenu(false,false);focusContent();}
       e.preventDefault();
+    }else if(f===trigger||f===document.body){
+      if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setMenu(true);e.preventDefault();}
+      if(e.key==='ArrowRight'){focusContent();e.preventDefault();}
+    }else if(main()?.contains(f)){
+      const next=chooseDirectional(f,e.key);
+      if(next){next.focus({preventScroll:true});next.scrollIntoView({block:'nearest',inline:'nearest'});e.preventDefault();}
+      else if(e.key==='ArrowLeft'){setMenu(true);e.preventDefault();}
     }
   });
 })();

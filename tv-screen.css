@@ -115,3 +115,23 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .unified-league-table tbody tr.sabah-highlight>th{color:#fff;font-weight:900}
 .tv-mode .unified-league-table .standing-points{color:#fff;font-weight:850}
 .tv-mode .unified-league-table .unified-form .standing-form-dot{box-shadow:inset 0 0 0 1px #ffffff35}
+
+/* Floating remote navigation overlays, rather than resizing, the TV canvas. */
+.tv-mode.tv-float-ready{--tv-menu-gutter:clamp(49px,5.2vw,94px);--tv-float-edge:clamp(9px,1.2vw,22px)}
+.tv-mode.tv-float-ready #app>main{inset:0!important;padding-left:var(--tv-menu-gutter)!important}
+.tv-mode.tv-float-ready #app>header{inset:var(--tv-float-edge) auto auto var(--tv-float-edge)!important;width:clamp(170px,20vw,310px)!important;height:auto!important;max-height:calc(100vh - var(--tv-float-edge) * 2);z-index:81;gap:clamp(7px,2vh,22px);border:1px solid #deeaff3b!important;border-radius:clamp(16px,2vw,28px)!important;background:linear-gradient(145deg,#283747ed,#101a2ad9)!important;box-shadow:0 16px 45px #0008;backdrop-filter:blur(16px) saturate(1.16);-webkit-backdrop-filter:blur(16px) saturate(1.16);visibility:hidden;opacity:0;pointer-events:none}
+.tv-mode.tv-float-ready.tv-menu-open #app>header{visibility:visible;opacity:1;pointer-events:auto}
+.tv-mode.tv-float-ready #app>header>nav{gap:clamp(3px,.6vh,7px)}
+.tv-mode.tv-float-ready #app>header>nav button{min-height:clamp(33px,6.1vh,61px);border-radius:999px!important}
+.tv-mode.tv-float-ready #app>header>nav button.active:before{display:none}
+.tv-mode.tv-float-ready #app>header>nav button.active:not(:focus){background:#9fbadc24!important;border-color:transparent!important}
+.tv-mode.tv-float-ready #app>header>nav button:focus{color:#111b29!important;background:#f3f8ff!important;outline:none!important;box-shadow:0 4px 18px #0007}
+.tv-mode.tv-float-ready #app>header>nav button svg{border-radius:100%;box-sizing:content-box;padding:.25em;background:#b3cbe723}
+.tv-mode.tv-float-ready #app>header>nav button:focus svg{background:#142e5022}
+.tv-mode .tv-menu-toggle{position:fixed;z-index:69;left:var(--tv-float-edge);top:var(--tv-float-edge);width:clamp(32px,3.25vw,56px);height:clamp(32px,3.25vw,56px);display:grid;place-items:center;box-sizing:border-box;padding:0;color:#edf5ff;background:#182b42;border:1px solid #90bcea77;border-radius:999px;cursor:pointer}
+.tv-mode .tv-menu-toggle svg{width:55%;height:55%}
+.tv-mode .tv-menu-toggle:focus{background:#f3f8ff;color:#152235;outline:2px solid #c9eaff;outline-offset:2px}
+.tv-mode.tv-menu-open .tv-menu-toggle{visibility:hidden;pointer-events:none}
+.tv-mode .tv-menu-shade{position:fixed;inset:0;z-index:78;background:#060e1a42}
+.tv-mode .tv-menu-shade[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.tv-mode.tv-float-ready #app>header{transition:opacity .13s ease}}
