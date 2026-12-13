@@ -41,7 +41,7 @@ export function renderTvHub(section,d){
     if(other.length)groups.push(['Other players',other]);
     return '<div class="tv-hub tv-squad-hub tv-position-pages">'+groups.map(([title,list],i)=>
       '<section class="tv-shelf tv-position-page" data-tv-position-page="'+i+'" aria-label="'+e(title)+'"'+(i?' hidden':'')+'>'+
-      '<h2>'+e(title)+'</h2><span class="tv-position-index" aria-hidden="true">'+(i+1)+' / '+groups.length+'</span>'+
+      '<h2><span class="tv-position-heading-icon">'+(positionIcon?.(positions[i]||'ALL')||'')+'</span>'+e(title)+'</h2><span class="tv-position-index" aria-hidden="true">'+(i+1)+' / '+groups.length+'</span>'+
       '<div class="tv-shelf-cards tv-player-shelf tv-position-strip">'+(list.length?list.map(p=>player(p)).join(''):'<button type="button" class="tv-position-empty" aria-disabled="true">No players listed</button>')+'</div>'+
       '<p class="tv-position-help">'+(i>0?'↑ '+e(groups[i-1][0])+' &nbsp; ':'')+(i+1<groups.length?'↓ '+e(groups[i+1][0]):'')+'</p></section>').join('')+'</div>';
   }

@@ -738,3 +738,9 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-position-strip .tv-player-tag b{font-size:clamp(15px,3.2vh,38px)}
 .tv-mode .tv-position-strip .tv-player-tag small{font-size:clamp(10px,2vh,24px)}
 .tv-mode .tv-position-help{margin:.36em 4px 0;color:#c2defb;font-size:clamp(11px,2vh,22px);font-weight:700}
+
+.tv-mode .tv-position-page>h2{position:relative;display:flex;align-items:center;gap:clamp(8px,1.35vw,25px)}
+.tv-mode .tv-position-heading-icon{display:inline-flex;flex:none;align-items:center;color:#bcdfff}
+.tv-mode .tv-position-heading-icon>.player-position-icon{display:block;width:clamp(23px,4.6vh,53px);height:clamp(23px,4.6vh,53px);margin:0}
+
+.tv-mode.tv-float-ready #app>main:has(.tv-position-pages){padding-left:clamp(12px,2.6vw,50px)!important}
