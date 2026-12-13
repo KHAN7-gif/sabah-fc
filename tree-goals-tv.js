@@ -89,7 +89,7 @@
     list.setAttribute('aria-label',label('Goal list. Use up and down to scroll.','Senarai gol. Guna atas dan bawah untuk skrol.'));
     list.addEventListener('keydown',e=>{
       if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
-      if(e.key==='ArrowUp'&&list.scrollTop<=1)return;
+      if(e.key==='ArrowUp'&&list.scrollTop<=1){list.scrollTop=0;return;}
       const row=list.querySelector('.stats-goal-row:not([hidden])');
       const step=Math.round((row?.getBoundingClientRect().height||50)+8);
       e.preventDefault();e.stopPropagation();

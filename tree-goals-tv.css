@@ -64,3 +64,5 @@
 .tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-tabs,.three-goal-half>div)>button{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,14px)}
 .tv-mode .portal-page--tree-goals :is(.tv-goal-competition-logo,.tv-goal-time-icon){width:clamp(19px,3.6vh,43px);height:clamp(19px,3.6vh,43px);flex:none;object-fit:contain}
 .tv-mode .portal-page--tree-goals .tv-goal-competition-logo{padding:2px;background:#f2f6ff;border-radius:5px}
+
+.tv-mode .portal-page--tree-goals [data-reset-goal-filters]{display:none!important}
