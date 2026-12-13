@@ -99,7 +99,7 @@
         const visible=viewport&&Math.min(box.bottom,viewport.bottom)-Math.max(box.top,viewport.top)>box.height/2;
         if(!document.hidden&&!open&&visible&&!carousel.contains(document.activeElement))show(index+1);
         schedule();
-      },8000);
+      },7000);
     }
     dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);schedule();}));
     pause?.addEventListener('click',()=>{carouselPaused=!carouselPaused;setPauseLabel();if(!carouselPaused)app.querySelector('.tv-menu-toggle')?.focus({preventScroll:true});schedule();});
