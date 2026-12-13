@@ -1,0 +1,32 @@
+const clubColors=['#8f203e','#3659b1','#276e47','#7034a1','#2c5898','#a05e20','#168182','#a93141','#4835a4','#226ba0','#8b5427','#8a254f'];
+const symbols={standing:'<path d="M4 19h16M6 15v-3m6 3V8m6 7V4"/>',stats:'<path d="M3 13h4l3-6 4 11 3-5h4"/>','tree-goals':'<circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-2 5h-4l-2-5zM12 8V3m4 8 5-1m-7 6 3 4m-7-4-3 4m1-9-5-1"/>','honor-roll':'<circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/>',players:'<circle cx="10" cy="8" r="4"/><path d="M2 21v-2a8 8 0 0 1 16 0v2m1-17a4 4 0 0 1 0 8m1 3a5 5 0 0 1 2 4v2"/>'};
+export function renderTvHub(section,d){
+  const {escape:e,clubLogo,matchIndex,formatDate,formatTime,playerPhoto,positionLabel}=d;
+  const icon=id=>'<svg class="tv-hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">'+symbols[id]+'</svg>';
+  const shelf=(title,body,kind='')=>body?'<section class="tv-shelf"><h2>'+e(title)+'</h2><div class="tv-shelf-cards '+kind+'">'+body+'</div></section>':'';
+  const type=m=>({fa:'FA Cup',malaysia:'Piala Malaysia'}[m.competition]||'Super League');
+  const score=m=>['FULL TIME','LIVE'].includes(m.status)&&[m.homeScore,m.awayScore].every(v=>v!==null&&v!==''&&v!==undefined&&/^\d+$/.test(String(v)))?[m.homeScore,m.awayScore]:null;
+  const status=m=>m.status==='FULL TIME'?'Final':m.status==='LIVE'?'Live':m.status==='POSTPONED'?'Postponed':'Upcoming';
+  const date=m=>[m.date?formatDate(m.date):'',m.status!=='FULL TIME'&&m.time?(formatTime(m.time)||m.time)+' MYT':''].filter(Boolean).join(' · ');
+  const match=(m)=>{const sc=score(m);return '<button type="button" class="tv-match-tile" data-open-match="'+matchIndex(m)+'" aria-label="'+e(m.home+' vs '+m.away+' · '+status(m))+'"><span class="tv-tile-meta"><b>'+status(m)+'</b><span>'+e(type(m))+'</span></span><span class="tv-tile-clubs">'+clubLogo(m.home,'tv-tile-crest')+'<strong>'+(sc?e(sc.join(' – ')):'VS')+'</strong>'+clubLogo(m.away,'tv-tile-crest')+'</span><span class="tv-tile-names"><span>'+e(m.home)+'</span><span>'+e(m.away)+'</span></span><small>'+e(date(m)||'Date to be confirmed')+'</small></button>';};
+  const player=p=>'<button type="button" class="tv-player-tile" aria-label="'+e(p.name)+'" data-player-number="'+e(p.rosterKey??p.number)+'">'+playerPhoto(p,'tv-tile-portrait')+'<span class="tv-player-tag"><b>'+e(String(p.nickname||p.name).trim())+'</b><small>#'+e(p.number)+' · '+e(positionLabel(p.position))+'</small></span></button>';
+  const teams=d.clubs.map((name,i)=>'<button type="button" class="tv-club-tile" style="--club-tone:'+clubColors[i%clubColors.length]+'" data-go="'+(name==='Sabah FC'?'players':'standing')+'" aria-label="'+e(name+(name==='Sabah FC'?' · Players':' · League table'))+'">'+clubLogo(name,'tv-club-mark')+'<span>'+e(name)+'</span></button>').join('');
+  const tile=(page,label,description,i)=>'<button type="button" class="tv-collection-tile tv-collection-'+i+'" data-go="'+page+'">'+icon(page)+'<b>'+label+'</b><small>'+description+'</small></button>';
+  const upcoming=d.upcoming.map(({m})=>m), past=d.past, live=d.live;
+  if(section==='players'){
+    return '<div class="tv-hub tv-squad-hub"><section class="tv-hub-banner"><span>Sabah FC</span><h1>Player Profiles</h1><p>Meet the squad</p></section>'+['Goalkeeper','Defender','Midfielder','Forward','Player'].map(pos=>{
+      const list=d.players.filter(p=>pos==='Player'?!['Goalkeeper','Defender','Midfielder','Forward'].includes(positionLabel(p.position)):positionLabel(p.position)===pos);
+      return shelf(pos==='Player'?'Other players':pos+'s',list.map(player).join(''),'tv-player-shelf');
+    }).join('')+'</div>';
+  }
+  const featured=live[0]||upcoming[0]||past[0];
+  const hero=featured?'<section class="tv-feature-match" aria-label="Featured match"><div class="tv-hero-art" aria-hidden="true">'+(d.heroPlayer?playerPhoto(d.heroPlayer,'tv-hero-portrait'):'')+clubLogo(featured.away==='Sabah FC'?featured.home:featured.away,'tv-hero-opponent')+'</div><div class="tv-hero-copy"><span class="tv-hub-kicker">'+e(type(featured))+' · '+(live.length?'Live match':upcoming.length?'Next match':'Latest result')+'</span><h1>'+e(featured.home)+'<br><span>'+e(featured.away)+'</span></h1><p>'+e((score(featured)?.join(' – ')||date(featured)||'Fixture to be confirmed')+(featured.venue?' · '+featured.venue:''))+'</p><button type="button" class="tv-hero-button" data-open-match="'+matchIndex(featured)+'">Match details <span aria-hidden="true">›</span></button></div></section>':'';
+  const extras=section==='home'?shelf('Featured',[
+    tile('standing','Table','League standings',0),tile('players','Player Profiles','Meet the squad',1),
+    tile('stats','Stats','Team and player numbers',2),tile('tree-goals','Tree Goals','Goals and assists',3),
+    tile('honor-roll','Honor Roll','Club achievements',4)
+  ].join(''),'tv-collection-shelf')+shelf('Featured Players',[
+    d.heroPlayer,...['Goalkeeper','Defender','Midfielder'].map(pos=>d.players.find(p=>positionLabel(p.position)===pos))
+  ].filter(Boolean).map(player).join(''),'tv-player-shelf')+shelf('All Clubs',teams,'tv-club-shelf'):'';
+  return '<div class="tv-hub">'+(section==='home'?hero:'')+shelf('Live',live.map(match).join(''),'tv-match-shelf')+shelf('Upcoming Matches',upcoming.slice(0,section==='home'?6:undefined).map(match).join(''),'tv-match-shelf')+shelf('Past Matches',past.slice(0,section==='home'?8:undefined).map(match).join(''),'tv-match-shelf')+extras+(section==='matches'?shelf('Postponed',d.postponed.map(match).join(''),'tv-match-shelf'):'')+'</div>';
+}
