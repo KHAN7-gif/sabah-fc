@@ -479,3 +479,5 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 }
 .tv-mode .standing-panel table.unified-league-table :is(th,td){font-size:clamp(11px,2.35vh,25px)!important}
 .tv-mode .standing-panel .tv-standing-meta{font-size:clamp(9px,1.48vh,16px)}
+.tv-mode.tv-float-ready .portal-page--standing>.tv-standing-picker{margin-inline-start:auto;margin-inline-end:0}
+.tv-standing-picker>.tv-standing-options{left:auto;right:0}
