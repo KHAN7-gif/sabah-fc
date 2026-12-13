@@ -74,3 +74,5 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .standing-panel table.standing-table .standing-form-dot{width:clamp(13px,2.7vh,31px);height:clamp(13px,2.7vh,31px);min-width:0}
 .tv-mode .standing-panel:has(.standing-table) .standing-legend{margin:4px 0 0!important;font-size:clamp(8px,1.39vh,14px)!important;gap:5px 10px}
 @media (max-height:465px){.tv-mode #app>main:has(.standing-table){--table-row:clamp(16px,calc((100vh - 121px)/13),25px)}}
+.tv-mode #app{position:fixed!important;inset:0!important;box-sizing:border-box;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.tv-mode .standing-panel:has(.standing-table) .standing-legend{display:flex!important;flex-flow:row wrap!important;justify-content:flex-start;align-items:center;gap:3px 10px!important}
