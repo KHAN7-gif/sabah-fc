@@ -564,3 +564,8 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .portal-page--home .tv-collection-2{background:linear-gradient(145deg,#234d4b,#122827)}
 .tv-mode .portal-page--home .tv-collection-3{background:linear-gradient(145deg,#42375b,#231e37)}
 .tv-mode .portal-page--home .tv-collection-4{background:linear-gradient(145deg,#534432,#2e261f)}
+
+/* TV Home player cards: a dedicated row for goals and clean sheets. */
+.tv-mode .tv-featured-player-grid>.tv-player-tile{aspect-ratio:.95;min-height:clamp(155px,25vh,270px)}
+.tv-mode .tv-featured-player-grid .tv-player-tag{padding-block-end:clamp(10px,1.8vh,21px)}
+.tv-mode .tv-featured-player-grid .tv-featured-count{display:block;color:#fff;font-size:clamp(11px,1.18vw,21px);line-height:1.15;font-weight:800}
