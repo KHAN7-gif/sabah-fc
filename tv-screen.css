@@ -345,7 +345,7 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-highlight-close:focus-visible{outline:3px solid #8de1ff;outline-offset:2px}
 .tv-highlight-dialog iframe{display:block;width:100%;height:100%;border:0;background:#000}
 /* Matches page: all fixtures and results in rows, navigated vertically. */
-.tv-matches-grid .tv-match-shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;scroll-snap-type:none}
+.tv-matches-grid .tv-match-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;scroll-snap-type:none}
 .tv-matches-grid .tv-match-tile{width:100%;min-height:clamp(112px,17vh,190px)}
 .tv-matches-grid .tv-match-tile .tv-tile-clubs{min-height:clamp(28px,7vh,70px)}
 .tv-tile-schedule{display:grid;gap:2px;min-width:0;line-height:1.15;font-size:clamp(9px,.97vw,17px);color:#c6d7ed}
@@ -542,3 +542,18 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-collection-shelf>.tv-collection-tile small{font-size:clamp(8px,1.02vw,18px);max-width:100%}
 .tv-mode .tv-collection-shelf>.tv-collection-tile svg{top:clamp(5px,.75vw,14px);right:clamp(5px,.75vw,14px);width:clamp(15px,2.15vw,37px);height:clamp(15px,2.15vw,37px)}
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile{align-content:end}
+
+/* Icon-first tiles in the TV Home Featured row. */
+.tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile{
+  align-content:center;justify-items:center;text-align:center;
+  gap:clamp(6px,1.3vh,14px);
+}
+.tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile>.tv-hub-icon{
+  position:static;inset:auto;width:clamp(29px,8vh,84px);height:clamp(29px,8vh,84px);
+  color:#f2f7ff;opacity:.95;
+}
+.tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile>b{
+  font-size:clamp(12px,1.5vw,29px);line-height:1.12;min-height:2.24em;
+  display:grid;align-content:start;
+}
+.tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile>small{display:none}
