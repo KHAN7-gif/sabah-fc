@@ -1,0 +1,80 @@
+{
+  "competitionReference": "https://www.malaysianfootballleague.com/Content/Post/Watch/6000",
+  "credit": "Club marks belong to their respective owners. Secondary asset source: FootyLogos. This is an independent fan portal.",
+  "secondarySource": "https://www.footylogos.com/dls/league/malaysia-super-league",
+  "crests": [
+    {
+      "asset": "dpmm-fc.webp",
+      "source": "https://www.footylogos.com/dls/logo/rgba-v1/dpmm-fc.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "asset": "johor-darul-tazim.webp",
+      "source": "https://www.footylogos.com/dls/logo/rgba-v1/johor-darul-tazim.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "asset": "kelantan-red-warrior-fc.webp",
+      "source": "https://www.footylogos.com/dls/logo/rgba-v1/kelantan-red-warrior-fc.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "asset": "kuala-lumpur-city-fc.webp",
+      "source": "https://www.footylogos.com/dls/logo/rgba-v1/kuala-lumpur-city-fc.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "asset": "kuching-city-fc.webp",
+      "source": "https://www.footylogos.com/dls/logo/rgba-v1/kuching-city-fc.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "asset": "melaka-fc.webp",
+      "source": "https://sabah-fc.com/wp-content/uploads/2025/09/MELAKA-FC.png",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "asset": "negeri-sembilan-fc.webp",
+      "source": "https://www.footylogos.com/dls/logo/rgba-v1/negeri-sembilan-fc.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "asset": "penang-fc.webp",
+      "source": "https://www.footylogos.com/dls/logo/rgba-v1/penang-fc.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "asset": "sabah-fc.webp",
+      "source": "https://sabah-fc.com/wp-content/uploads/2024/12/SABAH_FC.png",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "asset": "selangor-fc.webp",
+      "source": "https://www.footylogos.com/dls/logo/rgba-v1/selangor-fc.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "asset": "star-city-fc.webp",
+      "source": "https://www.footylogos.com/dls/logo/rgba-v1/star-city-fc.png",
+      "width": 512,
+      "height": 512,
+      "identityReference": "https://starcityfc.com/starcity_logo.jpeg"
+    },
+    {
+      "asset": "terengganu-fc.webp",
+      "source": "https://www.footylogos.com/dls/logo/rgba-v1/terengganu-fc.png",
+      "width": 512,
+      "height": 512
+    }
+  ]
+}

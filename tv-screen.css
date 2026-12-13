@@ -267,3 +267,6 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-hero-team>b{font-size:clamp(16px,2.95vw,54px);line-height:1.08;letter-spacing:-.04em;overflow-wrap:break-word}
 .tv-hero-separator{font-size:clamp(20px,4.7vw,77px);line-height:1;font-weight:850;letter-spacing:-.07em;white-space:nowrap;color:#eaf2ffdb}
 .tv-mode .tv-feature-crests .tv-hero-copy p{margin-bottom:clamp(8px,2vh,22px)}
+
+.tv-tile-competition{display:grid;gap:2px;text-align:right;line-height:1.12;font-size:clamp(9px,1.02vw,17px);font-weight:680}
+.tv-tile-competition small{font-size:.91em;color:#e5effc;font-weight:750}
