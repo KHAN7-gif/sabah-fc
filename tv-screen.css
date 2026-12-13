@@ -747,3 +747,18 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode.tv-float-ready #app>main:has(.portal-page--matches,.portal-page--standing,.tv-position-pages,.portal-page--stats,.portal-page--tree-goals,.portal-page--honor-roll,.portal-page--about){padding-left:var(--tv-featured-page-left)!important}
 
 .tv-mode.tv-float-ready .portal-page--about>:is(.tv-about,.panel){width:100%;max-width:clamp(650px,74vw,1140px);box-sizing:border-box;padding:clamp(13px,1.8vh,23px);margin-inline:0}
+
+.tv-mode.tv-float-ready #app>main:has(.portal-page--home){padding-left:var(--tv-featured-page-left)!important}
+.tv-mode.tv-float-ready .portal-page--home .tv-hub>.tv-shelf{margin-inline-start:0}
+.tv-mode.tv-float-ready .tv-about-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(11px,2vw,36px);align-items:start}
+.tv-mode.tv-float-ready .tv-about-layout :is(.tv-about,.panel){min-width:0;box-sizing:border-box;margin:0 0 clamp(8px,1.4vh,17px);padding:clamp(12px,1.8vh,25px)}
+.tv-mode.tv-float-ready .tv-about-layout .tv-about-history{align-self:stretch}
+.tv-mode.tv-float-ready .tv-about-history h3:first-child{margin-top:0}
+.tv-mode.tv-float-ready .tv-about-history li{margin-block:.24em;line-height:1.32}
+@media(max-width:640px){.tv-mode.tv-float-ready .tv-about-layout{grid-template-columns:minmax(0,1fr)}}
+
+.tv-mode.tv-float-ready #app>main:has(.portal-page--about){padding-right:var(--tv-featured-page-left)!important}
+.tv-mode.tv-float-ready .tv-about-layout .tv-about-history{align-self:start}
+.tv-mode.tv-float-ready .tv-about-layout :is(h2,h3){margin:0 0 .32em;font-size:clamp(16px,2.7vh,28px);line-height:1.15}
+.tv-mode.tv-float-ready .tv-about-layout :is(p,li){margin-block:.28em;font-size:clamp(11px,1.8vh,18px);line-height:1.28}
+.tv-mode.tv-float-ready .tv-about-layout .tv-release-notes ul{margin:.25em 0 .65em;padding-inline-start:1.15em}

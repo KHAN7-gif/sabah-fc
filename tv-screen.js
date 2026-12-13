@@ -28,7 +28,16 @@
       location.reload();
     });
     const heading = content.querySelector('.portal-page-heading');
-    if (heading) heading.after(card); else content.prepend(card);
+    const layout=document.createElement('div'), left=document.createElement('div'), historyPanel=document.createElement('section');
+    layout.className='tv-about-layout';
+    left.className='tv-about-left';
+    historyPanel.className='tv-about tv-about-history';
+    historyPanel.setAttribute('aria-label','Version history and release notes');
+    historyPanel.append(card.querySelector('.tv-release-notes'));
+    left.append(card);
+    for(const panel of content.querySelectorAll(':scope>.panel,:scope>.about-admin-access'))left.append(panel);
+    layout.append(left,historyPanel);
+    if(heading)heading.after(layout);else content.prepend(layout);
   }
   const root = document.documentElement;
   let open = false, previous, returnFocus, first = true;
