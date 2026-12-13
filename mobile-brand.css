@@ -1,0 +1,20 @@
+/* Use the existing TV launcher artwork as the mobile portal brand only. */
+@media (max-width:700px), (max-width:1000px) and (hover:none) and (pointer:coarse) {
+  html:not(.tv-mode) #app > header .brand > .club-logo.crest {
+    display:block;
+    box-sizing:border-box;
+    flex:0 0 clamp(47px,15vw,65px);
+    width:clamp(47px,15vw,65px);
+    height:auto;
+    aspect-ratio:16/9;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+    border:1px solid #7f5d87;
+    border-radius:7px;
+    background:#a82040 url("assets/icons/sabah-play-mobile-banner.png") center / cover no-repeat;
+  }
+  html:not(.tv-mode) #app > header .brand > .club-logo.crest > :is(img,.club-logo-fallback) {
+    display:none;
+  }
+}
