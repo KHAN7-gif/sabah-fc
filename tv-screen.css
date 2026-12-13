@@ -160,7 +160,7 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 /* Collapsed Apple TV–style navigation: show the active section, not a hamburger. */
 .tv-mode.tv-float-ready{--tv-chip-row:clamp(36px,5.4vh,59px);--tv-chip-clear:clamp(45px,7.7vh,85px)}
 .tv-mode.tv-float-ready #app>main:not(:has(.portal-page--standing)){padding-top:var(--tv-chip-clear)!important}
-.tv-mode.tv-float-ready .portal-page--standing>.portal-page-heading{padding-left:clamp(67px,7.5vw,142px)!important;min-height:var(--tv-chip-row);box-sizing:border-box}
+.tv-mode.tv-float-ready .portal-page--standing>.portal-page-heading{padding-inline-start:clamp(126px,13vw,240px)!important;min-height:var(--tv-chip-row);box-sizing:border-box;display:flex!important;align-items:center}
 .tv-mode.tv-float-ready .tv-menu-toggle{display:flex;align-items:center;gap:2px;width:auto;height:var(--tv-chip-row);padding:0 2px 0 0;background:transparent;color:#edf5ff;border:0;outline:0;border-radius:999px}
 .tv-mode .tv-menu-toggle svg.tv-chip-chevron{width:clamp(13px,1.55vw,25px);height:clamp(13px,1.55vw,25px);flex:none}
 .tv-mode .tv-chip-pill{height:100%;box-sizing:border-box;display:flex;align-items:center;gap:clamp(4px,.65vw,11px);padding:3px clamp(8px,1.1vw,17px) 3px 4px;border-radius:999px;background:#6f879e4a;border:1px solid #b6e0ff35;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);white-space:nowrap;font-size:clamp(13px,1.5vw,26px);font-weight:750}
