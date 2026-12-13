@@ -270,3 +270,49 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 
 .tv-tile-competition{display:grid;gap:2px;text-align:right;line-height:1.12;font-size:clamp(9px,1.02vw,17px);font-weight:680}
 .tv-tile-competition small{font-size:.91em;color:#e5effc;font-weight:750}
+
+/* Compact match hero and immediately visible Upcoming strip, per the TV reference. */
+.tv-mode .tv-feature-compact{
+  grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);
+  min-height:clamp(185px,53vh,590px);box-sizing:border-box;
+}
+.tv-mode .tv-feature-compact .tv-hero-copy{max-width:none;padding-right:0}
+.tv-mode .tv-feature-compact .tv-hero-copy h1{font-size:clamp(24px,4.4vw,80px);overflow-wrap:normal}
+.tv-mode .tv-feature-compact .tv-hub-kicker{font-size:clamp(9px,1.14vw,20px);letter-spacing:.1em}
+.tv-hero-pair{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  padding-inline:clamp(9px,2.7vw,56px);gap:clamp(4px,1.05vw,18px);
+  align-items:center;justify-items:center;min-width:0;
+}
+.tv-hero-pair>.tv-hero-crest.club-logo{
+  width:100%;max-width:220px;aspect-ratio:1;height:auto;overflow:visible;
+  border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 10px 17px #0007);
+}
+.tv-hero-pair>.tv-hero-crest img{padding:0;object-fit:contain}
+.tv-hero-pair>.tv-hero-separator{font-size:clamp(15px,2.15vw,39px);letter-spacing:-.04em}
+.tv-mode .tv-feature-compact{grid-template-columns:minmax(0,1.65fr) minmax(0,.75fr)}
+.tv-mode .tv-feature-compact h1{display:grid;gap:clamp(4px,1vh,12px);text-wrap:initial}
+.tv-mode .tv-feature-compact h1>.tv-hero-line{
+  display:grid;grid-template-columns:clamp(28px,4.9vw,82px) minmax(0,1fr);
+  gap:clamp(7px,1.2vw,21px);align-items:center;color:#fff;
+}
+.tv-mode .tv-feature-compact h1>.tv-hero-line:nth-child(2){color:#bdddff}
+.tv-hero-line>.tv-hero-crest.club-logo{width:100%;height:auto;aspect-ratio:1;border:0;border-radius:0;background:none;box-shadow:none}
+.tv-hero-line>.tv-hero-crest img{padding:0;object-fit:contain}
+.tv-hero-split{
+  align-self:stretch;display:grid;place-items:center;position:relative;min-width:0;
+  background:linear-gradient(130deg,#09162e00 10%,#164c8d8c 62%,#8e32596b),repeating-linear-gradient(139deg,transparent 0 31px,#a7c4ff12 32px 33px,transparent 34px 63px);
+  mask-image:linear-gradient(90deg,transparent,#000 26%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);
+}
+.tv-hero-split strong{
+  display:grid;place-items:center;width:clamp(52px,14vw,240px);aspect-ratio:1;
+  border:1px solid #d8e9ff3d;border-radius:50%;color:#ebf3ffa8;
+  font-size:clamp(22px,6vw,96px);font-weight:850;letter-spacing:-.09em;
+  box-shadow:0 0 0 clamp(7px,1.35vw,28px) #a4cfff0c,0 0 0 clamp(15px,2.8vw,52px) #a4cfff08;
+}
+.tv-hero-trophy{margin:0;min-height:0;overflow:hidden;justify-items:stretch;align-items:stretch;background:#1c205e}
+.tv-hero-trophy>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:48% 48%}
+.tv-hero-trophy:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17233c5c,transparent 38%),linear-gradient(0deg,#0a102e99,transparent 22%);pointer-events:none}
+.tv-hero-trophy figcaption{position:absolute;z-index:1;right:9px;bottom:7px;font-size:clamp(8px,.7vw,11px);color:#eff4ffe3}
+
+.tv-mode .tv-hub:has(.tv-feature-compact)>.tv-shelf{margin-inline:0}

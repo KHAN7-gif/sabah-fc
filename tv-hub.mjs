@@ -22,8 +22,11 @@ export function renderTvHub(section,d){
     }).join('')+'</div>';
   }
   const featured=live[0]||upcoming[0]||past[0];
-  const heroSide=(name,side)=>'<div class="tv-hero-team tv-hero-team-'+side+'">'+clubLogo(name,'tv-hero-crest')+'<b>'+e(name)+'</b></div>';
-  const hero=featured?'<section class="tv-feature-match tv-feature-crests" aria-label="Featured match"><div class="tv-hero-copy"><span class="tv-hub-kicker">'+e(type(featured))+(round(featured)?' · '+e(round(featured)):'')+' · '+(live.length?'Live match':upcoming.length?'Next match':'Latest result')+'</span><h1 class="tv-feature-a11y">'+e(featured.home+' vs '+featured.away)+'</h1><div class="tv-hero-versus">'+heroSide(featured.home,'home')+'<strong class="tv-hero-separator">'+(score(featured)?e(score(featured).join(' – ')):'VS')+'</strong>'+heroSide(featured.away,'away')+'</div><p>'+e((date(featured)||'Fixture to be confirmed')+(featured.venue?' · '+featured.venue:''))+'</p><button type="button" class="tv-hero-button" data-open-match="'+matchIndex(featured)+'">Match Details <span aria-hidden="true">›</span></button></div></section>':'';
+  const heroLine=name=>'<span class="tv-hero-line">'+clubLogo(name,'tv-hero-crest')+'<span>'+e(name)+'</span></span>';
+  const heroArt=m=>isLeague(m)
+    ?'<figure class="tv-hero-split tv-hero-trophy"><img src="assets/trophies/tv-liga-super.jpg?v=1" alt="Malaysia Super League trophy"><figcaption>Photo: GOAL</figcaption></figure>'
+    :'<div class="tv-hero-split" aria-hidden="true"><strong>'+(score(m)?e(score(m).join(' – ')):'VS')+'</strong></div>';
+  const hero=featured?'<section class="tv-feature-match tv-feature-compact" aria-label="Featured match"><div class="tv-hero-copy"><span class="tv-hub-kicker">'+e(type(featured))+(round(featured)?' · '+e(round(featured)):'')+' · '+(live.length?'Live match':upcoming.length?'Next match':'Latest result')+'</span><h1>'+heroLine(featured.home)+heroLine(featured.away)+'</h1><p>'+(isLeague(featured)&&score(featured)?'<b>'+e(score(featured).join(' – '))+'</b> · ':'')+e((date(featured)||'Fixture to be confirmed')+(featured.venue?' · '+featured.venue:''))+'</p><button type="button" class="tv-hero-button" data-open-match="'+matchIndex(featured)+'">Match Details <span aria-hidden="true">›</span></button></div>'+heroArt(featured)+'</section>':'';
   const extras=section==='home'?shelf('Featured',[
     tile('matches','Matches','All results and fixtures',0),tile('standing','Table','League standings',0),tile('players','Player Profiles','Meet the squad',1),
     tile('stats','Stats','Team and player numbers',2),tile('tree-goals','Tree Goals','Goals and assists',3),
