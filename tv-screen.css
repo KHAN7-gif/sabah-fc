@@ -725,5 +725,5 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-fixture-watch{justify-self:center;padding:.45em 1.15em;border-radius:.55em;color:white;background:#285789;font-weight:750;text-decoration:none}
 .tv-mode .tv-fixture-watch:focus-visible{outline:2px solid white;outline-offset:-2px}
 
-.tv-mode .tv-fixture-meta .tv-fixture-countdown{margin-top:.22em;color:#b7d8ff;font-size:clamp(9px,1.5vh,16px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:.01em}
-.tv-mode .tv-fixture-meta .tv-fixture-countdown[hidden]{display:none}
+.tv-mode .tv-fixture-preview>.tv-fixture-countdown{margin:0;text-align:center;color:#d2e8ff;font-size:clamp(19px,4vh,44px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:.01em}
+.tv-mode .tv-fixture-preview>.tv-fixture-countdown[hidden]{display:none}
