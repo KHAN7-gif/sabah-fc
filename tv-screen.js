@@ -30,9 +30,14 @@
   const controls = () => [...(main()?.querySelectorAll('button:not(:disabled),a[href],summary,[role="button"][tabindex="0"]') || [])].filter(shown);
   const active = () => side().find(b => b.classList.contains('active')) || side().find(b => b.dataset.page === currentMenuPage) || side()[0];
   const focusContent = () => (controls()[0] || trigger)?.focus({preventScroll:true});
-  function setMenu(next, focus = true) {
+  function setMenu(next, focus = true, useHistory = true) {
     const panel = app.querySelector(':scope>header');
     if (!panel || !trigger || !shade) return;
+    if(useHistory && next!==open && history.state?.sabahTvRoute){
+      if(next){
+        if(!history.state.sabahTvMenu){try{history.pushState({...history.state,sabahTvMenu:true},'');}catch{}}
+      }else if(history.state.sabahTvMenu){history.back();return;}
+    }
     if(next && !open) returnFocus = document.activeElement;
     open = next;
     root.classList.toggle('tv-menu-open',open);
@@ -120,7 +125,7 @@
     }
     buildToggle();
     root.classList.add('tv-float-ready');
-    setMenu(open,false);
+    setMenu(open,false,false);
     if(restoreAbout){
       restoreAbout=false;
       nav.find(b=>b.dataset.page==='about')?.click();
@@ -136,11 +141,15 @@
   }
   new MutationObserver(decorate).observe(app,{childList:true});
   decorate();
+  window.addEventListener('popstate',e=>{const shown=!!e.state?.sabahTvMenu;if(open!==shown)setMenu(shown,true,false);});
   document.addEventListener('click',e=>{
     const btn=e.target.closest('#app>header>nav>button[data-page]');
     if(btn){
+      if(history.state?.sabahTvMenu&&history.state.sabahTvRoute?.page===btn.dataset.page){
+        e.preventDefault();e.stopImmediatePropagation();setMenu(false);return;
+      }
       requested=btn.dataset.page;
-      setMenu(false,false);
+      setMenu(false,false,false);
     }
   },true);
   function chooseDirectional(focused,key){
@@ -172,7 +181,7 @@
       const links=side(), i=Math.max(0,links.indexOf(f));
       if(e.key==='ArrowDown')links[Math.min(links.length-1,i+1)]?.focus();
       if(e.key==='ArrowUp')links[Math.max(0,i-1)]?.focus();
-      if(e.key==='ArrowRight'){setMenu(false,false);focusContent();}
+      if(e.key==='ArrowRight'){if(history.state?.sabahTvMenu){setMenu(false);}else{setMenu(false,false);focusContent();}}
       e.preventDefault();
     }else if(f===trigger||f===document.body){
       if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setMenu(true);e.preventDefault();}
