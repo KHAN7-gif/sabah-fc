@@ -368,3 +368,7 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-featured-nationality{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;min-width:0;color:#e6f1ff;font-size:clamp(9px,.99vw,18px);line-height:1.1}
 .tv-featured-nationality .citizenship-item{display:inline-flex;align-items:center;gap:4px}
 .tv-featured-nationality .citizenship-flag{width:clamp(14px,1.4vw,27px);height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+.tv-featured-player-name{display:flex;align-items:center;gap:clamp(4px,.52vw,11px);min-width:0}
+.tv-featured-player-name>b{min-width:0;overflow-wrap:anywhere}
+.tv-featured-player-name>.tv-featured-nationality{flex:none;gap:3px;flex-wrap:nowrap}
+.tv-featured-player-name>.tv-featured-nationality:empty{display:none}
