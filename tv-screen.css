@@ -135,3 +135,24 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-menu-shade{position:fixed;inset:0;z-index:78;background:#060e1a42}
 .tv-mode .tv-menu-shade[hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.tv-mode.tv-float-ready #app>header{transition:opacity .13s ease}}
+
+/* Standalone TV Honor Roll; leave the original website's About page unchanged. */
+.tv-mode .portal-page--honor-roll .club-honours-hero{gap:clamp(8px,1.7vw,26px);padding:clamp(8px,1.7vh,24px) clamp(12px,2vw,35px);margin-bottom:clamp(8px,1.7vh,22px)}
+.tv-mode .portal-page--honor-roll .honours-club-crest{width:clamp(36px,7vh,86px);height:clamp(42px,8vh,94px);min-width:0;flex:none}
+.tv-mode .portal-page--honor-roll .club-honours-heading{font-size:clamp(23px,4.8vh,54px);margin:2px 0 4px}
+.tv-mode .portal-page--honor-roll .club-honours-hero p{font-size:clamp(11px,1.8vh,22px)}
+.tv-mode .portal-page--honor-roll .club-honours-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(7px,1.35vw,22px)}
+.tv-mode .portal-page--honor-roll .club-honours-layout h2{padding:clamp(6px,1.2vh,14px) clamp(8px,1.25vw,20px);font-size:clamp(13px,2.3vh,25px)}
+.tv-mode .portal-page--honor-roll .club-victories>h2{border-radius:10px 10px 0 0;margin-bottom:6px}
+.tv-mode .portal-page--honor-roll .club-trophy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,1vw,14px)}
+.tv-mode .portal-page--honor-roll .club-trophy-card h3{min-height:0;padding:clamp(6px,1vh,18px);font-size:clamp(11px,2.1vh,24px);line-height:1.2}
+.tv-mode .portal-page--honor-roll .club-trophy-card h3>span{font-size:1.1em;color:#ffd995}
+.tv-mode .portal-page--honor-roll .club-trophy-body{padding:clamp(5px,1vh,16px);gap:clamp(4px,1vw,15px)}
+.tv-mode .portal-page--honor-roll .club-trophy-body>strong{font-size:clamp(11px,2.4vh,30px)}
+.tv-mode .portal-page--honor-roll .club-trophy-art{width:clamp(28px,7vw,126px);min-width:0;height:clamp(52px,13vh,156px)}
+.tv-mode .portal-page--honor-roll .club-trophy-art :is(img,svg){width:100%;height:100%;object-fit:contain}
+.tv-mode .portal-page--honor-roll .club-all-titles :is(th,td){padding:clamp(3px,.9vh,11px) clamp(4px,1vw,15px);font-size:clamp(10px,1.85vh,22px);line-height:1.12}
+.tv-mode .portal-page--honor-roll .club-all-titles td:first-child{width:clamp(38px,5vw,84px);white-space:nowrap}
+.tv-mode .portal-page--honor-roll .club-all-titles td:last-child{gap:6px}
+.tv-mode .portal-page--honor-roll .club-title-icon{flex:none}
+.tv-mode .portal-page--honor-roll .match-disclaimer{margin-top:8px}
