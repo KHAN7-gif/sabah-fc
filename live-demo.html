@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Live Score Demo | Sabah FC Play</title><link rel="stylesheet" href="live-demo.css?v=1"><script src="vendor/peerjs-1.5.5.min.js" defer></script><script src="live-demo.js?v=1" defer></script></head>
+<body><main>
+<header><a id="back" href="./">‹ Back</a><span class="badge">DEMO ONLY</span></header>
+<h1>Live Score Demo</h1>
+<p class="sub">JDT vs Sabah FC · Test scores only. Public fixtures stay unchanged.</p>
+<section class="scoreboard" aria-label="Demo scoreboard">
+ <div class="team"><img src="assets/logos/johor-darul-tazim.png" alt=""><strong>JDT</strong></div>
+ <div class="result"><span id="phase">Ready</span><output id="score">0 – 0</output><small id="minute">—</small></div>
+ <div class="team"><img src="assets/logos/sabah-fc.png" alt=""><strong>Sabah FC</strong></div>
+</section>
+<section id="viewer" hidden><div id="pair-code" class="pair-code">…</div><p>Open the score controller on iPhone and enter this code.</p><button type="button" id="restart">Start a new session</button></section>
+<section id="controller" hidden>
+ <form id="pair-form"><label for="code">Code shown on the TV</label><div class="entry"><input id="code" placeholder="8-character code" minlength="8" maxlength="8" autocapitalize="characters" autocorrect="off" spellcheck="false" required><button type="submit">Connect</button></div></form>
+ <fieldset id="controls" disabled><legend>Score controls</legend>
+ <div class="row"><b>JDT</b><button type="button" data-move="home,-1" aria-label="Subtract one JDT goal">−</button><button type="button" data-move="home,1" aria-label="Add one JDT goal">+1</button></div>
+ <div class="row"><b>Sabah FC</b><button type="button" data-move="away,-1" aria-label="Subtract one Sabah goal">−</button><button type="button" data-move="away,1" aria-label="Add one Sabah goal">+1</button></div>
+ <div class="row"><label for="time">Minute</label><input id="time" type="number" inputmode="numeric" min="0" max="130" value="0"><button type="button" id="set-time">Set</button></div>
+ <div class="actions"><button type="button" data-phase="LIVE">Kick off</button><button type="button" data-phase="FT">Full time</button><button type="button" data-phase="READY">Reset</button></div>
+ </fieldset>
+</section>
+<p id="connection" role="status" aria-live="polite">Starting…</p>
+<noscript>Enable JavaScript to run the private demo.</noscript>
+</main></body></html>
