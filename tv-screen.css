@@ -237,3 +237,33 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-player-tag{position:relative;display:grid;gap:3px;padding:clamp(8px,1.15vw,21px);color:#fff;background:linear-gradient(transparent,#091628ef 36%);text-shadow:0 1px 4px #000}
 .tv-player-tag b{font-size:clamp(12px,1.5vw,24px);line-height:1.08}
 .tv-player-tag small{font-size:clamp(10px,1.03vw,18px);color:#d0e5ff}
+
+/* Full-canvas feature on TV Home: only the two crests, with shelves below. */
+.tv-mode.tv-float-ready #app>main:has(.portal-page--home .tv-feature-crests){
+  inset:0!important;padding:0!important;
+}
+.tv-mode .portal-page--home .tv-hub>.tv-shelf{margin-inline:clamp(13px,4vw,72px)}
+.tv-mode .tv-feature-crests{
+  min-height:100vh;box-sizing:border-box;border:0;border-radius:0;
+  background:radial-gradient(ellipse at 24% 48%,#23498bba,transparent 51%),radial-gradient(ellipse at 78% 51%,#94284791,transparent 51%),linear-gradient(122deg,#0e1d39 8%,#0b1429 49%,#301d3b 100%);
+}
+.tv-mode .tv-feature-crests:after{background:linear-gradient(0deg,#070f1cd9,transparent 27%,transparent 75%,#07101b70)}
+.tv-mode .tv-feature-crests .tv-hero-copy{
+  width:min(100%,1400px);margin-inline:auto;max-width:none;box-sizing:border-box;
+  padding:calc(var(--tv-float-edge) + var(--tv-chip-row) + 8px) clamp(14px,6vw,105px) clamp(11px,4vh,48px);
+  display:grid;justify-items:center;align-content:center;text-align:center;
+}
+.tv-feature-a11y{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.tv-hero-versus{
+  width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:clamp(8px,5vw,92px);align-items:center;margin:clamp(10px,3.4vh,46px) 0 clamp(8px,2.7vh,39px);
+}
+.tv-hero-team{min-width:0;display:grid;justify-items:center;gap:clamp(5px,1.65vh,23px)}
+.tv-hero-team>.tv-hero-crest.club-logo{
+  width:clamp(78px,32vh,334px);height:clamp(78px,32vh,334px);max-width:100%;
+  background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;filter:drop-shadow(0 12px 22px #030a18a0);
+}
+.tv-hero-team>.tv-hero-crest img{padding:0;object-fit:contain}
+.tv-hero-team>b{font-size:clamp(16px,2.95vw,54px);line-height:1.08;letter-spacing:-.04em;overflow-wrap:break-word}
+.tv-hero-separator{font-size:clamp(20px,4.7vw,77px);line-height:1;font-weight:850;letter-spacing:-.07em;white-space:nowrap;color:#eaf2ffdb}
+.tv-mode .tv-feature-crests .tv-hero-copy p{margin-bottom:clamp(8px,2vh,22px)}

@@ -1,5 +1,5 @@
 const clubColors=['#8f203e','#3659b1','#276e47','#7034a1','#2c5898','#a05e20','#168182','#a93141','#4835a4','#226ba0','#8b5427','#8a254f'];
-const symbols={standing:'<path d="M4 19h16M6 15v-3m6 3V8m6 7V4"/>',stats:'<path d="M3 13h4l3-6 4 11 3-5h4"/>','tree-goals':'<circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-2 5h-4l-2-5zM12 8V3m4 8 5-1m-7 6 3 4m-7-4-3 4m1-9-5-1"/>','honor-roll':'<circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/>',players:'<circle cx="10" cy="8" r="4"/><path d="M2 21v-2a8 8 0 0 1 16 0v2m1-17a4 4 0 0 1 0 8m1 3a5 5 0 0 1 2 4v2"/>'};
+const symbols={matches:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M7 3v4m10-4v4M4 10h16"/>',standing:'<path d="M4 19h16M6 15v-3m6 3V8m6 7V4"/>',stats:'<path d="M3 13h4l3-6 4 11 3-5h4"/>','tree-goals':'<circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-2 5h-4l-2-5zM12 8V3m4 8 5-1m-7 6 3 4m-7-4-3 4m1-9-5-1"/>','honor-roll':'<circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/>',players:'<circle cx="10" cy="8" r="4"/><path d="M2 21v-2a8 8 0 0 1 16 0v2m1-17a4 4 0 0 1 0 8m1 3a5 5 0 0 1 2 4v2"/>'};
 export function renderTvHub(section,d){
   const {escape:e,clubLogo,matchIndex,formatDate,formatTime,playerPhoto,positionLabel}=d;
   const icon=id=>'<svg class="tv-hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">'+symbols[id]+'</svg>';
@@ -20,9 +20,10 @@ export function renderTvHub(section,d){
     }).join('')+'</div>';
   }
   const featured=live[0]||upcoming[0]||past[0];
-  const hero=featured?'<section class="tv-feature-match" aria-label="Featured match"><div class="tv-hero-art" aria-hidden="true">'+(d.heroPlayer?playerPhoto(d.heroPlayer,'tv-hero-portrait'):'')+clubLogo(featured.away==='Sabah FC'?featured.home:featured.away,'tv-hero-opponent')+'</div><div class="tv-hero-copy"><span class="tv-hub-kicker">'+e(type(featured))+' · '+(live.length?'Live match':upcoming.length?'Next match':'Latest result')+'</span><h1>'+e(featured.home)+'<br><span>'+e(featured.away)+'</span></h1><p>'+e((score(featured)?.join(' – ')||date(featured)||'Fixture to be confirmed')+(featured.venue?' · '+featured.venue:''))+'</p><button type="button" class="tv-hero-button" data-open-match="'+matchIndex(featured)+'">Match details <span aria-hidden="true">›</span></button></div></section>':'';
+  const heroSide=(name,side)=>'<div class="tv-hero-team tv-hero-team-'+side+'">'+clubLogo(name,'tv-hero-crest')+'<b>'+e(name)+'</b></div>';
+  const hero=featured?'<section class="tv-feature-match tv-feature-crests" aria-label="Featured match"><div class="tv-hero-copy"><span class="tv-hub-kicker">'+e(type(featured))+' · '+(live.length?'Live match':upcoming.length?'Next match':'Latest result')+'</span><h1 class="tv-feature-a11y">'+e(featured.home+' vs '+featured.away)+'</h1><div class="tv-hero-versus">'+heroSide(featured.home,'home')+'<strong class="tv-hero-separator">'+(score(featured)?e(score(featured).join(' – ')):'VS')+'</strong>'+heroSide(featured.away,'away')+'</div><p>'+e((date(featured)||'Fixture to be confirmed')+(featured.venue?' · '+featured.venue:''))+'</p><button type="button" class="tv-hero-button" data-open-match="'+matchIndex(featured)+'">Match Details <span aria-hidden="true">›</span></button></div></section>':'';
   const extras=section==='home'?shelf('Featured',[
-    tile('standing','Table','League standings',0),tile('players','Player Profiles','Meet the squad',1),
+    tile('matches','Matches','All results and fixtures',0),tile('standing','Table','League standings',0),tile('players','Player Profiles','Meet the squad',1),
     tile('stats','Stats','Team and player numbers',2),tile('tree-goals','Tree Goals','Goals and assists',3),
     tile('honor-roll','Honor Roll','Club achievements',4)
   ].join(''),'tv-collection-shelf')+shelf('Featured Players',[
