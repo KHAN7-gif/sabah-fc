@@ -601,12 +601,6 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-player-profile .tv-player-infographic .bio-pitch{height:clamp(52px,14vh,165px)}
 
 /* Recorded discipline totals, beside each other immediately below Player Info. */
-.tv-mode .tv-profile-cards{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(6px,1vw,17px);margin-top:calc(-1 * clamp(2px,.45vh,6px))}
-.tv-mode .tv-profile-card-count{display:flex;align-items:center;gap:clamp(4px,.55vw,9px);padding:clamp(3px,.62vh,8px) clamp(7px,.95vw,15px);border:1px solid #bbd4ff26;border-radius:8px;background:#dceaff0e;color:#e6f2ff;line-height:1.15}
-.tv-mode .tv-profile-card-count>span{inline-size:.66em;block-size:.94em;border-radius:2px;background:#f7d45a;border:1px solid #fff3}
-.tv-mode .tv-profile-card--red>span{background:#fa6670}
-.tv-mode .tv-profile-card-count>strong{font-size:clamp(12px,1.85vh,22px);color:#fff;font-variant-numeric:tabular-nums}
-.tv-mode .tv-profile-card-count>small{font-size:clamp(10px,1.58vh,19px)}
 
 /* Three clearly labelled groups: Performance, Player Info and Discipline. */
 .tv-mode .tv-player-profile .tv-profile-group{
@@ -624,13 +618,26 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 }
 
 /* Single Performance surface, with three icon-led statistics, not three cards. */
-.tv-mode .tv-profile-performance .tv-profile-metrics{gap:0;padding-block:clamp(3px,.7vh,9px)}
-.tv-mode .tv-profile-performance .tv-profile-metrics>.tv-profile-metric{
+.tv-mode .tv-profile-group .tv-profile-metrics{gap:0;padding-block:clamp(3px,.7vh,9px)}
+.tv-mode .tv-profile-group .tv-profile-metrics>.tv-profile-metric{
   background:none;border:0;border-radius:0;
   grid-template-columns:auto minmax(0,1fr);align-items:center;
   gap:clamp(3px,.65vw,12px);padding:clamp(2px,.5vh,6px) clamp(3px,.65vw,12px);
 }
-.tv-mode .tv-profile-performance .tv-profile-metrics>.tv-profile-metric+.tv-profile-metric{border-inline-start:1px solid #bbd4ff22}
-.tv-mode .tv-profile-performance .tv-profile-metric-icon{display:block;width:clamp(17px,4.45vh,50px);height:auto;color:#9ed2ff;flex:none}
-.tv-mode .tv-profile-performance .tv-profile-metric-copy{display:grid;gap:2px;min-width:0}
-.tv-mode .tv-profile-performance .tv-profile-metric-copy>span{min-width:0;line-height:1.15;overflow-wrap:break-word}
+.tv-mode .tv-profile-group .tv-profile-metrics>.tv-profile-metric+.tv-profile-metric{border-inline-start:1px solid #bbd4ff22}
+.tv-mode .tv-profile-group .tv-profile-metric-icon{display:block;width:clamp(21px,6vh,66px);height:auto;color:#9ed2ff;flex:none}
+.tv-mode .tv-profile-group .tv-profile-metric-copy{display:grid;gap:2px;min-width:0}
+.tv-mode .tv-profile-group .tv-profile-metric-copy>span{min-width:0;line-height:1.15;overflow-wrap:break-word}
+
+.tv-mode .tv-profile-discipline .tv-profile-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tv-mode .tv-profile-discipline .tv-profile-card--yellow>.tv-discipline-icon{color:#f7d45a}
+.tv-mode .tv-profile-discipline .tv-profile-card--red>.tv-discipline-icon{color:#fa6670}
+
+/* Keep all three sections visible on shorter TV viewports. */
+@media(max-height:465px){
+  .tv-mode .tv-player-profile>.tv-profile-summary{padding-block:8px;gap:3px}
+  .tv-mode .tv-player-profile .tv-player-infographic{padding-block:5px}
+  .tv-mode .tv-player-profile .tv-player-infographic .bio-radar{max-height:clamp(67px,17vh,86px)}
+  .tv-mode .tv-player-profile .tv-profile-group .tv-profile-metrics{padding-block:2px}
+  .tv-mode .tv-player-profile .tv-profile-group .tv-profile-metric{padding-block:2px}
+}
