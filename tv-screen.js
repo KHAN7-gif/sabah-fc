@@ -185,55 +185,12 @@
       update();
     }
   }
-  let faRoadIndex=0, faRoadPaused=false, faRoadTimer;
-  function mountFaRoad(){
-    clearTimeout(faRoadTimer);
-    const region=app.querySelector('.tv-fa-road');
-    if(!region)return;
-    const slides=[...region.querySelectorAll('[data-fa-road-slide]')];
-    const dots=[...region.querySelectorAll('[data-fa-road-select]')];
-    const pause=region.querySelector('[data-fa-road-pause]');
-    if(slides.length<2||dots.length!==slides.length||!pause)return;
-    function show(next){
-      faRoadIndex=(next+slides.length)%slides.length;
-      slides.forEach((slide,i)=>{slide.hidden=i!==faRoadIndex;});
-      dots.forEach((dot,i)=>{if(i===faRoadIndex)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
-    }
-    function updatePause(){
-      const label=(faRoadPaused?'Play':'Pause')+' automatic Piala FA slides';
-      pause.setAttribute('aria-label',label);
-      pause.title=label;
-      pause.querySelector('span').textContent=faRoadPaused?'▶':'Ⅱ';
-    }
-    function schedule(){
-      clearTimeout(faRoadTimer);
-      if(faRoadPaused)return;
-      faRoadTimer=setTimeout(()=>{
-        if(!region.isConnected)return;
-        const box=region.querySelector('.tv-fa-road-stage').getBoundingClientRect(),viewport=main()?.getBoundingClientRect();
-        const visible=viewport&&Math.min(box.bottom,viewport.bottom)-Math.max(box.top,viewport.top)>box.height/2;
-        const focusedPoster=slides.some(slide=>slide.contains(document.activeElement));
-        if(visible&&!focusedPoster&&!document.hidden&&!open&&!document.querySelector('.tv-highlight-dialog[open]'))show(faRoadIndex+1);
-        schedule();
-      },7000);
-    }
-    region.addEventListener('focusin',()=>{
-      const stage=region.querySelector('.tv-fa-road-stage');
-      if(stage)stage.scrollIntoView({block:'nearest',inline:'nearest'});
-    });
-    show(faRoadIndex);
-    updatePause();
-    dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);schedule();}));
-    pause.addEventListener('click',()=>{faRoadPaused=!faRoadPaused;updatePause();schedule();});
-    schedule();
-  }
   function decorate() {
     const nav=side();
     if(!nav.length || previous===nav[0])return;
     previous=nav[0];
     enhanceAbout();
     mountCarousel();
-    mountFaRoad();
     mountFeaturedPeek();
     mountSabahPlayBrand();
     nav[0].parentElement.id='tv-floating-nav';
