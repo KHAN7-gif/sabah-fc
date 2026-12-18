@@ -1138,9 +1138,15 @@
           "team": "Johor Darul Ta'zim",
           "player": "Nacho Méndez",
           "type": "yellow"
+        },
+        {
+          "minute": "84′",
+          "team": "Johor Darul Ta'zim",
+          "player": "Bérgson",
+          "type": "goal"
         }
       ],
-      "source": "Skor tamat disemak melalui FotMob dan penjejak skor langsung. Butiran gol keempat bercanggah antara sumber; assist belum disahkan."
+      "source": "Skor tamat dan gol Bérgson pada minit ke-84 mengikut FotMob; kad dan minit gol pertama mengikut Flashscore. Assist belum disahkan."
     }
   ],
   "teams": [
@@ -1157,7 +1163,7 @@
   ],
   "about": "Portal komuniti Sabah FC. Bukan laman rasmi kelab.",
   "schemaVersion": 1,
-  "revision": "20261218-jdt-sabah-ft",
+  "revision": "20261218-jdt-sabah-ft-bergson",
   "playerProfiles": {
     "2": {
       "name": "ABDUL HANAFIE BIN TOKYO ABDUL HASIM",
@@ -1540,5 +1546,5 @@
       "country2": ""
     }
   },
-  "updatedAt": "2026-12-18T12:41:35.516Z"
+  "updatedAt": "2026-12-18T12:44:07.933Z"
 }

@@ -164,9 +164,15 @@ export const referenceFixtures=[
         "team": "Johor Darul Ta'zim",
         "player": "Nacho Méndez",
         "type": "yellow"
+      },
+      {
+        "minute": "84′",
+        "team": "Johor Darul Ta'zim",
+        "player": "Bérgson",
+        "type": "goal"
       }
     ],
-    "source": "Skor tamat disemak melalui FotMob dan penjejak skor langsung. Butiran gol keempat bercanggah antara sumber; assist belum disahkan."
+    "source": "Skor tamat dan gol Bérgson pada minit ke-84 mengikut FotMob; kad dan minit gol pertama mengikut Flashscore. Assist belum disahkan."
   },
   {
     "round": 12,
