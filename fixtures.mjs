@@ -43,8 +43,8 @@ export const referenceFixtures=[
     "away": "DPMM FC",
     "homeScore": 1,
     "awayScore": 2,
-    "time": "",
-    "venue": "",
+    "time": "19:30",
+    "venue": "Stadium Likas, Kota Kinabalu",
     "status": "FULL TIME",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
   },
@@ -55,8 +55,8 @@ export const referenceFixtures=[
     "away": "Sabah FC",
     "homeScore": 1,
     "awayScore": 1,
-    "time": "",
-    "venue": "",
+    "time": "17:00",
+    "venue": "Stadium Tuanku Abdul Rahman, Paroi",
     "status": "FULL TIME",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
   },
@@ -91,7 +91,7 @@ export const referenceFixtures=[
     "away": "Selangor FC",
     "homeScore": null,
     "awayScore": null,
-    "time": "",
+    "time": "17:00",
     "venue": "Stadium Likas",
     "status": "PREVIEW",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
@@ -181,8 +181,8 @@ export const referenceFixtures=[
     "away": "Sabah FC",
     "homeScore": null,
     "awayScore": null,
-    "time": "",
-    "venue": "",
+    "time": "21:00",
+    "venue": "Stadium Tuanku Syed Putra, Kangar",
     "status": "PREVIEW",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
   },
@@ -193,8 +193,8 @@ export const referenceFixtures=[
     "away": "Sabah FC",
     "homeScore": null,
     "awayScore": null,
-    "time": "",
-    "venue": "",
+    "time": "21:00",
+    "venue": "Stadium Sultan Mizan Zainal Abidin, Gong Badak",
     "status": "PREVIEW",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
   },
@@ -205,7 +205,7 @@ export const referenceFixtures=[
     "away": "Johor Darul Ta'zim",
     "homeScore": null,
     "awayScore": null,
-    "time": "",
+    "time": "17:00",
     "venue": "Stadium Likas",
     "status": "PREVIEW",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
@@ -217,8 +217,8 @@ export const referenceFixtures=[
     "away": "Sabah FC",
     "homeScore": null,
     "awayScore": null,
-    "time": "",
-    "venue": "",
+    "time": "21:15",
+    "venue": "Stadium Taha Ariffin, Kuching",
     "status": "PREVIEW",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
   },
@@ -229,8 +229,8 @@ export const referenceFixtures=[
     "away": "Sabah FC",
     "homeScore": null,
     "awayScore": null,
-    "time": "",
-    "venue": "",
+    "time": "20:15",
+    "venue": "Stadium Negara Hassanal Bolkiah, Berakas",
     "status": "PREVIEW",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
   },
@@ -241,7 +241,7 @@ export const referenceFixtures=[
     "away": "Negeri Sembilan FC",
     "homeScore": null,
     "awayScore": null,
-    "time": "",
+    "time": "17:00",
     "venue": "Stadium Likas",
     "status": "PREVIEW",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
@@ -253,8 +253,8 @@ export const referenceFixtures=[
     "away": "Sabah FC",
     "homeScore": null,
     "awayScore": null,
-    "time": "",
-    "venue": "",
+    "time": "20:15",
+    "venue": "Stadium Hang Jebat, Melaka",
     "status": "PREVIEW",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
   },
@@ -265,8 +265,8 @@ export const referenceFixtures=[
     "away": "Sabah FC",
     "homeScore": null,
     "awayScore": null,
-    "time": "",
-    "venue": "",
+    "time": "20:15",
+    "venue": "Stadium Bolasepak Kuala Lumpur, Cheras",
     "status": "PREVIEW",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
   },
@@ -289,7 +289,7 @@ export const referenceFixtures=[
     "away": "Kelantan Red Warrior FC",
     "homeScore": null,
     "awayScore": null,
-    "time": "",
+    "time": "17:00",
     "venue": "Stadium Likas",
     "status": "PREVIEW",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
@@ -302,7 +302,7 @@ export const referenceFixtures=[
     "homeScore": null,
     "awayScore": null,
     "time": "",
-    "venue": "",
+    "venue": "Stadium Majlis Bandaraya Petaling Jaya",
     "status": "PREVIEW",
     "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
   },

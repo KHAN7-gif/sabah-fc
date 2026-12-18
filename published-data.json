@@ -449,8 +449,8 @@
       "away": "DPMM FC",
       "homeScore": 1,
       "awayScore": 2,
-      "time": "",
-      "venue": "",
+      "time": "19:30",
+      "venue": "Stadium Likas, Kota Kinabalu",
       "status": "FULL TIME",
       "source": "Tangkap layar perlawanan Sabah FC–DPMM yang dibekalkan pengguna (IMG_2273.png). Nama pemain DPMM dikekalkan seperti dalam gambar; nama pemain Sabah dipadankan dengan profil portal. Assist dan kad merah tidak ditunjukkan dalam gambar.",
       "refIndex": 3,
@@ -496,8 +496,8 @@
       "away": "Sabah FC",
       "homeScore": 1,
       "awayScore": 1,
-      "time": "",
-      "venue": "",
+      "time": "17:00",
+      "venue": "Stadium Tuanku Abdul Rahman, Paroi",
       "status": "FULL TIME",
       "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan",
       "refIndex": 4,
@@ -778,7 +778,7 @@
       "home": "Sabah FC",
       "away": "Selangor FC",
       "date": "2026-11-28",
-      "time": "",
+      "time": "17:00",
       "venue": "Stadium Likas",
       "round": 8,
       "status": "FULL TIME",
@@ -1163,7 +1163,7 @@
   ],
   "about": "Portal komuniti Sabah FC. Bukan laman rasmi kelab.",
   "schemaVersion": 1,
-  "revision": "20261218-jdt-sabah-ft-bergson",
+  "revision": "20261218-sabah-fixture-venues",
   "playerProfiles": {
     "2": {
       "name": "ABDUL HANAFIE BIN TOKYO ABDUL HASIM",
@@ -1546,5 +1546,5 @@
       "country2": ""
     }
   },
-  "updatedAt": "2026-12-18T12:44:07.933Z"
+  "updatedAt": "2026-12-18T13:52:09.973Z"
 }
