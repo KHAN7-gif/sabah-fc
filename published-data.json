@@ -1103,11 +1103,11 @@
       "date": "2026-12-18",
       "home": "Johor Darul Ta'zim",
       "away": "Sabah FC",
-      "status": "LIVE",
-      "homeScore": 3,
+      "status": "FULL TIME",
+      "homeScore": 4,
       "awayScore": 0,
-      "reportedMatchClock": "81:29",
-      "liveScoreChecked": "20:11",
+      "reportedMatchClock": "",
+      "liveScoreChecked": "20:41",
       "events": [
         {
           "minute": "4′",
@@ -1140,7 +1140,7 @@
           "type": "yellow"
         }
       ],
-      "source": "Semakan manual Flashscore: tiga gol dan dua kad kuning setakat semakan. Minit mengikut Flashscore; pemberi assist tidak disenaraikan."
+      "source": "Skor tamat disemak melalui FotMob dan penjejak skor langsung. Butiran gol keempat bercanggah antara sumber; assist belum disahkan."
     }
   ],
   "teams": [
@@ -1157,7 +1157,7 @@
   ],
   "about": "Portal komuniti Sabah FC. Bukan laman rasmi kelab.",
   "schemaVersion": 1,
-  "revision": "jdt-sabah-20261218-events-2011",
+  "revision": "20261218-jdt-sabah-ft",
   "playerProfiles": {
     "2": {
       "name": "ABDUL HANAFIE BIN TOKYO ABDUL HASIM",
@@ -1540,5 +1540,5 @@
       "country2": ""
     }
   },
-  "updatedAt": "2026-12-18T12:11:12.772Z"
+  "updatedAt": "2026-12-18T12:41:35.516Z"
 }

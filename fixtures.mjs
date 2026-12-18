@@ -125,17 +125,48 @@ export const referenceFixtures=[
     "date": "2026-12-18",
     "home": "Johor Darul Ta'zim",
     "away": "Sabah FC",
-    "homeScore": 1,
+    "homeScore": 4,
     "awayScore": 0,
     "time": "17:30",
     "venue": "Stadium Sultan Ibrahim",
-    "status": "LIVE",
+    "status": "FULL TIME",
     "matchdaySpotlight": true,
-    "liveScoreChecked": "18:47",
-    "reportedMatchClock": "15:56",
+    "liveScoreChecked": "20:41",
+    "reportedMatchClock": "",
     "estimatedKickoff": "18:31",
-    "events": [{"minute":"4′","team":"Johor Darul Ta'zim","player":"Irazabal J.","type":"goal"}],
-    "source": "Skor dan jam diperiksa pada 18:47 MYT; masa mula dianggarkan daripada jam babak pertama. Gol minit 4 disemak pada Flashscore."
+    "events": [
+      {
+        "minute": "4′",
+        "team": "Johor Darul Ta'zim",
+        "player": "Irazabal J.",
+        "type": "goal"
+      },
+      {
+        "minute": "45+1′",
+        "team": "Sabah FC",
+        "player": "DINESH A/L RAJASINGAM",
+        "type": "yellow"
+      },
+      {
+        "minute": "45+3′",
+        "team": "Johor Darul Ta'zim",
+        "player": "Marcos Guilherme",
+        "type": "goal"
+      },
+      {
+        "minute": "60′",
+        "team": "Johor Darul Ta'zim",
+        "player": "Stoichkov",
+        "type": "goal"
+      },
+      {
+        "minute": "61′",
+        "team": "Johor Darul Ta'zim",
+        "player": "Nacho Méndez",
+        "type": "yellow"
+      }
+    ],
+    "source": "Skor tamat disemak melalui FotMob dan penjejak skor langsung. Butiran gol keempat bercanggah antara sumber; assist belum disahkan."
   },
   {
     "round": 12,
