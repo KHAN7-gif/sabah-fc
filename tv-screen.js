@@ -217,6 +217,10 @@
         schedule();
       },7000);
     }
+    region.addEventListener('focusin',()=>{
+      const stage=region.querySelector('.tv-fa-road-stage');
+      if(stage)stage.scrollIntoView({block:'nearest',inline:'nearest'});
+    });
     show(faRoadIndex);
     updatePause();
     dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);schedule();}));
