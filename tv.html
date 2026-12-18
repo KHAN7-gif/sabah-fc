@@ -10,24 +10,19 @@
 .tv-mode .tv-feature-compact .tv-hero-line>.tv-hero-score{-webkit-flex:0 0 1.5em;flex:0 0 1.5em;margin-left:.35em;text-align:right;white-space:nowrap;font-size:1.13em}
 @media (min-width:1920px){.tv-mode .tv-feature-compact .tv-hero-copy h1{font-size:62px}}
 </style><style>
-.tv-mode .tv-fa-road-stage{position:relative;width:100%;max-width:105.8vh;margin:0 auto}
-.tv-mode .tv-fa-road-control-space{display:block;height:48px;background:#14243e}
-.tv-mode .tv-fa-road-nav{position:absolute;left:50%;bottom:calc(2.65rem + 6px);transform:translateX(-50%);z-index:2;width:max-content;margin:0;background:#0b142cee}
-.tv-mode .tv-fa-road-nav button{min-width:38px;min-height:36px}
-.tv-mode .tv-fa-road-nav .tv-carousel-dot[aria-current=true]{background:#2779a9}
-.tv-mode .tv-fa-road-nav button:focus{outline:2px solid #dfefff;outline-offset:-2px}
-.tv-mode .tv-fa-road-card{display:block;box-sizing:border-box;width:100%;overflow:hidden;border:1px solid #3b526d;border-radius:14px;background:#14243e;color:#fff;text-decoration:none}
+.tv-mode .tv-fa-road-stage{position:relative;width:100%;margin:0}
+.tv-mode .tv-fa-road-card{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;min-height:53vh;box-sizing:border-box;padding:clamp(14px,2vw,35px) clamp(16px,3vw,55px) clamp(54px,7vh,76px);border:1px solid #82afde70;border-radius:20px;background:#172d54;background:linear-gradient(115deg,#151f3c,#243d70 56%,#1b5ca1);color:#fff}
 .tv-mode .tv-fa-road-card[hidden]{display:none!important}
-.tv-mode .tv-fa-road-card img{display:block;width:100%;max-width:100%;height:auto}
-.tv-mode .tv-fa-road-caption{min-height:2.65rem;box-sizing:border-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;padding:.65em .85em}
-.tv-mode .tv-fa-road-caption strong,.tv-mode .tv-fa-road-caption small{margin:.15em .25em}
-.tv-mode .tv-fa-road-caption small{color:#c1d1ea}
-.tv-mode a.tv-fa-road-card:hover,.tv-mode a.tv-fa-road-card:focus{outline:3px solid #a3dcff;outline-offset:2px;border-color:#a3dcff}
-</style><style>.tv-mode .tv-fixture-countdown[hidden]{display:none!important}.tv-mode .tv-next-hero-countdown{display:block;width:max-content;max-width:100%;padding:.32em .6em;border-radius:.5em;border:1px solid #5b88a8;background:#113654;color:#d4f0ff;font-size:.92em;font-weight:750;font-variant-numeric:tabular-nums;box-sizing:border-box}.tv-mode .tv-next-hero-countdown{margin:.55em 0}</style><style>
-.tv-mode .tv-hero-goals{align-self:center;min-width:0;margin:0 0 .5em;padding:.75em .85em;border:1px solid #6e9cc86b;border-radius:13px;background:#122645;color:#eff6ff}
-.tv-mode .tv-hero-goals-title{display:block;color:#bfe7ff;font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:.86em;margin:0 0 .35em}
-.tv-mode .tv-hero-goals ol{list-style:none;padding:0;margin:0}
-.tv-mode .tv-hero-goals li{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;min-width:0;padding:.35em 0;border-top:1px solid #87a9cf3d;line-height:1.2}
-.tv-mode .tv-hero-goals li>b{-webkit-flex:0 0 3em;flex:0 0 3em;color:#9be1ff;font-variant-numeric:tabular-nums}
-.tv-mode .tv-hero-goals li>span{min-width:0;font-weight:650}
-</style></head><body><div id="app"></div><script src="app.js?v=20261218-jdt-goals-tv" defer></script><script src="tv-screen.js?v=2.41-fa-full-frame" defer></script><script src="tree-goals-tv.js?v=9" defer></script><script src="watch-live-controls.js?v=1" defer></script></body></html>
+.tv-mode .tv-fa-road-caption{box-sizing:border-box;-webkit-flex:0 0 34%;flex:0 0 34%;min-width:0;padding-right:clamp(10px,2.2vw,36px)}
+.tv-mode .tv-fa-road-caption h3{margin:.30em 0;font-size:clamp(23px,3vw,49px);line-height:1.08}
+.tv-mode .tv-fa-road-caption p{margin:.6em 0;color:#d2e3fb}
+.tv-mode .tv-fa-road-caption .tv-fa-road-muted{font-size:.88em}
+.tv-mode .tv-fa-road-art{min-width:0;-webkit-flex:1;flex:1;margin:0;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center}
+.tv-mode .tv-fa-road-art img{display:block;max-width:100%;max-height:47vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 5px 20px #05112770}
+.tv-mode .tv-fa-road-nav{position:absolute;left:50%;bottom:clamp(8px,1.35vh,16px);transform:translateX(-50%);z-index:2;width:max-content;margin:0;background:#0b142cee}
+.tv-mode .tv-fa-road-nav button{min-width:36px;min-height:34px}
+.tv-mode .tv-fa-road-nav .tv-carousel-dot[aria-current=true]{background:#2779a9}
+.tv-mode .tv-fa-road-nav button:focus,.tv-mode .tv-fa-road-watch:focus{outline:2px solid #dfefff;outline-offset:2px}
+.tv-mode .tv-fa-road-watch{display:inline-flex;text-decoration:none;gap:.45em}
+@media(max-width:660px){.tv-mode .tv-fa-road-card{display:block}.tv-mode .tv-fa-road-caption{padding:0 0 12px}}
+</style><style>.tv-mode .tv-fixture-countdown[hidden]{display:none!important}.tv-mode .tv-next-hero-countdown{display:block;width:max-content;max-width:100%;padding:.32em .6em;border-radius:.5em;border:1px solid #5b88a8;background:#113654;color:#d4f0ff;font-size:.92em;font-weight:750;font-variant-numeric:tabular-nums;box-sizing:border-box}.tv-mode .tv-next-hero-countdown{margin:.55em 0}</style></head><body><div id="app"></div><script src="app.js?v=20261218-tv-trophy-fa-hero" defer></script><script src="tv-screen.js?v=2.41-fa-full-frame" defer></script><script src="tree-goals-tv.js?v=9" defer></script><script src="watch-live-controls.js?v=1" defer></script></body></html>
