@@ -77,14 +77,13 @@
 /* Per-image framing: follow the Sabah player, not the middle of the file. */
 .tv-mode .portal-page--home .tv-collection-shelf>[data-go="matches"]>.tv-collection-photo{object-position:34% 50%;object-view-box:inset(0 15% 0 0)}
 .tv-mode .portal-page--home .tv-collection-shelf>[data-go="tree-goals"]>.tv-collection-photo{object-position:58% 50%}
-.tv-mode .portal-page--home .tv-collection-shelf>[data-go="players"]>.tv-collection-photo{top:-21%;bottom:auto;height:158%;object-position:50% 50%}
 /* Silver Featured iconography without a dark badge behind the stroke. */
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile>.tv-hub-icon{color:#e0e6ef;background:none;filter:drop-shadow(0 1px 1px #0c10267a)}
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile.has-feature-photo>.tv-hub-icon{background:none;padding:0;width:clamp(20px,2.65vw,40px);height:clamp(20px,2.65vw,40px);inset:10px auto auto 10px;filter:drop-shadow(0 1px 3px #101828be)}
 /* Full-bleed artwork: use a shadow on letters only, no footer layer. */
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile:not([data-go="honor-roll"]){background:#222a38;border-color:#bfcad64d;border-top-color:#bec9d2}
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile.has-feature-photo:not([data-go="honor-roll"])::after{content:none}
-.tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile.has-feature-photo[data-go="players"]>.tv-collection-photo{object-position:57% 50%}
+.tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile.has-feature-photo[data-go="players"]>.tv-collection-photo{inset:0;width:100%;height:100%;object-position:51% 50%}
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile:not([data-go="honor-roll"])>b{color:#fff;text-shadow:0 1px 3px #101724,0 0 1px #101724}
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile:not([data-go="honor-roll"])>b>.tv-collection-credit{color:#fff;text-shadow:0 1px 3px #101724}
 /* Keep the Sabah FC attribution lower, without shifting card titles. */
