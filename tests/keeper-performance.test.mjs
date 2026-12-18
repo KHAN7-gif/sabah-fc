@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {summarizeKeeperPerformance} from '../keeper-performance.mjs';
+import {summarizeKeeperPerformance,rankKeeperConceded} from '../keeper-performance.mjs';
 const jdt={date:'2026-12-18',home:"Johor Darul Ta'zim",away:'Sabah FC',homeScore:4,awayScore:0,status:'FULL TIME',competition:'league'};
 const row={date:jdt.date,competition:'league',opponent:jdt.home,seconds:5400};
 test('Damien full match includes four conceded and no clean sheet',()=>{
@@ -31,4 +31,11 @@ test('verified league splits attribute both Kuching goals and the Star City goal
  assert.equal(summarizeKeeperPerformance([damien],[kuching,star],'league',31).goalsConceded,0);
  assert.equal(summarizeKeeperPerformance([split],[kuching,star],'fa',22).goalsConceded,null);
  assert.equal(summarizeKeeperPerformance([split],[{...kuching,awayScore:1}],'league',22).goalsConceded,null);
+});
+
+test('rank by verified goals per 90 minutes, with missing data unranked',()=>{
+ const first={...jdt,date:'2026-12-17',homeScore:1};
+ const keepers=[{p:{number:22},records:[row]},{p:{number:31},records:[{...row,date:first.date},{...row,date:'2026-12-19'}]},{p:{number:1},records:[]}];
+ const ranked=rankKeeperConceded(keepers,[first,jdt]);
+ assert.deepEqual(ranked.map(r=>[r.p.number,r.value,r.minutes]),[[31,'1.00',90],[22,'4.00',90],[1,null,0]]);
 });
