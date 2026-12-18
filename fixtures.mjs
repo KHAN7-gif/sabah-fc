@@ -130,7 +130,7 @@ export const referenceFixtures=[
     "time": "17:30",
     "venue": "Stadium Sultan Ibrahim",
     "status": "LIVE",
-    "externalLiveUrl": "https://www.808fubo30.com/football/3045699-johor-darul-takzim-vs-sabah.html",
+    "matchdaySpotlight": true,
     "source": "Sepak mula dilaporkan sudah berlangsung pada 18:38 MYT. Minit sepak mula dan skor belum disahkan."
   },
   {
