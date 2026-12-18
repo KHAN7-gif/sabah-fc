@@ -1,3 +1,28 @@
+// LS11: official MFL player box score (reported minutes, without added stoppage time).
+// https://www.malaysianfootballleague.com/Home/Sport?&WHurl=%2Fcompetition%2F2393%2Fmatch%2F418877%2Fboxscore%3F
+const jdtMatchday11Records = Object.fromEntries([
+ ["DAMIENCHIENKHAILIM",90],
+ ["DINESHALRAJASINGAM",45],
+ ["JOSEANGELALONSOMARTIN",90],
+ ["DANEJAMESINGHAM",90],
+ ["DOMINICJUNJINTAN",90],
+ ["ENRIQUELOPEZFERNANDEZ",90],
+ ["MOHDSHAHRULNIZAMABDULLAH",45],
+ ["OSKARIJOHANNESKEKKONEN",84],
+ ["JUNGBINPARK",58],
+ ["ABDULHALIMBINSAARI",45],
+ ["GONZALOIGNACIODIRENZO",90],
+ ["JUANFLERE",0],
+ ["ABDULHANAFIEBINTOKYOABDULHASIM",45],
+ ["RAWILSONBATUIL",45],
+ ["ROZACKLYEYANAM",0],
+ ["MUHAMMADFARHANBINROSLAN",0],
+ ["MOHAMMADFAYADHBINMOHDZULKIFLIAMIN",45],
+ ["MUHAMMADFAKRULIMANBINNASZARI",6],
+ ["RUSDIBINROSLAN",0],
+ ["DARRENYEEDENGLOK",32]
+].map(([name,minutes])=>[name,{date:'2026-12-18',opponent:"Johor Darul Ta'zim",round:11,competition:'league',seconds:minutes*60,goals:0,assists:0,yellow:name==='DINESHALRAJASINGAM'?1:0,red:0}]));
+
 // MFL matchday 10 player minutes supplied by the user; retain the reported integer minutes.
 const klCityMatchday10Records = Object.fromEntries([
  ["JUANFLERE",90],
@@ -465,9 +490,10 @@ export function playingTimeRecords(player) {
  const name=String(player.name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
  const records=name==='RUSDIBINROSLAN'?rusdiRecords:name==='ROZACKLYEYANAM'?rozacklyeRecords:name==='MOHDSHAHRULNIZAMABDULLAH'?shahrulnizamRecords:name==='MUHAMMADFAKRULIMANBINNASZARI'?fakrulRecords:name==='DOMINICJUNJINTAN'?dominicRecords:name==='JUANFLERE'?juanRecords:name==='DANEJAMESINGHAM'?daneRecords:name==='DARRENYEEDENGLOK'?darrenRecords:name==='DAMIENCHIENKHAILIM'?damienRecords:name==='DINESHALRAJASINGAM'?dineshRecords:name==='JOSEANGELALONSOMARTIN'?joseRecords:name==='SHOYAMAMOTO'?shoRecords:name==='ABDULHALIMBINSAARI'?halimRecords:name==='MOHAMMADFAYADHBINMOHDZULKIFLIAMIN'?fayadhRecords:name==='MUHAMMADFARHANBINROSLAN'?farhanRecords:name==='JUNGBINPARK'?jungbinRecords:name==='MIGUELANGELGARRIDOCIFUENTES'?miguelRecords:name==='MOHAMADRAMZIMUSTAKIM'?ramziRecords:name==='ABDULHANAFIEBINTOKYOABDULHASIM'?hanafieRecords:name==='OSKARIJOHANNESKEKKONEN'?oskariRecords:name==='GONZALOIGNACIODIRENZO'?gonzaloRecords:name==='RAWILSONBATUIL'?rawilsonRecords:name.includes('ENRIQUELOPEZ')?enriqueRecords:/FADZRULDAN(?:E|IE)L/.test(name)&&name.includes('MOHDNIZAM')?danelRecords:[];
  const fa=Object.entries(faPlayingTime).find(([fullName])=>fullName.replace(/[^A-Z]/g,'')===name)?.[1]||[];
+ const jdt=jdtMatchday11Records[name];
  const klCity=klCityMatchday10Records[name];
  const melaka=melakaMatchday9Records[name];
- return [...(klCity?[klCity]:[]),...(melaka?[melaka]:[]),...records,...fa].map(r=>({...r}));
+ return [...(jdt?[jdt]:[]),...(klCity?[klCity]:[]),...(melaka?[melaka]:[]),...records,...fa].map(r=>({...r}));
 }
 export function playingTimeSummary(records) {
  const seconds=records.reduce((sum,r)=>sum+(r.seconds??0),0);
