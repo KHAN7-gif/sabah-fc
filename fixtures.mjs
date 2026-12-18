@@ -131,6 +131,7 @@ export const referenceFixtures=[
     "venue": "Stadium Sultan Ibrahim",
     "status": "POSTPONED",
     "delayReason": "weather",
+    "externalLiveUrl": "https://www.808fubo30.com/football/3045699-johor-darul-takzim-vs-sabah.html",
     "source": "Jadual asal: JDT FC. Paparan skor pada 17:42 MYT menunjukkan sepak mula tertangguh kerana cuaca buruk; masa baharu belum disahkan."
   },
   {
