@@ -70,9 +70,9 @@ export function renderTvHub(section,d){
 
   // The two official bracket graphics are different seasons. Only the played final has video.
   const extras=section==='home'?shelf('Featured',[
-    tile('matches','Matches','All results and fixtures',0),tile('standing','Table','League standings',0),tile('players','Player Profiles','Meet the squad',1),
-    tile('stats','Stats','Team and player numbers',2),tile('tree-goals','Tree Goals','Goals and assists',3),
-    tile('honor-roll','Honor Roll','Club achievements',4)
+    tile('matches','Matches','All results and fixtures',0),tile('standing','Table','League standings',0),tile('players','Players','Meet the squad',1),
+    tile('stats','Stats','Team and player numbers',2),tile('tree-goals','Goals','Goals and assists',3),
+    tile('honor-roll','Honours','Club achievements',4)
   ].join(''),'tv-collection-shelf')+shelf('Featured Players',d.featuredPlayers.map(p=>player(p,true)).join(''),'tv-player-shelf tv-featured-player-grid')+shelf('All Clubs',teams,'tv-club-shelf'):'';
   return '<div class="tv-hub'+(section==='matches'?' tv-matches-grid':'')+'">'+(section==='home'?hero:'')+shelf('Live',live.map(match).join(''),'tv-match-shelf')+shelf('Upcoming Matches',upcoming.slice(0,section==='home'?6:undefined).map(m=>match(m,false,true)).join(''),'tv-match-shelf')+shelf('Past Matches',past.slice(0,section==='home'?8:undefined).map(m=>match(m,true,true)).join(''),'tv-match-shelf') +extras+shelf('Delayed / Postponed',d.postponed.filter(m=>section==='matches'||m.date===new Date(Date.now()+8*3600000).toISOString().slice(0,10)).map(match).join(''),'tv-match-shelf')+'</div>';
 }
