@@ -185,31 +185,43 @@
       update();
     }
   }
-  let faRoadIndex=0;
+  let faRoadIndex=0, faRoadPaused=false, faRoadTimer;
   function mountFaRoad(){
+    clearTimeout(faRoadTimer);
     const region=app.querySelector('.tv-fa-road');
     if(!region)return;
     const slides=[...region.querySelectorAll('[data-fa-road-slide]')];
-    const counter=region.querySelector('[data-fa-road-position]');
-    if(!slides.length||!counter)return;
-    const show=(next)=>{
+    const dots=[...region.querySelectorAll('[data-fa-road-select]')];
+    const pause=region.querySelector('[data-fa-road-pause]');
+    if(slides.length<2||dots.length!==slides.length||!pause)return;
+    function show(next){
       faRoadIndex=(next+slides.length)%slides.length;
       slides.forEach((slide,i)=>{slide.hidden=i!==faRoadIndex;});
-      counter.textContent=(faRoadIndex+1)+' / '+slides.length;
-    };
-    show(faRoadIndex);
-    for(const button of region.querySelectorAll('[data-fa-road-step]')){
-      button.addEventListener('click',()=>show(faRoadIndex+Number(button.dataset.faRoadStep)));
+      dots.forEach((dot,i)=>{if(i===faRoadIndex)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
     }
-    region.addEventListener('keydown',e=>{
-      if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
-      show(faRoadIndex+(e.key==='ArrowRight'?1:-1));
-      if(e.target.matches('[data-fa-road-slide]')){
-        region.querySelector('[data-fa-road-step="1"]').focus({preventScroll:true});
-      }
-      e.preventDefault();
-      e.stopPropagation();
-    });
+    function updatePause(){
+      const label=(faRoadPaused?'Play':'Pause')+' automatic Piala FA slides';
+      pause.setAttribute('aria-label',label);
+      pause.title=label;
+      pause.querySelector('span').textContent=faRoadPaused?'▶':'Ⅱ';
+    }
+    function schedule(){
+      clearTimeout(faRoadTimer);
+      if(faRoadPaused)return;
+      faRoadTimer=setTimeout(()=>{
+        if(!region.isConnected)return;
+        const box=region.querySelector('.tv-fa-road-stage').getBoundingClientRect(),viewport=main()?.getBoundingClientRect();
+        const visible=viewport&&Math.min(box.bottom,viewport.bottom)-Math.max(box.top,viewport.top)>box.height/2;
+        const focusedPoster=slides.some(slide=>slide.contains(document.activeElement));
+        if(visible&&!focusedPoster&&!document.hidden&&!open&&!document.querySelector('.tv-highlight-dialog[open]'))show(faRoadIndex+1);
+        schedule();
+      },7000);
+    }
+    show(faRoadIndex);
+    updatePause();
+    dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);schedule();}));
+    pause.addEventListener('click',()=>{faRoadPaused=!faRoadPaused;updatePause();schedule();});
+    schedule();
   }
   function decorate() {
     const nav=side();
