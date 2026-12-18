@@ -1116,6 +1116,12 @@
           "type": "goal"
         },
         {
+          "minute": "4′",
+          "team": "Johor Darul Ta'zim",
+          "player": "Héctor Hevel",
+          "type": "assist"
+        },
+        {
           "minute": "45+1′",
           "team": "Sabah FC",
           "player": "DINESH A/L RAJASINGAM",
@@ -1128,10 +1134,22 @@
           "type": "goal"
         },
         {
+          "minute": "45+3′",
+          "team": "Johor Darul Ta'zim",
+          "player": "Stoichkov",
+          "type": "assist"
+        },
+        {
           "minute": "60′",
           "team": "Johor Darul Ta'zim",
           "player": "Stoichkov",
           "type": "goal"
+        },
+        {
+          "minute": "60′",
+          "team": "Johor Darul Ta'zim",
+          "player": "Héctor Hevel",
+          "type": "assist"
         },
         {
           "minute": "61′",
@@ -1146,7 +1164,7 @@
           "type": "goal"
         }
       ],
-      "source": "Skor tamat dan gol Bérgson pada minit ke-84 mengikut FotMob; kad dan minit gol pertama mengikut Flashscore. Assist belum disahkan.",
+      "source": "Skor tamat dan gol Bérgson pada minit ke-84 mengikut FotMob; kad dan minit gol pertama mengikut Flashscore. MFL merekodkan Hevel (2) dan Stoichkov (1); urutan assist disahkan dalam laporan Utusan Malaysia, 18 Dis 2026.",
       "actualKickoff": "18:30",
       "videoUrl": "https://youtu.be/4BU-TT76dPM?is=zuD2uxZOiIJ6tAAR"
     }
@@ -1165,7 +1183,7 @@
   ],
   "about": "Portal komuniti Sabah FC. Bukan laman rasmi kelab.",
   "schemaVersion": 1,
-  "revision": "20261219-jdt-astro-highlights",
+  "revision": "20261219-jdt-ls11-assists",
   "playerProfiles": {
     "2": {
       "name": "ABDUL HANAFIE BIN TOKYO ABDUL HASIM",
@@ -1548,5 +1566,5 @@
       "country2": ""
     }
   },
-  "updatedAt": "2026-12-18T16:52:47.833Z"
+  "updatedAt": "2026-12-18T18:21:05.444Z"
 }
