@@ -4,13 +4,15 @@
   const isTv = document.documentElement.classList.contains('tv-mode') ||
     /SabahFCTV|Android TV|\b(?:AFT[A-Z0-9]*|GoogleTV)\b/i.test(navigator.userAgent || '');
   if (!isTv) return;
-  const control = '[data-watch-live][href]';
+  const control = '[data-watch-live][href], [data-tv-youtube][href]';
   const urlFor = target => {
     const link = target?.closest?.(control);
     if (!link || link.closest('[hidden],[inert]') || link.getAttribute('aria-disabled') === 'true') return '';
     try {
       const u = new URL(link.href);
-      return u.protocol === 'https:' && !u.username && !u.password ? u.href : '';
+      if (u.protocol !== 'https:' || u.username || u.password) return '';
+      if (link.hasAttribute('data-tv-youtube') && (u.hostname !== 'www.youtube.com' || u.pathname !== '/watch' || !/^[A-Za-z0-9_-]{11}$/.test(u.searchParams.get('v') || ''))) return '';
+      return u.href;
     } catch { return ''; }
   };
   const confirmKeys = new Set(['Enter','NumpadEnter','Select','Accept','OK',' ','Spacebar']);
@@ -35,15 +37,20 @@
   // Return the existing handoff value to their native browser launcher.
   function bindNativeRemote() {
     const remote = window.SabahTVRemote;
-    if (!remote || typeof remote.activate !== 'function' || remote.watchLiveBound) return;
+    if (!remote || typeof remote.activate !== 'function') return false;
+    if (remote.watchLiveBound) return true;
     const original = remote.activate;
     remote.activate = function (...args) {
       const url = urlFor(document.activeElement) || urlFor(document.querySelector('.tv-focused'));
       return url ? 'external:' + url : original.apply(this, args);
     };
     remote.watchLiveBound = true;
+    return true;
   }
   document.addEventListener('focusin', bindNativeRemote);
   window.addEventListener('load', bindNativeRemote);
-  bindNativeRemote();
+  if (!bindNativeRemote()) {
+    let tries=0;
+    const pending=setInterval(()=>{if(bindNativeRemote()||++tries>=20)clearInterval(pending);},500);
+  }
 })();
