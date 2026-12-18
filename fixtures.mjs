@@ -133,7 +133,7 @@ export const referenceFixtures=[
     "matchdaySpotlight": true,
     "liveScoreChecked": "20:41",
     "reportedMatchClock": "",
-    "estimatedKickoff": "18:31",
+    "actualKickoff": "18:30",
     "events": [
       {
         "minute": "4′",
