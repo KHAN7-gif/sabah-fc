@@ -60,19 +60,15 @@ export function rankGoalContributions(roster, totals, competition = 'all') {
 }
 
 
-// All shows at most one badge per player, from the most recent eligible match.
-export function latestSabahGoalIncrements(roster, matches, competition = 'all') {
+// All shows each player's most recent scoring match, even if Sabah played since.
+export function lastSabahScoringMatchBadges(roster, matches, competition = 'all') {
   if (competition !== 'all') return {};
   const sabah = team => normalizeName(team) === 'SABAHFC';
   const eligible = matches.filter(m => m.date && ['LIVE','FULL TIME'].includes(m.status) &&
     sabah(m.home) !== sabah(m.away))
     .sort((a,b)=>(b.date+' '+(b.time||'')).localeCompare(a.date+' '+(a.time||'')));
-  const seen = new Set();
   const badges = new Map();
   for (const match of eligible) {
-    const comp = match.competition || 'league';
-    if (seen.has(comp)) continue;
-    seen.add(comp);
     const opponent = sabah(match.home) ? match.away : match.home;
     const {players} = calculatePlayerStats(roster,[match]);
     for (const [key,p] of Object.entries(players)) {

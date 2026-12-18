@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculatePlayerStats, latestSabahGoalIncrements } from '../player-statistics.mjs';
+import { calculatePlayerStats, lastSabahScoringMatchBadges } from '../player-statistics.mjs';
 const roster = [
   { key:'20', number:20, name:'Mohd Fadzrul Danel bin Mohd Nizam', aliases:['MOHD FADZRUL DANIEL BIN MOHD NIZAM'] },
   { key:'18', number:18, name:'Abdul Halim bin Saari', aliases:['Halim Saari'] },
@@ -64,17 +64,19 @@ test('G+A ranking prioritizes goals then assists regardless of combined total',(
 });
 
 
-test('All badges use the latest match per competition and only one per scorer',()=>{
+test('All badges keep every player’s latest scoring match, even after a scoreless match',()=>{
  const squad=[{key:'a',name:'Player A'},{key:'b',name:'Player B'}];
  const goal=(player,team='Sabah FC')=>({type:'goal',player,team});
  const league={date:'2026-12-05',home:'Sabah FC',away:'Melaka FC',status:'FULL TIME',competition:'league',events:[goal('Player A'),goal('Player A'),goal('Player B','Melaka FC')]};
  const fa={date:'2026-12-07',home:'Selangor FC',away:'Sabah FC',status:'FULL TIME',competition:'fa',events:[goal('Player B')]};
  const next={...league,date:'2026-12-20',status:'SCHEDULED',events:[]};
  const blank={...league,date:'2026-12-18',away:'JDT',events:[goal('Player A','JDT')]};
+ const pastWithoutOneScorer={...blank,away:'Penang FC',events:[goal('Player A')]};
+ assert.deepEqual(lastSabahScoringMatchBadges(squad,[fa,league,pastWithoutOneScorer]),{a:{goals:1,opponent:'Penang FC'},b:{goals:1,opponent:'Selangor FC'}});
  const newer={...blank,away:'Star City FC',events:[goal('Player A'),goal('Player A'),goal('Player B')]};
- assert.deepEqual(latestSabahGoalIncrements(squad,[next,fa,league,league]),{b:{goals:1,opponent:'Selangor FC'},a:{goals:2,opponent:'Melaka FC'}});
- assert.deepEqual(latestSabahGoalIncrements(squad,[next,fa,league,blank]),{b:{goals:1,opponent:'Selangor FC'}});
- assert.deepEqual(latestSabahGoalIncrements(squad,[next,fa,league,newer]),{a:{goals:2,opponent:'Star City FC'},b:{goals:1,opponent:'Star City FC'}});
- assert.deepEqual(latestSabahGoalIncrements(squad,[next,fa,league,newer],'league'),{});
- assert.deepEqual(latestSabahGoalIncrements(squad,[next,fa,league,newer],'fa'),{});
+ assert.deepEqual(lastSabahScoringMatchBadges(squad,[next,fa,league,league]),{b:{goals:1,opponent:'Selangor FC'},a:{goals:2,opponent:'Melaka FC'}});
+ assert.deepEqual(lastSabahScoringMatchBadges(squad,[next,fa,league,blank]),{b:{goals:1,opponent:'Selangor FC'},a:{goals:2,opponent:'Melaka FC'}});
+ assert.deepEqual(lastSabahScoringMatchBadges(squad,[next,fa,league,newer]),{a:{goals:2,opponent:'Star City FC'},b:{goals:1,opponent:'Star City FC'}});
+ assert.deepEqual(lastSabahScoringMatchBadges(squad,[next,fa,league,newer],'league'),{});
+ assert.deepEqual(lastSabahScoringMatchBadges(squad,[next,fa,league,newer],'fa'),{});
 });
