@@ -1021,3 +1021,7 @@ footer{line-height:1.7}
 .language-dropdown .language-options{position:absolute;right:0;top:calc(100% + 8px);min-width:165px;background:#142b50;border:1px solid #526b90;border-radius:12px;padding:5px;box-shadow:0 8px 24px #0005;z-index:101}
 .language-dropdown .language-options button{display:block;width:100%;text-align:left;padding:10px;white-space:nowrap;color:white;background:transparent;border:0;border-radius:8px}
 .language-dropdown .language-options button[aria-pressed=true]{background:#24548a}
+
+.stats-goal-delta{display:flex;align-items:center;justify-content:flex-end;gap:.28em;margin-top:.33em;color:#86efac!important;font-size:clamp(11px,.47em,20px)!important;line-height:1;font-weight:750;white-space:nowrap}
+.stats-goal-delta .stats-delta-crest{width:1.1em;height:1.1em;flex:0 0 1.1em}.stats-goal-delta .stats-delta-crest img{width:100%;height:100%;object-fit:contain}
+.portal-page .stats-leader-score .stats-goal-delta,.portal-page .stats-leader-score .stats-goal-delta span{color:#86efac!important;font-size:inherit}.portal-page .stats-leader-score .stats-goal-delta{font-size:14px!important;margin-top:0}

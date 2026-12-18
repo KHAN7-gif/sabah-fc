@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculatePlayerStats } from '../player-statistics.mjs';
+import { calculatePlayerStats, latestSabahGoalIncrements } from '../player-statistics.mjs';
 const roster = [
   { key:'20', number:20, name:'Mohd Fadzrul Danel bin Mohd Nizam', aliases:['MOHD FADZRUL DANIEL BIN MOHD NIZAM'] },
   { key:'18', number:18, name:'Abdul Halim bin Saari', aliases:['Halim Saari'] },
@@ -61,4 +61,18 @@ test('G+A ranking prioritizes goals then assists regardless of combined total',(
  const roster=['A','B','C'].map(name=>({name,rosterKey:name}));
  const totals={players:{A:{all:{goals:2,assists:0}},B:{all:{goals:1,assists:5}},C:{all:{goals:2,assists:1}}}};
  assert.deepEqual(rankGoalContributions(roster,totals).map(x=>[x.p.name,x.value]),[['C',3],['A',2],['B',6]]);
+});
+
+
+test('latest goals badge counts only Sabah goals in the newest match for the selected competition',()=>{
+ const squad=[{key:'a',name:'Player A'},{key:'b',name:'Player B'}];
+ const goal=(player,team='Sabah FC')=>({type:'goal',player,team});
+ const league={date:'2026-12-05',home:'Sabah FC',away:'Melaka FC',status:'FULL TIME',competition:'league',events:[goal('Player A'),goal('Player A'),goal('Player B','Melaka FC')]};
+ const fa={date:'2026-12-07',home:'Selangor FC',away:'Sabah FC',status:'FULL TIME',competition:'fa',events:[goal('Player B')]};
+ const next={...league,date:'2026-12-20',status:'SCHEDULED',events:[]};
+ const blank={...league,date:'2026-12-18',away:'JDT',events:[goal('Player A','JDT')]};
+ assert.deepEqual(latestSabahGoalIncrements(squad,[next,fa,league,league]),{b:{goals:1,opponent:'Selangor FC'}});
+ assert.deepEqual(latestSabahGoalIncrements(squad,[next,fa,league,league],'league'),{a:{goals:2,opponent:'Melaka FC'}});
+ assert.deepEqual(latestSabahGoalIncrements(squad,[next,fa,league,blank]),{});
+ assert.deepEqual(latestSabahGoalIncrements(squad,[next,fa,league,blank],'fa'),{b:{goals:1,opponent:'Selangor FC'}});
 });

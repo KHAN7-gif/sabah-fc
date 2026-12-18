@@ -58,3 +58,17 @@ export function rankGoalContributions(roster, totals, competition = 'all') {
     return { p, goals, assists, value: goals + assists };
   }).filter(row => row.value > 0).sort((a,b) => b.goals-a.goals || b.assists-a.assists || String(a.p.name).localeCompare(String(b.p.name)));
 }
+
+
+// The badge represents the newest played match in the selected competition.
+export function latestSabahGoalIncrements(roster, matches, competition = 'all') {
+  const sabah = team => normalizeName(team) === 'SABAHFC';
+  const latest = matches.filter(m => m.date && ['LIVE','FULL TIME'].includes(m.status) &&
+    sabah(m.home) !== sabah(m.away) && (competition === 'all' || (m.competition || 'league') === competition))
+    .sort((a,b)=>(b.date+' '+(b.time||'')).localeCompare(a.date+' '+(a.time||'')))[0];
+  if (!latest) return {};
+  const opponent = sabah(latest.home) ? latest.away : latest.home;
+  const {players} = calculatePlayerStats(roster,[latest]);
+  return Object.fromEntries(Object.entries(players).filter(([,p])=>p.all.goals>0)
+    .map(([key,p])=>[key,{goals:p.all.goals,opponent}]));
+}
