@@ -508,3 +508,14 @@ export function rankPlayingTime(players, competition='all') {
  }).filter(row=>row.seconds>0)
   .sort((a,b)=>b.seconds-a.seconds||String(a.p.name).localeCompare(String(b.p.name)));
 }
+
+
+// Use the last appearance only. Unknown minutes must not look like a verified count.
+export function lastPlayingMinutesBadge(player, competition='all') {
+ if(competition!=='all')return null;
+ const latest=playingTimeRecords(player).filter(row=>row.seconds>0||row.appeared)
+   .sort((a,b)=>b.date.localeCompare(a.date))[0];
+ if(!latest||!(latest.seconds>0))return null;
+ const minutes=Number(durationLabel(latest.seconds));
+ return minutes>0?{minutes,opponent:latest.opponent}:null;
+}

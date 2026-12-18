@@ -60,20 +60,22 @@ export function rankGoalContributions(roster, totals, competition = 'all') {
 }
 
 
-// All shows each player's most recent scoring match, even if Sabah played since.
-export function lastSabahScoringMatchBadges(roster, matches, competition = 'all') {
-  if (competition !== 'all') return {};
-  const sabah = team => normalizeName(team) === 'SABAHFC';
-  const eligible = matches.filter(m => m.date && ['LIVE','FULL TIME'].includes(m.status) &&
-    sabah(m.home) !== sabah(m.away))
+// All shows each player's latest contributing match, independently for each metric.
+export function lastSabahContributionBadges(roster,matches,competition='all') {
+  const fields=['goals','assists','yellow','red'];
+  const badges=Object.fromEntries(fields.map(field=>[field,new Map()]));
+  if(competition!=='all')return Object.fromEntries(fields.map(field=>[field,{}]));
+  const sabah=team=>normalizeName(team)==='SABAHFC';
+  const eligible=matches.filter(m=>m.date&&['LIVE','FULL TIME'].includes(m.status)&&sabah(m.home)!==sabah(m.away))
     .sort((a,b)=>(b.date+' '+(b.time||'')).localeCompare(a.date+' '+(a.time||'')));
-  const badges = new Map();
-  for (const match of eligible) {
-    const opponent = sabah(match.home) ? match.away : match.home;
-    const {players} = calculatePlayerStats(roster,[match]);
-    for (const [key,p] of Object.entries(players)) {
-      if (p.all.goals > 0 && !badges.has(key)) badges.set(key,{goals:p.all.goals,opponent});
+  for(const match of eligible){
+    const opponent=sabah(match.home)?match.away:match.home;
+    const {players}=calculatePlayerStats(roster,[match]);
+    for(const [key,p] of Object.entries(players)){
+      for(const field of fields)if(p.all[field]>0&&!badges[field].has(key))badges[field].set(key,{[field]:p.all[field],opponent});
     }
   }
-  return Object.fromEntries(badges);
+  return Object.fromEntries(fields.map(field=>[field,Object.fromEntries(badges[field])]));
 }
+export const lastSabahScoringMatchBadges=(roster,matches,competition='all')=>
+  lastSabahContributionBadges(roster,matches,competition).goals;

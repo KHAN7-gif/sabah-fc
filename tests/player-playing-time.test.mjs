@@ -56,3 +56,11 @@ test('MFL LS11 records every listed Sabah player once and includes bookings',()=
  assert.equal(rows.filter(r=>r.seconds>0).length,16);
  assert.equal(rows.reduce((sum,r)=>sum+r.seconds,0),990*60);
 });
+
+test('All minutes badge follows the latest appearance, not a later unused bench listing',async()=>{
+ const {lastPlayingMinutesBadge}=await import('../player-playing-time.mjs');
+ assert.deepEqual(lastPlayingMinutesBadge({name:'DAMIEN CHIEN KHAI LIM'}),{minutes:90,opponent:"Johor Darul Ta'zim"});
+ assert.deepEqual(lastPlayingMinutesBadge({name:'JUAN FLERE'}),{minutes:90,opponent:'Kuala Lumpur City FC'});
+ assert.equal(lastPlayingMinutesBadge({name:'DAMIEN CHIEN KHAI LIM'},'league'),null);
+ assert.equal(lastPlayingMinutesBadge({name:'NOT A PLAYER'}),null);
+});
