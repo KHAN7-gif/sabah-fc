@@ -89,16 +89,25 @@ test('last assist is independent of last goal; no badges outside All',()=>{
  const scoreless={...older,date:'2026-12-18',away:'JDT',events:[]};
  assert.deepEqual(lastSabahContributionBadges(squad,[goal,scoreless,older]),{
   goals:{a:{goals:1,opponent:'Penang FC'}},
-  assists:{b:{assists:1,opponent:'Penang FC'},a:{assists:2,opponent:'Melaka FC'}},yellow:{},red:{}
+  assists:{b:{assists:1,opponent:'Penang FC'},a:{assists:2,opponent:'Melaka FC'}},yellow:{},red:{},ga:{a:{ga:1,opponent:'Penang FC'},b:{ga:1,opponent:'Penang FC'}}
  });
- assert.deepEqual(lastSabahContributionBadges(squad,[older,goal],'league'),{goals:{},assists:{},yellow:{},red:{}});
+ assert.deepEqual(lastSabahContributionBadges(squad,[older,goal],'league'),{goals:{},assists:{},yellow:{},red:{},ga:{}});
 });
 
 test('yellow and red preserve independent latest opponents and never show an opponent booking',()=>{
  const squad=[{key:'a',name:'Player A'}];
  const yellow={date:'2026-12-05',home:'Sabah FC',away:'Melaka FC',status:'FULL TIME',events:[{type:'yellow',team:'Sabah FC',player:'Player A'}]};
  const noRed={date:'2026-12-18',home:'JDT',away:'Sabah FC',status:'FULL TIME',events:[{type:'red',team:'JDT',player:'Player A'}]};
- assert.deepEqual(lastSabahContributionBadges(squad,[yellow,noRed]),{goals:{},assists:{},yellow:{a:{yellow:1,opponent:'Melaka FC'}},red:{}});
+ assert.deepEqual(lastSabahContributionBadges(squad,[yellow,noRed]),{goals:{},assists:{},yellow:{a:{yellow:1,opponent:'Melaka FC'}},red:{},ga:{}});
  const red={...noRed,events:[{type:'red',team:'Sabah FC',player:'Player A'}]};
  assert.deepEqual(lastSabahContributionBadges(squad,[yellow,red]).red,{a:{red:1,opponent:'JDT'}});
+});
+
+test('G+A combines goals and assists in one match, never across opponents',()=>{
+ const squad=[{key:'a',name:'Player A'},{key:'b',name:'Player B'}];
+ const event=(type,player)=>({type,player,team:'Sabah FC'});
+ const first={date:'2026-12-05',home:'Sabah FC',away:'Melaka FC',status:'FULL TIME',events:[event('goal','Player A'),event('goal','Player A'),event('assist','Player B')]};
+ const later={...first,date:'2026-12-18',away:'JDT',events:[event('assist','Player A'),event('goal','Player B'),event('assist','Player B')]};
+ assert.deepEqual(lastSabahContributionBadges(squad,[first,later]).ga,{a:{ga:1,opponent:'JDT'},b:{ga:2,opponent:'JDT'}});
+ assert.deepEqual(lastSabahContributionBadges(squad,[first,later],'league').ga,{});
 });

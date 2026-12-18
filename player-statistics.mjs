@@ -62,7 +62,7 @@ export function rankGoalContributions(roster, totals, competition = 'all') {
 
 // All shows each player's latest contributing match, independently for each metric.
 export function lastSabahContributionBadges(roster,matches,competition='all') {
-  const fields=['goals','assists','yellow','red'];
+  const fields=['goals','assists','yellow','red','ga'];
   const badges=Object.fromEntries(fields.map(field=>[field,new Map()]));
   if(competition!=='all')return Object.fromEntries(fields.map(field=>[field,{}]));
   const sabah=team=>normalizeName(team)==='SABAHFC';
@@ -72,7 +72,8 @@ export function lastSabahContributionBadges(roster,matches,competition='all') {
     const opponent=sabah(match.home)?match.away:match.home;
     const {players}=calculatePlayerStats(roster,[match]);
     for(const [key,p] of Object.entries(players)){
-      for(const field of fields)if(p.all[field]>0&&!badges[field].has(key))badges[field].set(key,{[field]:p.all[field],opponent});
+      const values={...p.all,ga:p.all.goals+p.all.assists};
+      for(const field of fields)if(values[field]>0&&!badges[field].has(key))badges[field].set(key,{[field]:values[field],opponent});
     }
   }
   return Object.fromEntries(fields.map(field=>[field,Object.fromEntries(badges[field])]));
