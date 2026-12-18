@@ -184,6 +184,26 @@
       update();
     }
   }
+  let featuredHeightObserver;
+  let syncFeaturedHeight=()=>{};
+  window.addEventListener('resize',()=>syncFeaturedHeight(),{passive:true});
+  function matchFeaturedHeight(){
+    featuredHeightObserver?.disconnect();
+    syncFeaturedHeight=()=>{};
+    const strip=app.querySelector('.portal-page--home .tv-collection-shelf');
+    const player=app.querySelector('.portal-page--home .tv-featured-player-grid>.tv-player-tile');
+    if(!strip||!player)return;
+    syncFeaturedHeight=()=>{
+      if(!strip.isConnected||!player.isConnected)return;
+      const height=player.getBoundingClientRect().height;
+      if(height>0)strip.style.setProperty('--tv-featured-matched-height',Math.round(height*100)/100+'px');
+    };
+    syncFeaturedHeight();
+    if(typeof ResizeObserver==='function'){
+      featuredHeightObserver=new ResizeObserver(syncFeaturedHeight);
+      featuredHeightObserver.observe(player);
+    }
+  }
   function decorate() {
     const nav=side();
     if(!nav.length || previous===nav[0])return;
@@ -191,6 +211,7 @@
     enhanceAbout();
     mountCarousel();
     mountFeaturedPeek();
+    matchFeaturedHeight();
     mountSabahPlayBrand();
     nav[0].parentElement.id='tv-floating-nav';
     nav[0].parentElement.setAttribute('aria-label','TV navigation');
