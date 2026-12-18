@@ -87,7 +87,8 @@
 /* Full-bleed artwork: use a shadow on letters only, no footer layer. */
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile:not([data-go="honor-roll"]){background:#222a38;border-color:#bfcad64d;border-top-color:#bec9d2}
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile.has-feature-photo:not([data-go="honor-roll"])::after{content:none}
-.tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile.has-feature-photo[data-go="players"]>.tv-collection-photo{inset:-5px 0 auto;width:100%;height:100%;object-position:51% 50%}
+.tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile.has-feature-photo[data-go="players"]>.tv-collection-photo{inset:-10% 0 auto;width:100%;height:100%;object-position:51% 50%}
+@supports (object-view-box:inset(10% 0 0 0)){.tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile.has-feature-photo[data-go="players"]>.tv-collection-photo{inset:0 0 auto;height:90%;object-view-box:inset(10% 0 0 0)}}
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile:not([data-go="honor-roll"])>b{color:#fff;text-shadow:0 1px 3px #101724,0 0 1px #101724}
 .tv-mode .portal-page--home .tv-collection-shelf>.tv-collection-tile:not([data-go="honor-roll"])>b>.tv-collection-credit{color:#fff;text-shadow:0 1px 3px #101724}
 /* Keep the Sabah FC attribution lower, without shifting card titles. */
