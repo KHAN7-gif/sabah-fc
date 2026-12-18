@@ -60,15 +60,24 @@ export function rankGoalContributions(roster, totals, competition = 'all') {
 }
 
 
-// The badge represents the newest played match in the selected competition.
+// All shows at most one badge per player, from the most recent eligible match.
 export function latestSabahGoalIncrements(roster, matches, competition = 'all') {
+  if (competition !== 'all') return {};
   const sabah = team => normalizeName(team) === 'SABAHFC';
-  const latest = matches.filter(m => m.date && ['LIVE','FULL TIME'].includes(m.status) &&
-    sabah(m.home) !== sabah(m.away) && (competition === 'all' || (m.competition || 'league') === competition))
-    .sort((a,b)=>(b.date+' '+(b.time||'')).localeCompare(a.date+' '+(a.time||'')))[0];
-  if (!latest) return {};
-  const opponent = sabah(latest.home) ? latest.away : latest.home;
-  const {players} = calculatePlayerStats(roster,[latest]);
-  return Object.fromEntries(Object.entries(players).filter(([,p])=>p.all.goals>0)
-    .map(([key,p])=>[key,{goals:p.all.goals,opponent}]));
+  const eligible = matches.filter(m => m.date && ['LIVE','FULL TIME'].includes(m.status) &&
+    sabah(m.home) !== sabah(m.away))
+    .sort((a,b)=>(b.date+' '+(b.time||'')).localeCompare(a.date+' '+(a.time||'')));
+  const seen = new Set();
+  const badges = new Map();
+  for (const match of eligible) {
+    const comp = match.competition || 'league';
+    if (seen.has(comp)) continue;
+    seen.add(comp);
+    const opponent = sabah(match.home) ? match.away : match.home;
+    const {players} = calculatePlayerStats(roster,[match]);
+    for (const [key,p] of Object.entries(players)) {
+      if (p.all.goals > 0 && !badges.has(key)) badges.set(key,{goals:p.all.goals,opponent});
+    }
+  }
+  return Object.fromEntries(badges);
 }
