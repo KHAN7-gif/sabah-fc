@@ -1106,8 +1106,8 @@
       "status": "LIVE",
       "homeScore": 3,
       "awayScore": 0,
-      "reportedMatchClock": "78:02",
-      "liveScoreChecked": "20:07",
+      "reportedMatchClock": "81:29",
+      "liveScoreChecked": "20:11",
       "events": [
         {
           "minute": "4′",
@@ -1132,9 +1132,15 @@
           "team": "Johor Darul Ta'zim",
           "player": "Stoichkov",
           "type": "goal"
+        },
+        {
+          "minute": "61′",
+          "team": "Johor Darul Ta'zim",
+          "player": "Nacho Méndez",
+          "type": "yellow"
         }
       ],
-      "source": "Gol ketiga disahkan melalui FotMob; skor dan jam permainan disemak semasa separuh masa kedua. Gol pertama mengikut catatan Flashscore."
+      "source": "Semakan manual Flashscore: tiga gol dan dua kad kuning setakat semakan. Minit mengikut Flashscore; pemberi assist tidak disenaraikan."
     }
   ],
   "teams": [
@@ -1151,7 +1157,7 @@
   ],
   "about": "Portal komuniti Sabah FC. Bukan laman rasmi kelab.",
   "schemaVersion": 1,
-  "revision": "jdt-sabah-20261218-live-2007",
+  "revision": "jdt-sabah-20261218-events-2011",
   "playerProfiles": {
     "2": {
       "name": "ABDUL HANAFIE BIN TOKYO ABDUL HASIM",
@@ -1534,5 +1540,5 @@
       "country2": ""
     }
   },
-  "updatedAt": "2026-12-18T12:07:47.964Z"
+  "updatedAt": "2026-12-18T12:11:12.772Z"
 }
