@@ -21,3 +21,14 @@ test('missing scores, unofficial matches and unused keepers do not invent record
  assert.equal(summarizeKeeperPerformance([{...row,seconds:0}],[jdt]).verifiedMatches,0);
  assert.equal(summarizeKeeperPerformance([row],[jdt],'fa').verifiedMatches,0);
 });
+
+test('verified league splits attribute both Kuching goals and the Star City goal to Juan',()=>{
+ const kuching={...jdt,date:'2026-09-05',home:'Sabah FC',away:'Kuching City FC',homeScore:0,awayScore:2};
+ const star={...kuching,date:'2026-08-24',away:'Star City FC',homeScore:3,awayScore:1};
+ const split={...row,date:kuching.date,opponent:kuching.away,seconds:4621};
+ const damien={...split,seconds:778};
+ assert.equal(summarizeKeeperPerformance([split],[kuching,star],'league',22).goalsConceded,3);
+ assert.equal(summarizeKeeperPerformance([damien],[kuching,star],'league',31).goalsConceded,0);
+ assert.equal(summarizeKeeperPerformance([split],[kuching,star],'fa',22).goalsConceded,null);
+ assert.equal(summarizeKeeperPerformance([split],[{...kuching,awayScore:1}],'league',22).goalsConceded,null);
+});
