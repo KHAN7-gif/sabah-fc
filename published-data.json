@@ -1097,6 +1097,38 @@
         }
       ],
       "source": "Keputusan, gol, assist dan kad kuning berdasarkan gambar ringkasan Sabah FC–Kuala Lumpur City yang dibekalkan pengguna. Nama penuh pemain Sabah mengikut roster; nama pemain KL City dikekalkan seperti dalam gambar."
+    },
+    {
+      "refIndex": 10,
+      "date": "2026-12-18",
+      "home": "Johor Darul Ta'zim",
+      "away": "Sabah FC",
+      "status": "LIVE",
+      "homeScore": 2,
+      "awayScore": 0,
+      "reportedMatchClock": "HT",
+      "liveScoreChecked": "19:25",
+      "events": [
+        {
+          "minute": "4′",
+          "team": "Johor Darul Ta'zim",
+          "player": "Irazabal J.",
+          "type": "goal"
+        },
+        {
+          "minute": "45+1′",
+          "team": "Sabah FC",
+          "player": "DINESH A/L RAJASINGAM",
+          "type": "yellow"
+        },
+        {
+          "minute": "45+3′",
+          "team": "Johor Darul Ta'zim",
+          "player": "Marcos Guilherme",
+          "type": "goal"
+        }
+      ],
+      "source": "Rekod separuh masa, semakan manual Flashscore pada 19:25 MYT."
     }
   ],
   "teams": [
@@ -1113,7 +1145,7 @@
   ],
   "about": "Portal komuniti Sabah FC. Bukan laman rasmi kelab.",
   "schemaVersion": 1,
-  "revision": "fa-cup-gk-saves-20261212-leg1-leg2",
+  "revision": "jdt-sabah-20261218-ht-1925",
   "playerProfiles": {
     "2": {
       "name": "ABDUL HANAFIE BIN TOKYO ABDUL HASIM",
@@ -1496,5 +1528,5 @@
       "country2": ""
     }
   },
-  "updatedAt": "2026-12-11T11:10:40.429Z"
+  "updatedAt": "2026-12-18T11:25:14Z"
 }
