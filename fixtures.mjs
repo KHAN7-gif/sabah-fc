@@ -129,8 +129,9 @@ export const referenceFixtures=[
     "awayScore": null,
     "time": "17:30",
     "venue": "Stadium Sultan Ibrahim",
-    "status": "PREVIEW",
-    "source": "Rujukan jadual MFL dan keputusan silang semak; tertakluk pindaan"
+    "status": "POSTPONED",
+    "delayReason": "weather",
+    "source": "Jadual asal: JDT FC. Paparan skor pada 17:42 MYT menunjukkan sepak mula tertangguh kerana cuaca buruk; masa baharu belum disahkan."
   },
   {
     "round": 12,
