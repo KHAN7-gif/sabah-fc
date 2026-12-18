@@ -125,13 +125,14 @@ export const referenceFixtures=[
     "date": "2026-12-18",
     "home": "Johor Darul Ta'zim",
     "away": "Sabah FC",
-    "homeScore": null,
-    "awayScore": null,
+    "homeScore": 1,
+    "awayScore": 0,
     "time": "17:30",
     "venue": "Stadium Sultan Ibrahim",
     "status": "LIVE",
     "matchdaySpotlight": true,
-    "source": "Sepak mula dilaporkan sudah berlangsung pada 18:38 MYT. Minit sepak mula dan skor belum disahkan."
+    "liveScoreChecked": "18:42",
+    "source": "Semakan manual Flashscore pada 18:42 MYT, separuh masa pertama."
   },
   {
     "round": 12,
