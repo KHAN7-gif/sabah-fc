@@ -1104,10 +1104,10 @@
       "home": "Johor Darul Ta'zim",
       "away": "Sabah FC",
       "status": "LIVE",
-      "homeScore": 2,
+      "homeScore": 3,
       "awayScore": 0,
-      "reportedMatchClock": "HT",
-      "liveScoreChecked": "19:25",
+      "reportedMatchClock": "78:02",
+      "liveScoreChecked": "20:07",
       "events": [
         {
           "minute": "4′",
@@ -1126,9 +1126,15 @@
           "team": "Johor Darul Ta'zim",
           "player": "Marcos Guilherme",
           "type": "goal"
+        },
+        {
+          "minute": "60′",
+          "team": "Johor Darul Ta'zim",
+          "player": "Stoichkov",
+          "type": "goal"
         }
       ],
-      "source": "Rekod separuh masa, semakan manual Flashscore pada 19:25 MYT."
+      "source": "Gol ketiga disahkan melalui FotMob; skor dan jam permainan disemak semasa separuh masa kedua. Gol pertama mengikut catatan Flashscore."
     }
   ],
   "teams": [
@@ -1145,7 +1151,7 @@
   ],
   "about": "Portal komuniti Sabah FC. Bukan laman rasmi kelab.",
   "schemaVersion": 1,
-  "revision": "jdt-sabah-20261218-ht-1925",
+  "revision": "jdt-sabah-20261218-live-2007",
   "playerProfiles": {
     "2": {
       "name": "ABDUL HANAFIE BIN TOKYO ABDUL HASIM",
@@ -1528,5 +1534,5 @@
       "country2": ""
     }
   },
-  "updatedAt": "2026-12-18T11:25:14Z"
+  "updatedAt": "2026-12-18T12:07:47.964Z"
 }
