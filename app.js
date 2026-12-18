@@ -392,9 +392,14 @@ let adminFixtureQuery="",adminFixtureStatus="all";
 function adminSummaryView(){return `<div class="admin-summary"><div><small>${homeText("Editor","Editor")}</small><strong>${adminMode?homeText("Enabled","Aktif"):homeText("Read only","Baca sahaja")}</strong></div><div><small>${homeText("Draft","Draf")}</small><strong>${hasPendingDraft?homeText("Saved locally","Disimpan setempat"):homeText("No pending changes","Tiada perubahan tertunda")}</strong></div><div><small>${homeText("Matches","Perlawanan")}</small><strong>${allMatches().length}</strong></div></div><p class="admin-help">${homeText("Enable editing, save your changes, then export the JSON file for GitHub. Exporting downloads a file; it does not publish the site.","Aktifkan suntingan, simpan perubahan, kemudian eksport fail JSON untuk GitHub. Eksport memuat turun fail; ia tidak menerbitkan laman.")}</p>`}
 
 function adminLoginView(){return '<section class="panel local-editor-intro"><h2>Local editor</h2><p>Changes are saved only in this browser. Export the JSON file and update published-data.json in GitHub to publish them for everyone.</p><button type="button" data-admin-demo>Open local editor</button></section>'}
+const tvHighlightAssists=m=>{
+ const assists=matchEvents(m).filter(e=>e.type==='assist'&&e.player&&(e.team===m.home||e.team===m.away));
+ if(!assists.length)return '';
+ return '<aside class="tv-highlight-assists" aria-label="Assists"><b>Assists</b> '+assists.map(e=>'<span>'+esc(e.player+(e.minute&&e.minute!=='—'?' '+e.minute:''))+'</span>').join('<span aria-hidden="true"> · </span>')+'</aside>';
+};
 function openTvHighlight(m,id,trigger){
  const dialog=document.createElement('dialog');dialog.className='tv-highlight-dialog';dialog.setAttribute('aria-label','Match Highlights');
- dialog.innerHTML='<div class="tv-highlight-bar"><strong>'+esc(m.home+' vs '+m.away)+'</strong><button type="button" class="tv-highlight-close">Close ×</button></div><iframe referrerpolicy="strict-origin-when-cross-origin" title="YouTube match highlights" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+ dialog.innerHTML='<div class="tv-highlight-bar"><strong>'+esc(m.home+' vs '+m.away)+'</strong><button type="button" class="tv-highlight-close">Close ×</button></div>'+tvHighlightAssists(m)+'<iframe referrerpolicy="strict-origin-when-cross-origin" title="YouTube match highlights" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
  const frame=dialog.querySelector('iframe'),close=dialog.querySelector('button');
  let pushed=false;
  const cleanup=()=>{if(!dialog.isConnected)return;window.removeEventListener('popstate',cleanup);dialog.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});};
