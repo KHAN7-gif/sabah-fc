@@ -133,6 +133,7 @@ export const referenceFixtures=[
     "matchdaySpotlight": true,
     "liveScoreChecked": "20:41",
     "reportedMatchClock": "",
+    "videoUrl": "https://youtu.be/4BU-TT76dPM?is=zuD2uxZOiIJ6tAAR",
     "actualKickoff": "18:30",
     "events": [
       {

@@ -1147,7 +1147,8 @@
         }
       ],
       "source": "Skor tamat dan gol Bérgson pada minit ke-84 mengikut FotMob; kad dan minit gol pertama mengikut Flashscore. Assist belum disahkan.",
-      "actualKickoff": "18:30"
+      "actualKickoff": "18:30",
+      "videoUrl": "https://youtu.be/4BU-TT76dPM?is=zuD2uxZOiIJ6tAAR"
     }
   ],
   "teams": [
@@ -1164,7 +1165,7 @@
   ],
   "about": "Portal komuniti Sabah FC. Bukan laman rasmi kelab.",
   "schemaVersion": 1,
-  "revision": "20261218-jdt-actual-1830",
+  "revision": "20261219-jdt-astro-highlights",
   "playerProfiles": {
     "2": {
       "name": "ABDUL HANAFIE BIN TOKYO ABDUL HASIM",
@@ -1547,5 +1548,5 @@
       "country2": ""
     }
   },
-  "updatedAt": "2026-12-18T14:41:10.434Z"
+  "updatedAt": "2026-12-18T16:52:47.833Z"
 }
