@@ -1,0 +1,39 @@
+/* TV-only lift for D-pad focus. Home keeps its existing, stronger effects. */
+.tv-mode #app .portal-page:not(.portal-page--home) :is(button:not([disabled]),a[href],summary):focus,
+.tv-mode .tv-highlight-dialog :is(button:not([disabled]),a[href]):focus {
+  z-index:3;
+  transform:translateY(-2px) scale(1.016);
+  box-shadow:0 6px 14px #08050e66;
+}
+.tv-mode #app .portal-page:not(.portal-page--home) :is(button:not([disabled]),a[href],summary),
+.tv-mode .tv-highlight-dialog :is(button:not([disabled]),a[href]) {
+  transition:transform 190ms cubic-bezier(.2,.7,.25,1),box-shadow 190ms ease;
+}
+/* Shelves scroll horizontally; leave room above and below the larger card. */
+.tv-mode #app .portal-page:not(.portal-page--home) .tv-shelf-cards {
+  padding-block:clamp(10px,1.55vh,19px) clamp(11px,1.65vh,20px);
+  padding-inline:clamp(7px,1vw,16px);
+  scroll-padding-inline:clamp(7px,1vw,16px);
+}
+.tv-mode #app .portal-page:not(.portal-page--home) .tv-shelf-cards > button {
+  transform-origin:center;
+  scroll-margin-inline:8px;
+}
+.tv-mode #app .portal-page:not(.portal-page--home) .tv-shelf-cards > button:first-child {transform-origin:left center}
+.tv-mode #app .portal-page:not(.portal-page--home) .tv-shelf-cards > button:last-child {transform-origin:right center}
+.tv-mode #app .portal-page:not(.portal-page--home) .tv-shelf-cards > button:only-child {transform-origin:center}
+.tv-mode #app .portal-page:not(.portal-page--home) .tv-shelf-cards > button:focus {
+  z-index:4;
+  transform:translateY(-3px) scale(1.035);
+  box-shadow:0 9px 20px #08050e8c;
+  animation:none;
+}
+/* Preserve the focus outline without movement for viewers who reduce motion. */
+@media (prefers-reduced-motion:reduce) {
+  .tv-mode #app .portal-page:not(.portal-page--home) :is(button,a[href],summary),
+  .tv-mode .tv-highlight-dialog :is(button,a[href]) {
+    transform:none!important;
+    transition:none!important;
+    animation:none!important;
+  }
+}
