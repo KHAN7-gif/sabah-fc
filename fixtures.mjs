@@ -131,8 +131,11 @@ export const referenceFixtures=[
     "venue": "Stadium Sultan Ibrahim",
     "status": "LIVE",
     "matchdaySpotlight": true,
-    "liveScoreChecked": "18:42",
-    "source": "Semakan manual Flashscore pada 18:42 MYT, separuh masa pertama."
+    "liveScoreChecked": "18:47",
+    "reportedMatchClock": "15:56",
+    "estimatedKickoff": "18:31",
+    "events": [{"minute":"4′","team":"Johor Darul Ta'zim","player":"Irazabal J.","type":"goal"}],
+    "source": "Skor dan jam diperiksa pada 18:47 MYT; masa mula dianggarkan daripada jam babak pertama. Gol minit 4 disemak pada Flashscore."
   },
   {
     "round": 12,
