@@ -37,3 +37,15 @@
     animation:none!important;
   }
 }
+
+/* The dense Matches grid keeps focus lift without animated shadows or brightness filters. */
+.tv-mode #app .portal-page--matches .tv-matches-grid .tv-match-shelf > .tv-match-tile {
+  transition:transform 145ms ease-out;
+  transform-origin:center;
+}
+.tv-mode #app .portal-page--matches .tv-matches-grid .tv-match-shelf > .tv-match-tile:focus {
+  transform:translateY(-2px) scale(1.02);
+  filter:none;
+  animation:none;
+  box-shadow:0 5px 15px #06102260;
+}

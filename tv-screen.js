@@ -335,6 +335,28 @@
     }
     return winner;
   }
+  function focusMatchGrid(focused,key){
+    const shelf=focused.closest('.portal-page--matches .tv-matches-grid .tv-match-shelf');
+    if(!shelf||!focused.matches('button.tv-match-tile'))return false;
+    const cards=[...shelf.querySelectorAll(':scope > button.tv-match-tile:not(:disabled)')];
+    const index=cards.indexOf(focused);
+    if(index<0)return false;
+    // The Matches layout is a CSS grid; avoid measuring every card on each D-pad press.
+    const columns=getComputedStyle(shelf).gridTemplateColumns.trim().split(/\s+/).length;
+    if(columns<2)return false;
+    const col=index%columns;
+    let target;
+    switch(key){
+      case 'ArrowLeft': if(col===0)return false;target=cards[index-1];break;
+      case 'ArrowRight': if(col===columns-1)return true;target=cards[index+1];break;
+      case 'ArrowUp': target=cards[index-columns];break;
+      case 'ArrowDown': target=cards[index+columns];break;
+    }
+    if(!target)return key==='ArrowRight';
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    return true;
+  }
   window.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey)return;
     if(open&&(e.key==='Escape'||e.key==='BrowserBack'||e.key==='GoBack')){
@@ -360,6 +382,7 @@
         e.preventDefault();
       }
     }else if(main()?.contains(f)){
+      if(focusMatchGrid(f,e.key)){e.preventDefault();return;}
       if(rosterDirection(f,e.key)){e.preventDefault();return;}
       const horizontal=e.key==='ArrowLeft'||e.key==='ArrowRight';
       const row=f.closest('.tv-stats-strip,.tv-stats-comp');
