@@ -56,6 +56,7 @@ export function renderTvHub(section,d){
     :'<div class="tv-hero-split" aria-hidden="true"><strong>'+(score(m)?e(score(m).join(' – ')):'VS')+'</strong></div>';
   const heroScorers=m=>{
     if(!isLeague(m)||m.status!=='FULL TIME')return '';
+    if(m.date==='2026-12-18'&&m.home==="Johor Darul Ta'zim"&&m.away==='Sabah FC')return '';
     const goals=(Array.isArray(m.events)?m.events:[]).filter(g=>g.type==='goal'&&g.player&&g.minute&&g.minute!=='—');
     if(!goals.length)return '';
     return '<div class="tv-hero-scorers" aria-label="Goalscorers"><span class="tv-hero-scorers-title">Goalscorers</span><ul>'+goals.map(g=>'<li><b>'+e(g.minute)+'</b><span>'+e(g.player==='Irazabal J.'?'Jon Irazábal':g.player)+'</span></li>').join('')+'</ul></div>';
