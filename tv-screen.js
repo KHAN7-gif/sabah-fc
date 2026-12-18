@@ -185,12 +185,39 @@
       update();
     }
   }
+  let faRoadIndex=0;
+  function mountFaRoad(){
+    const region=app.querySelector('.tv-fa-road');
+    if(!region)return;
+    const slides=[...region.querySelectorAll('[data-fa-road-slide]')];
+    const counter=region.querySelector('[data-fa-road-position]');
+    if(!slides.length||!counter)return;
+    const show=(next)=>{
+      faRoadIndex=(next+slides.length)%slides.length;
+      slides.forEach((slide,i)=>{slide.hidden=i!==faRoadIndex;});
+      counter.textContent=(faRoadIndex+1)+' / '+slides.length;
+    };
+    show(faRoadIndex);
+    for(const button of region.querySelectorAll('[data-fa-road-step]')){
+      button.addEventListener('click',()=>show(faRoadIndex+Number(button.dataset.faRoadStep)));
+    }
+    region.addEventListener('keydown',e=>{
+      if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+      show(faRoadIndex+(e.key==='ArrowRight'?1:-1));
+      if(e.target.matches('[data-fa-road-slide]')){
+        region.querySelector('[data-fa-road-step="1"]').focus({preventScroll:true});
+      }
+      e.preventDefault();
+      e.stopPropagation();
+    });
+  }
   function decorate() {
     const nav=side();
     if(!nav.length || previous===nav[0])return;
     previous=nav[0];
     enhanceAbout();
     mountCarousel();
+    mountFaRoad();
     mountFeaturedPeek();
     mountSabahPlayBrand();
     nav[0].parentElement.id='tv-floating-nav';
