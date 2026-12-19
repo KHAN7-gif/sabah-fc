@@ -111,3 +111,23 @@
  .tv-mode .portal-page--tree-goals .stats-goal-row{gap:6px;grid-template-columns:var(--goal-portrait) minmax(42px,auto) minmax(0,1fr) minmax(0,1fr)}
  .tv-mode .portal-page--tree-goals .stats-goal-opponent{padding-left:5px}
 }
+
+/* Time rail stays outside the portrait card. */
+.tv-mode .portal-page--tree-goals .stats-goal-row{
+ --goal-minute-col:clamp(56px,8.2vh,108px);--goal-column-gap:clamp(8px,1.15vw,20px);--goal-left-pad:clamp(6px,.7vw,14px);
+ position:relative;isolation:isolate;
+ grid-template-columns:var(--goal-minute-col) var(--goal-portrait) minmax(0,1.16fr) minmax(0,1fr);
+ gap:var(--goal-column-gap);padding-left:var(--goal-left-pad);
+ border-color:transparent;background:none;box-shadow:none;
+}
+.tv-mode .portal-page--tree-goals .stats-goal-row::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ inset:0 0 0 calc(var(--goal-left-pad) + var(--goal-minute-col) + var(--goal-column-gap) / 2);
+ border:1px solid #355277;border-radius:clamp(10px,1.25vh,16px);
+ background:linear-gradient(105deg,#203d68 0%,#142b4e 47%,#112341 100%);
+}
+.tv-mode .portal-page--tree-goals .stats-goal-row .stats-goal-minute{grid-column:1;grid-row:1}
+.tv-mode .portal-page--tree-goals .stats-goal-row .stats-goal-photo-wrap{grid-column:2;grid-row:1}
+@media (max-width:680px){
+ .tv-mode .portal-page--tree-goals .stats-goal-row{--goal-minute-col:52px;--goal-column-gap:8px;--goal-left-pad:0px}
+}
