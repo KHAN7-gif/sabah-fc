@@ -82,8 +82,11 @@ const threeGoalView = () => {
 
   goals.sort((a, b) => a.minute - b.minute || a.added - b.added);
   const tvGroupedMinutes=document.documentElement.classList.contains("tv-mode");
+  const secondHalfStart=goals.findIndex(g=>g.half==='second');
+  const halfTime=tvGroupedMinutes&&goals.length?`<li class="tv-goal-kickoff tv-goal-halftime"><span class="tv-goal-kickoff-minute">45′</span><span class="tv-goal-kickoff-label">${getLanguage()==='en'?'Half-time · Second Half':'Rehat · Separuh Kedua'}</span></li>`:'';
+
   const rows = goals.map(({minute, added, date, player, photo, searchText, matchday, half, opponent, competition}, index) => `
-    <li class="stats-goal-row${tvGroupedMinutes&&index>0&&goals[index-1].minute===minute&&goals[index-1].added===added?" stats-goal-row--same-minute":""}" data-goal-search="${esc(searchText)}" data-goal-matchday="${esc(matchday)}" data-goal-half="${half}">
+    ${index===secondHalfStart?halfTime:''}<li class="stats-goal-row${tvGroupedMinutes&&index>0&&goals[index-1].minute===minute&&goals[index-1].added===added?" stats-goal-row--same-minute":""}" data-goal-search="${esc(searchText)}" data-goal-matchday="${esc(matchday)}" data-goal-half="${half}">
       <span class="stats-goal-minute">${minute}${added ? '+' + added : ''}′</span>
       <span class="stats-goal-photo-wrap">${photo || ''}</span>
       <strong class="stats-goal-scorer">${esc(player || 'Penjaring belum direkodkan')}${tvGroupedMinutes?'':`<small>Matchday ${esc(matchday||'—')}</small>`}</strong>
@@ -102,7 +105,7 @@ const threeGoalView = () => {
       ${document.documentElement.classList.contains('tv-mode')?'':`<div class="three-goal-half"><span>Half</span><div role="group" aria-label="Separuh masa">${[['all','All'],['first','First Half'],['second','Second Half']].map(([key,label])=>'<button type="button" data-goal-half="'+key+'" aria-pressed="'+(threeGoalHalf===key)+'">'+label+'</button>').join('')}</div></div>`}
     </div>
     <div class="three-goal-results"><p class="three-goal-count" data-goal-count role="status" aria-live="polite"></p><button type="button" data-reset-goal-filters>Reset filters</button></div>
-    <ol class="stats-goal-list">${tvGroupedMinutes&&goals.length?`<li class="tv-goal-kickoff"><span class="tv-goal-kickoff-minute">0′</span><span class="tv-goal-kickoff-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h7l2-3h9v7h-7a5.5 5.5 0 1 1-5.4-4H3z"/><circle cx="8.5" cy="14.5" r="1.6"/><path d="M17 3v1m5 0-1 1"/></svg>${getLanguage()==='en'?'Kick-off':'Sepak mula'}</span></li>`:''}${rows}</ol><p class="stats-goal-empty" data-goal-empty hidden>Tiada gol sepadan dengan carian ini.</p>
+    <ol class="stats-goal-list">${tvGroupedMinutes&&goals.length?`<li class="tv-goal-kickoff"><span class="tv-goal-kickoff-minute">0′</span><span class="tv-goal-kickoff-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h7l2-3h9v7h-7a5.5 5.5 0 1 1-5.4-4H3z"/><circle cx="8.5" cy="14.5" r="1.6"/><path d="M17 3v1m5 0-1 1"/></svg>${getLanguage()==='en'?'Kick-off':'Sepak mula'}</span></li>`:''}${rows}${secondHalfStart<0?halfTime:''}</ol><p class="stats-goal-empty" data-goal-empty hidden>Tiada gol sepadan dengan carian ini.</p>
   </section>`;
 };
 
