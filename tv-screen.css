@@ -871,6 +871,13 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-sabah-matches-brand{display:flex;align-items:center;gap:1rem;margin:.65rem 0 1rem}
 .tv-mode .tv-sabah-matches-brand h1{margin:0}
 
-.tv-mode .tv-shelf-cards>button.tv-match-shopee{border:2px solid #ff9a4a;box-shadow:0 5px 15px #06102260,inset 0 0 0 1px #ff9a4a30}
 
-.tv-mode .tv-shelf-cards>button.tv-match-acle{border:2px solid #bd9aef;box-shadow:0 5px 15px #06102260,inset 0 0 0 1px #bd9aef3b}
+
+/* Neutral competition frames; keep the existing full red treatment reserved for LIVE. */
+.tv-mode .tv-shelf-cards>button.tv-match-tile:not(.tv-match-live){border:1px solid #3d5575}
+.tv-mode .tv-match-tile[data-match-competition=league]{--tv-match-accent:#7895b5}
+.tv-mode .tv-match-tile[data-match-competition=fa]{--tv-match-accent:#bb7482}
+.tv-mode .tv-match-tile[data-match-competition=shopee]{--tv-match-accent:#d59561}
+.tv-mode .tv-match-tile[data-match-competition=acle]{--tv-match-accent:#aa8bd0}
+.tv-mode .tv-match-tile[data-match-competition=malaysia]{--tv-match-accent:#a08f64}
+.tv-mode .tv-match-tile[data-match-competition] .tv-tile-comp-mark::after{content:"";flex:none;align-self:center;width:3px;height:clamp(12px,1.28vw,21px);border-radius:2px;background:var(--tv-match-accent,transparent)}
