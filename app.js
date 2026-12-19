@@ -83,10 +83,12 @@ const threeGoalView = () => {
   goals.sort((a, b) => a.minute - b.minute || a.added - b.added);
   const tvGroupedMinutes=document.documentElement.classList.contains("tv-mode");
   const secondHalfStart=goals.findIndex(g=>g.half==='second');
+  const stoppageStart=goals.findIndex(g=>g.minute===90&&g.added>0);
+  const stoppageTime=tvGroupedMinutes&&stoppageStart>=0?`<li class="tv-goal-kickoff tv-goal-stoppage"><span class="tv-goal-kickoff-minute">90+</span><span class="tv-goal-kickoff-label">${getLanguage()==='en'?'Stoppage Time':'Masa Tambahan'}</span></li>`:'';
   const halfTime=tvGroupedMinutes&&goals.length?`<li class="tv-goal-kickoff tv-goal-halftime"><span class="tv-goal-kickoff-minute">45′</span><span class="tv-goal-kickoff-label">${getLanguage()==='en'?'Half-time · Second Half':'Rehat · Separuh Kedua'}</span></li>`:'';
 
   const rows = goals.map(({minute, added, date, player, photo, searchText, matchday, half, opponent, competition}, index) => `
-    ${index===secondHalfStart?halfTime:''}<li class="stats-goal-row${tvGroupedMinutes&&index>0&&goals[index-1].minute===minute&&goals[index-1].added===added?" stats-goal-row--same-minute":""}" data-goal-search="${esc(searchText)}" data-goal-matchday="${esc(matchday)}" data-goal-half="${half}">
+    ${index===secondHalfStart?halfTime:''}${index===stoppageStart?stoppageTime:''}<li class="stats-goal-row${tvGroupedMinutes&&index>0&&goals[index-1].minute===minute&&goals[index-1].added===added?" stats-goal-row--same-minute":""}" data-goal-search="${esc(searchText)}" data-goal-matchday="${esc(matchday)}" data-goal-half="${half}">
       <span class="stats-goal-minute">${minute}${added ? '+' + added : ''}′</span>
       <span class="stats-goal-photo-wrap">${photo || ''}</span>
       <strong class="stats-goal-scorer">${esc(player || 'Penjaring belum direkodkan')}${tvGroupedMinutes?'':`<small>Matchday ${esc(matchday||'—')}</small>`}</strong>
