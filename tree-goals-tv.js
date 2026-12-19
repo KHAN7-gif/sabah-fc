@@ -46,9 +46,9 @@
     const block=document.createElement('div');block.className='tv-goal-league-block';
     const caption=document.createElement('span');caption.textContent=label('Competition','Pertandingan');
     const group=document.createElement('div');group.className='tv-goal-league-tabs';group.setAttribute('role','group');
-    group.setAttribute('aria-label',caption.textContent);
+    group.setAttribute('aria-label',label('Competition and half','Pertandingan dan separuh masa'));
     group.addEventListener('keydown',e=>{
-      if(!['ArrowLeft','ArrowRight'].includes(e.key)||!e.target.matches('[data-tv-goal-league]'))return;
+      if(!['ArrowLeft','ArrowRight'].includes(e.key)||!e.target.matches('[data-tv-goal-league],button[data-goal-half]'))return;
       const next=e.key==='ArrowRight'?e.target.nextElementSibling:e.target.previousElementSibling;
       if(!next)return;
       e.preventDefault();e.stopPropagation();next.focus({preventScroll:true});
@@ -79,16 +79,14 @@
     block.append(caption,group);filters.prepend(block);
     const half=filters.querySelector('.three-goal-half');
     if(half){
-      const timeLabel=label('Time','Masa');
-      half.querySelector(':scope > span').textContent=timeLabel;
-      half.setAttribute('role','group');
-      half.setAttribute('aria-label',timeLabel);
-      for(const [key,en,bm] of [['all','All','Semua'],['first','1st Half','Separuh 1'],['second','2nd Half','Separuh 2']]){
+      for(const [key,en,bm] of [['first','First Half','Separuh 1'],['second','Second Half','Separuh 2']]){
         const button=half.querySelector('[data-goal-half='+key+']');
-        const title=document.createElement('span');title.textContent=label(en,bm);button.replaceChildren(timeIcon(key),title);
-        if(key==='all')button.setAttribute('aria-label',label('All time','Semua masa'));
+        if(!button)continue;
+        const title=document.createElement('span');title.textContent=label(en,bm);
+        button.replaceChildren(timeIcon(key),title);
+        group.append(button);
       }
-      block.after(half);
+      half.remove();
     }
     if(pendingLeagueFocus){
       group.querySelector('[data-tv-goal-league="'+pendingLeagueFocus+'"]')?.focus({preventScroll:true});

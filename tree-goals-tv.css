@@ -71,4 +71,6 @@
 .tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-block>span,.three-goal-half>span){display:none!important}
 .tv-mode .portal-page--tree-goals .three-goal-filters :is(.tv-goal-league-tabs,.three-goal-half>div){margin-top:0}
 
-.tv-mode .portal-page--tree-goals .three-goal-filters div.tv-goal-league-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tv-mode .portal-page--tree-goals .three-goal-filters div.tv-goal-league-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+
+.tv-mode .portal-page--tree-goals .tv-goal-league-tabs>button{min-width:0;font-size:clamp(12px,2.05vh,25px);gap:clamp(4px,.65vw,10px);white-space:normal}
