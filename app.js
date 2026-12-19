@@ -587,6 +587,14 @@ const jdtShopeeCrests=Object.freeze({
   "Persib Bandung": "https://assets.ileague.id/uploads/images/club/lineup_PERSIB_BANDUNG_1786248601.png",
   "Shan United FC": "https://r2.thesportsdb.com/images/media/team/badge/a09bqb1693031840.png"
 });
+const jdtAfcCrests=Object.freeze({
+  "Buriram United": "https://r2.thesportsdb.com/images/media/team/badge/ab966z1582396423.png",
+  "Pohang Steelers": "https://www.kleague.com/assets/images/emblem/emblem_K03%403x.png",
+  "Jeonbuk Hyundai Motors": "https://www.jeonmin.co.kr/news/photo/202407/402361_116694_2948.png",
+  "Ratchaburi FC": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20221011-102748-c6b32d27-1cc1-4caf-b415-3a19b8c90cc0.jpg",
+  "Daejeon Hana Citizen": "https://assets.footylogos.com/previews/daejeon-hana-citizen/daejeon-hana-citizen-logo-footylogos-1200.webp",
+  "Newcastle Jets FC": "https://assets.footylogos.com/previews/newcastle-jets/newcastle-jets-logo-footylogos-1200.webp"
+});
 function tvJdtClubView(){
  const showCompetition=jdtTvTab==='matches'||jdtTvTab==='goals';
  const matchesSelection=r=>!showCompetition||jdtTvCompetition==='all'||r.competition===jdtTvCompetition;
@@ -596,8 +604,8 @@ function tvJdtClubView(){
  const comp=r=>homeText(...jdtTvCompetitions[r.competition]);
  const crest=(name,cls)=>{
    const fallback='<span class="'+cls+' tv-jdt-initials" aria-hidden="true">'+esc(name.split(/\s+/).slice(0,2).map(t=>t[0]).join(''))+'</span>';
-   const shopeeCrest=jdtShopeeCrests[name];
-   if(shopeeCrest)return '<span class="club-logo '+cls+'"><img src="'+esc(shopeeCrest)+'" alt="Logo '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="club-logo-fallback" hidden>'+esc(name.split(/\s+/).slice(0,3).map(n=>n[0]).join(''))+'</span></span>';
+   const opponentCrest=jdtShopeeCrests[name]||jdtAfcCrests[name];
+   if(opponentCrest)return '<span class="club-logo '+cls+'"><img src="'+esc(opponentCrest)+'" alt="Logo '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="club-logo-fallback" hidden>'+esc(name.split(/\s+/).slice(0,3).map(n=>n[0]).join(''))+'</span></span>';
    if(name==='UM-Damansara United')return '<span class="club-logo '+cls+'"><img src="https://the-afl.my/assets/crests/um-damansara.png" alt="Logo UM-Damansara United" title="UM-Damansara United · AFL" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="club-logo-fallback" hidden>UMD</span></span>';
    return clubLogoUrls[name]?clubLogo(name,cls):fallback;
  };
