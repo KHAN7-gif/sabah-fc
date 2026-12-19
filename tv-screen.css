@@ -833,3 +833,6 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-jdt-player-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;list-style:none;padding:0}
 .tv-jdt-player-strip li{background:#142c52;border:1px solid #36557e;border-radius:.7rem;padding:.7rem;min-width:0;display:grid;gap:.25rem}
 .tv-jdt-player-strip li span{font-size:clamp(20px,4.4vh,50px);color:#a8cdff}
+
+.tv-jdt-profile .tv-club-shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.55rem}
+.tv-jdt-profile .tv-club-shelf [aria-current=page]{border-color:#a8dcff}
