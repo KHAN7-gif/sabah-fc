@@ -856,3 +856,6 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
  position:static;inset:auto;width:clamp(37px,8.6vh,92px);height:clamp(37px,8.6vh,92px);
 }
 .tv-mode .portal-page--club-jdt .tv-jdt-profile .tv-collection-shelf>.tv-collection-tile>b{font-size:clamp(15px,2.85vh,34px)}
+
+.tv-mode .portal-page--club-jdt .tv-jdt-profile:has(>.tv-matches-grid){max-width:none;width:100%;box-sizing:border-box}
+.tv-mode .portal-page--club-jdt .tv-matches-grid .tv-match-tile[aria-disabled=true]{cursor:default}
