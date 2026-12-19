@@ -18,7 +18,9 @@ export function renderTvHub(section,d){
   const round=m=>{
     if(m.competition==='fa')return [m.stage,m.leg?'Leg '+m.leg:''].filter(Boolean).join(' · ');
     const value=String(m.round??'').trim();
-    return isLeague(m)&&/^[1-9]\d*$/.test(value)&&Number(value)<=seasonMatchdays?'Matchday '+value+'/'+seasonMatchdays:'';
+    if(!/^[1-9]\d*$/.test(value))return '';
+    if(isLeague(m))return Number(value)<=seasonMatchdays?'Matchday '+value+'/'+seasonMatchdays:'';
+    return ['shopee','acle'].includes(m.competition)?'Matchday '+value:'';
   };
   const club=d.clubHome;
   const matchAttrs=m=>club?club.matchAttrs(m):'data-open-match="'+matchIndex(m)+'"'+(hasHighlight(m)?' data-tv-highlight':'');
