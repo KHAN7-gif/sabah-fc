@@ -846,3 +846,8 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.15vw,23px);overflow:visible;
 }
 .tv-mode .portal-page--club-jdt .tv-jdt-profile .tv-collection-shelf>.tv-collection-tile{width:100%;min-width:0;max-width:none;aspect-ratio:auto;box-sizing:border-box}
+
+/* Let the shared JDT Home use the same available width as the Sabah hub. */
+.tv-mode .portal-page--club-jdt .tv-jdt-profile:has(>.tv-hub){
+ max-width:none;width:100%;box-sizing:border-box;padding-inline:0;border:0;background:transparent;box-shadow:none;
+}
