@@ -606,7 +606,16 @@ const jdtSeasonStats=Object.fromEntries(Object.entries({"1":[0,0],"2":[0,0],"3":
 const jdtFeaturedKeeper=16; // MFL Goalkeeper of the Year 2025/26: https://www.malaysianfootballleague.com/Content/Post/Watch/6120
 const jdtRosterFlags=p=>[...new Set([p.country,p.country2].filter(Boolean))].map(countryFlag).join('');
 const jdtKitAsset=p=>['GK','GOALKEEPER'].includes(String(p.position).toUpperCase())?'assets/players/jdt-goalkeeper-jersey-silhouette.svg':'assets/players/jdt-home-jersey-silhouette.svg';
-const jdtPlayerPhoto=(p,cls)=>'<img class="'+cls+' player-photo tv-jdt-kit-photo" src="'+jdtKitAsset(p)+'" alt="" aria-hidden="true" loading="lazy" decoding="async">';
+const jdtShirtNames={9:'Bergson'};
+const jdtPlayerPhoto=(p,cls)=>{
+ const name=String(jdtShirtNames[p.number]||p.nickname||p.name).toUpperCase();
+ const number=String(p.number);
+ const nameSize=Math.min(31,Math.floor(235/Math.max(5,name.length)*1.5));
+ const numberWidth=number.length*32;
+ const nameWidth=name.length*nameSize*.68;
+ const x=Math.round((640-numberWidth-16-nameWidth)/2);
+ return '<svg class="'+cls+' player-photo tv-jdt-kit-photo" viewBox="0 0 640 853" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><image href="'+jdtKitAsset(p)+'" xlink:href="'+jdtKitAsset(p)+'" width="640" height="853"/><g font-family="Arial, sans-serif" font-weight="800" fill="#f2f7ff" stroke="#101b34" stroke-opacity=".64" stroke-width="2" paint-order="stroke" stroke-linejoin="round"><text class="jdt-shirt-number" x="'+x+'" y="532" font-size="54">'+esc(number)+'</text><text class="jdt-shirt-name" x="'+(x+numberWidth+16)+'" y="526" font-size="'+nameSize+'" letter-spacing=".55">'+esc(name)+'</text></g></svg>';
+};
 const jdtFeaturedPlayers=()=>[
  ...jdtFirstTeam.filter(p=>jdtSeasonStats[p.number]?.goals>0).map(p=>({...p,featuredGoals:jdtSeasonStats[p.number].goals})).sort((x,y)=>y.featuredGoals-x.featuredGoals||x.number-y.number).slice(0,3),
  ...jdtFirstTeam.filter(p=>p.number===jdtFeaturedKeeper).map(p=>({...p,featuredLabel:homeText('Best Goalkeeper · 2025/26','Penjaga Gol Terbaik · 2025/26')}))
