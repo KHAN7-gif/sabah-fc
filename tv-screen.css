@@ -881,3 +881,6 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-match-tile[data-match-competition=acle]{--tv-match-accent:#aa8bd0}
 .tv-mode .tv-match-tile[data-match-competition=malaysia]{--tv-match-accent:#a08f64}
 .tv-mode .tv-match-tile[data-match-competition] .tv-tile-comp-mark::after{content:"";flex:none;align-self:center;width:3px;height:clamp(12px,1.28vw,21px);border-radius:2px;background:var(--tv-match-accent,transparent)}
+
+.tv-mode .tv-jdt-profile .tv-jdt-kit-photo{display:block;object-fit:contain!important;object-position:center bottom!important}
+.tv-mode .tv-jdt-profile .tv-position-strip>.tv-player-tile[aria-disabled=true]{cursor:default}
