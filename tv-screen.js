@@ -77,15 +77,29 @@
   const shown = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility === 'visible' && !e.closest('[inert],[hidden]');
   const matchCompetition = () => main()?.querySelector('button[data-tv-match-competition]');
   const firstMatchCard = () => main()?.querySelector('.tv-matches-grid .tv-match-shelf button.tv-match-tile:not(:disabled)');
+  const competitionArt={
+    league:'assets/competition-svg/liga-super.svg',
+    fa:'assets/competition-svg/piala-fa.svg',
+    malaysia:'assets/competition-svg/piala-malaysia.svg',
+    acle:'https://www.jfa.jp/match/acl_elite_2026/img/acl_elite_2026_1200-630.png',
+    shopee:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Shopee_Cup_logo.svg/250px-Shopee_Cup_logo.svg.png'
+  };
+  function competitionItemArt(control,option,summary=false){
+    const source=competitionArt[option?.value];
+    if(source){
+      const icon=document.createElement('img');icon.className='tv-match-comp-logo';icon.src=source;icon.alt='';icon.decoding='async';icon.referrerPolicy='no-referrer';icon.addEventListener('error',()=>icon.remove(),{once:true});control.append(icon);
+    }
+    const title=document.createElement('span');title.textContent=(option?.textContent||'All')+(summary?' ▾':'');control.append(title);
+  }
   function mountMatchCompetition(){
     const select=main()?.querySelector('.tv-jdt-controls--matches select[data-jdt-competition], select[data-tv-sabah-match-competition]');
     if(!select||select.hidden)return;
     const wrap=document.createElement('span'),button=document.createElement('button'),list=document.createElement('span');
     wrap.className='tv-match-comp-picker';button.type='button';button.dataset.tvMatchCompetition='';button.setAttribute('aria-expanded','false');
-    button.textContent=(select.selectedOptions[0]?.textContent||'All')+' ▾';button.setAttribute('aria-label',(select.parentElement?.firstChild?.textContent?.trim()||'Competition')+': '+button.textContent);
+    competitionItemArt(button,select.selectedOptions[0],true);button.setAttribute('aria-label',(select.parentElement?.firstChild?.textContent?.trim()||'Competition')+': '+button.textContent);
     list.className='tv-match-comp-options';list.hidden=true;
     const show=(open,focus=true)=>{list.hidden=!open;button.setAttribute('aria-expanded',String(open));if(focus)(open?list.querySelector('[aria-pressed="true"]'):button)?.focus({preventScroll:true});};
-    for(const option of select.options){const item=document.createElement('button');item.type='button';item.textContent=option.textContent;item.setAttribute('aria-pressed',String(option.selected));item.onclick=()=>{show(false);if(select.value!==option.value){select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));}};list.append(item);}
+    for(const option of select.options){const item=document.createElement('button');item.type='button';competitionItemArt(item,option);item.setAttribute('aria-pressed',String(option.selected));item.onclick=()=>{show(false);if(select.value!==option.value){select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));}};list.append(item);}
     button.onclick=()=>show(list.hidden);
     list.addEventListener('keydown',e=>{
       const all=[...list.querySelectorAll('button')],i=all.indexOf(document.activeElement);
