@@ -15,13 +15,6 @@
   };
   const competitions=[['all','All','Semua'],['league','Super League','Liga Super'],['fa','FA Cup','Piala FA'],['malaysia','Piala Malaysia','Piala Malaysia']];
   const competitionLogos={league:'liga-super',fa:'piala-fa',malaysia:'piala-malaysia'};
-  function timeIcon(key){
-    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.classList.add('tv-goal-time-icon');
-    const accent=key==='all'?'M12 7v5l3 2':key==='first'?'M12 4a8 8 0 0 0 0 16z':'M12 4a8 8 0 0 1 0 16z';
-    svg.innerHTML='<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="'+accent+'" '+(key==='all'?'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"':'fill="currentColor"')+'/>';
-    return svg;
-  }
   let pendingLeagueFocus='';
   function decorateFilters(){
     const filters=board.querySelector('.three-goal-filters');
@@ -46,9 +39,9 @@
     const block=document.createElement('div');block.className='tv-goal-league-block';
     const caption=document.createElement('span');caption.textContent=label('Competition','Pertandingan');
     const group=document.createElement('div');group.className='tv-goal-league-tabs';group.setAttribute('role','group');
-    group.setAttribute('aria-label',label('Competition and half','Pertandingan dan separuh masa'));
+    group.setAttribute('aria-label',caption.textContent);
     group.addEventListener('keydown',e=>{
-      if(!['ArrowLeft','ArrowRight'].includes(e.key)||!e.target.matches('[data-tv-goal-league],button[data-goal-half]'))return;
+      if(!['ArrowLeft','ArrowRight'].includes(e.key)||!e.target.matches('[data-tv-goal-league]'))return;
       const next=e.key==='ArrowRight'?e.target.nextElementSibling:e.target.previousElementSibling;
       if(!next)return;
       e.preventDefault();e.stopPropagation();next.focus({preventScroll:true});
@@ -69,7 +62,6 @@
       const title=document.createElement('span');title.textContent=label(en,bm);b.append(title);
       b.setAttribute('aria-pressed',String(select.value===key));
       b.addEventListener('click',()=>{
-        if(key==='all')group.querySelector('button[data-goal-half][aria-pressed="true"]')?.click();
         if(select.value===key)return;
         pendingLeagueFocus=key;
         select.value=key;
@@ -78,17 +70,6 @@
       group.append(b);
     }
     block.append(caption,group);filters.prepend(block);
-    const half=filters.querySelector('.three-goal-half');
-    if(half){
-      for(const [key,en,bm] of [['first','First Half','Separuh 1'],['second','Second Half','Separuh 2']]){
-        const button=half.querySelector('[data-goal-half='+key+']');
-        if(!button)continue;
-        const title=document.createElement('span');title.textContent=label(en,bm);
-        button.replaceChildren(timeIcon(key),title);
-        group.append(button);
-      }
-      half.remove();
-    }
     if(pendingLeagueFocus){
       group.querySelector('[data-tv-goal-league="'+pendingLeagueFocus+'"]')?.focus({preventScroll:true});
       pendingLeagueFocus='';
@@ -112,9 +93,6 @@
       const step=Math.round((row?.getBoundingClientRect().height||50)+8);
       e.preventDefault();e.stopPropagation();
       list.scrollTop+=(e.key==='ArrowDown'?1:-1)*step;
-    });
-    board.addEventListener('click',e=>{
-      if(e.target.closest('button[data-goal-half]'))list.scrollTop=0;
     });
     requestAnimationFrame(fit);
   };
