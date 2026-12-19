@@ -847,7 +847,12 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 }
 .tv-mode .portal-page--club-jdt .tv-jdt-profile .tv-collection-shelf>.tv-collection-tile{width:100%;min-width:0;max-width:none;aspect-ratio:auto;box-sizing:border-box}
 
-/* Let the shared JDT Home use the same available width as the Sabah hub. */
-.tv-mode .portal-page--club-jdt .tv-jdt-profile:has(>.tv-hub){
- max-width:none;width:100%;box-sizing:border-box;padding-inline:0;border:0;background:transparent;box-shadow:none;
+/* JDT Featured uses three generous cards, without changing match shelves. */
+.tv-mode .portal-page--club-jdt .tv-jdt-profile .tv-collection-shelf>.tv-collection-tile{
+ height:clamp(145px,25vh,270px);align-content:center;justify-items:center;text-align:center;
+ gap:clamp(6px,1.4vh,17px);padding:clamp(10px,1.25vw,24px);
 }
+.tv-mode .portal-page--club-jdt .tv-jdt-profile .tv-collection-shelf>.tv-collection-tile>.tv-hub-icon{
+ position:static;inset:auto;width:clamp(37px,8.6vh,92px);height:clamp(37px,8.6vh,92px);
+}
+.tv-mode .portal-page--club-jdt .tv-jdt-profile .tv-collection-shelf>.tv-collection-tile>b{font-size:clamp(15px,2.85vh,34px)}

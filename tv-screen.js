@@ -179,7 +179,7 @@
     collectionObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
       for(const {target} of entries)target.dispatchEvent(new Event('tv-shelf-resize'));
     }):null;
-    const strips=app.querySelectorAll('.portal-page--home .tv-collection-shelf,.portal-page--home .tv-match-shelf,.portal-page--home .tv-club-shelf,.portal-page--club-jdt .tv-hub .tv-match-shelf,.portal-page--club-jdt .tv-hub .tv-club-shelf,.tv-position-strip,.tv-stats-strip');
+    const strips=app.querySelectorAll('.portal-page--home .tv-collection-shelf,.portal-page--home .tv-match-shelf,.portal-page--home .tv-club-shelf,.tv-position-strip,.tv-stats-strip');
     for(const strip of strips){
       const shelf=strip.closest('.tv-shelf');
       const heading=shelf?.querySelector('h2');
