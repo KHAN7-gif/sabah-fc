@@ -553,17 +553,32 @@ const jdtTvResults=[
  ['2026-10-08','Svay Rieng FC',6,0,'shopee'],['2026-11-19','Cong An Hanoi FC',3,1,'shopee'],['2026-12-10','Shan United FC',5,0,'shopee'],['2026-12-17','Persib Bandung',0,0,'shopee']
 ].map(([date,opponent,forGoals,against,competition='league'])=>({date,opponent,forGoals,against,competition,...(competition==='fa'?{stage:jdtTvFaRounds[date]?.[0],leg:jdtTvFaRounds[date]?.[1]}:{round:jdtTvRounds[date]})})).sort((a,b)=>b.date.localeCompare(a.date));
 const jdtTvFixtures=[
- {date:'2026-12-23',opponent:'Selangor FC',venue:'Sultan Ibrahim Stadium',competition:'league'},
- {date:'2026-12-30',opponent:'Melaka FC',venue:'Hang Jebat Stadium',competition:'league'},
+ // MFL fixture revision 19 Nov 2026: https://www.malaysianfootballleague.com/Content/Post/Watch/6608
+ ...[
+  [13,"2027-01-09","Kelantan Red Warrior FC","21:00","Stadium Sultan Muhammad Ke-IV, Kota Bharu",true],
+  [12,"2027-01-26","Kuching City FC","20:15","Stadium Taha Ariffin, Kuching",true],
+  [15,"2027-02-03","Sabah FC","17:00","Stadium Likas, Kota Kinabalu",true],
+  [14,"2027-02-21","DPMM FC","21:15","Stadium Negara Hassanal Bolkiah, Berakas",true],
+  [16,"2027-03-21","Negeri Sembilan FC","16:45","Stadium Tuanku Abdul Rahman, Paroi",true],
+  [17,"2027-04-04","Terengganu FC","20:15","Stadium Sultan Ibrahim, Iskandar Puteri",false],
+  [18,"2027-04-20","Kuala Lumpur City FC","20:15","Stadium Bolasepak Kuala Lumpur, Cheras",true],
+  [19,"2027-05-04","Penang FC","21:00","Stadium Sultan Ibrahim, Iskandar Puteri",false],
+  [20,"2027-05-08","Star City FC","21:00","Stadium Tuanku Syed Putra, Kangar",true],
+  [21,"2027-05-14","Selangor FC","20:15","Stadium Majlis Bandaraya Petaling Jaya",true],
+  [22,null,"Melaka FC",null,"Stadium Sultan Ibrahim, Iskandar Puteri",false]
+ ].map(([round,date,opponent,time,venue,away])=>({round,date,opponent,time,venue,away,competition:'league'})),
+ {date:'2026-12-23',opponent:'Selangor FC',time:'20:15',venue:'Sultan Ibrahim Stadium',competition:'league'},
+ {date:'2026-12-30',opponent:'Melaka FC',time:'21:00',venue:'Hang Jebat Stadium',competition:'league'},
  // FA Cup final: official JDT ticket notice and MFL venue announcement.
  {date:'2027-01-16',opponent:'Kuching City FC',venue:'Sultan Ibrahim Stadium',competition:'fa',stage:'Final'},
  {date:'2027-02-09',opponent:'Newcastle Jets FC',venue:'McDonald Jones Stadium',competition:'acle'}
 ];
+const jdtLeaguePastDetails={"1":["21:00","Stadium Sultan Ibrahim, Iskandar Puteri"],"2":["20:15","Stadium Sultan Ibrahim, Iskandar Puteri"],"3":["20:15","Stadium Sultan Ibrahim, Iskandar Puteri"],"4":["21:00","Stadium Sultan Ibrahim, Iskandar Puteri"],"5":["21:00","Stadium Sultan Mizan Zainal Abidin, Gong Badak"],"6":["20:15","Stadium Sultan Ibrahim, Iskandar Puteri"],"9":["20:15","Stadium Sultan Ibrahim, Iskandar Puteri"],"10":["17:00","Stadium Bandaraya, Pulau Pinang"]};
 const jdtFeaturedScorers=[['Jon Irazábal',17],['Marcos Guilherme',95],['Stoichkov',19],['Bérgson',9]];
 function tvJdtClubView(){
  const showCompetition=jdtTvTab==='matches'||jdtTvTab==='goals';
  const matchesSelection=r=>!showCompetition||jdtTvCompetition==='all'||r.competition===jdtTvCompetition;
- const selected=jdtTvResults.filter(matchesSelection),upcoming=jdtTvFixtures.filter(r=>r.date>=malaysiaToday()&&matchesSelection(r));
+ const selected=jdtTvResults.filter(matchesSelection),upcoming=jdtTvFixtures.filter(r=>(!r.date||r.date>=malaysiaToday())&&matchesSelection(r)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
  const source=allMatches().find(m=>m.date==='2026-12-18'&&m.status==='FULL TIME'&&m.home===jdtTvName&&m.away==='Sabah FC');
  const goals=source&&selected.some(r=>r.date===source.date&&r.opponent==='Sabah FC')?matchEvents(source).filter(e=>e.type==='goal'&&e.team===jdtTvName&&e.player&&e.minute&&e.minute!=='—'):[];
  const comp=r=>homeText(...jdtTvCompetitions[r.competition]);
@@ -576,8 +591,10 @@ function tvJdtClubView(){
  const jdtAway=new Set(['2026-09-01','2026-09-04','2026-09-20','2026-10-13','2026-10-18','2026-10-23','2026-11-03','2026-11-19','2026-11-24','2026-12-12','2026-12-17','2026-12-30','2027-02-09']);
  const toFixture=r=>{
    if(source&&r.date===source.date&&r.opponent===source.away)return source;
-   const away=jdtAway.has(r.date);
-   return {...r,round:r.round??jdtTvRounds[r.date],home:away?r.opponent:jdtTvName,away:away?jdtTvName:r.opponent,homeScore:away?r.against:r.forGoals,awayScore:away?r.forGoals:r.against,status:r.forGoals==null?'PREVIEW':'FULL TIME'};
+   const away=r.away??jdtAway.has(r.date);
+   const round=r.round??jdtTvRounds[r.date];
+   const leagueDetail=r.competition==='league'?jdtLeaguePastDetails[round]:null;
+   return {...r,round,time:r.time??leagueDetail?.[0],venue:r.venue??leagueDetail?.[1],home:away?r.opponent:jdtTvName,away:away?jdtTvName:r.opponent,homeScore:away?r.against:r.forGoals,awayScore:away?r.forGoals:r.against,status:r.forGoals==null?'PREVIEW':'FULL TIME'};
  };
  const shownPlayers=jdtFeaturedScorers.map(([name,number],i)=>({name,number,position:['Defender','Midfielder','Midfielder','Forward'][i],featuredGoals:1}));
  const sharedJdtHub=(section='home')=>tvHubRenderer(section,{
