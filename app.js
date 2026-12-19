@@ -102,7 +102,7 @@ const threeGoalView = () => {
       ${document.documentElement.classList.contains('tv-mode')?'':`<div class="three-goal-half"><span>Half</span><div role="group" aria-label="Separuh masa">${[['all','All'],['first','First Half'],['second','Second Half']].map(([key,label])=>'<button type="button" data-goal-half="'+key+'" aria-pressed="'+(threeGoalHalf===key)+'">'+label+'</button>').join('')}</div></div>`}
     </div>
     <div class="three-goal-results"><p class="three-goal-count" data-goal-count role="status" aria-live="polite"></p><button type="button" data-reset-goal-filters>Reset filters</button></div>
-    <ol class="stats-goal-list">${rows}</ol><p class="stats-goal-empty" data-goal-empty hidden>Tiada gol sepadan dengan carian ini.</p>
+    <ol class="stats-goal-list">${tvGroupedMinutes&&goals.length?`<li class="tv-goal-kickoff"><span class="tv-goal-kickoff-minute">0′</span><span class="tv-goal-kickoff-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h7l2-3h9v7h-7a5.5 5.5 0 1 1-5.4-4H3z"/><circle cx="8.5" cy="14.5" r="1.6"/><path d="M17 3v1m5 0-1 1"/></svg>${getLanguage()==='en'?'Kick-off':'Sepak mula'}</span></li>`:''}${rows}</ol><p class="stats-goal-empty" data-goal-empty hidden>Tiada gol sepadan dengan carian ini.</p>
   </section>`;
 };
 
