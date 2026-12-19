@@ -553,6 +553,9 @@ const jdtTvResults=[
  ['2026-10-08','Svay Rieng FC',6,0,'shopee'],['2026-11-19','Cong An Hanoi FC',3,1,'shopee'],['2026-12-10','Shan United FC',5,0,'shopee'],['2026-12-17','Persib Bandung',0,0,'shopee']
 ].map(([date,opponent,forGoals,against,competition='league'])=>({date,opponent,forGoals,against,competition,...(competition==='fa'?{stage:jdtTvFaRounds[date]?.[0],leg:jdtTvFaRounds[date]?.[1]}:{round:jdtTvRounds[date]})})).sort((a,b)=>b.date.localeCompare(a.date));
 const jdtTvFixtures=[
+ // ASEAN United FC official Shopee Cup fixtures; times shown in MYT.
+ {date:'2027-03-04',round:6,opponent:'Port FC',time:'20:00',venue:'Thammasat Stadium',away:true,competition:'shopee'},
+ {date:'2027-04-01',round:7,opponent:'Lion City Sailors FC',time:'20:30',venue:'Sultan Ibrahim Stadium',away:false,competition:'shopee'},
  // MFL fixture revision 19 Nov 2026: https://www.malaysianfootballleague.com/Content/Post/Watch/6608
  ...[
   [13,"2027-01-09","Kelantan Red Warrior FC","21:00","Stadium Sultan Muhammad Ke-IV, Kota Bharu",true],
