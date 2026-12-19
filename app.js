@@ -552,6 +552,8 @@ const jdtTvResults=[
 const jdtTvFixtures=[
  {date:'2026-12-23',opponent:'Selangor FC',venue:'Sultan Ibrahim Stadium',competition:'league'},
  {date:'2026-12-30',opponent:'Melaka FC',venue:'Hang Jebat Stadium',competition:'league'},
+ // FA Cup final: official JDT ticket notice and MFL venue announcement.
+ {date:'2027-01-16',opponent:'Kuching City FC',venue:'Sultan Ibrahim Stadium',competition:'fa',stage:'Final'},
  {date:'2027-02-09',opponent:'Newcastle Jets FC',venue:'McDonald Jones Stadium',competition:'acle'}
 ];
 const jdtFeaturedScorers=[['Jon Irazábal',17],['Marcos Guilherme',95],['Stoichkov',19],['Bérgson',9]];
