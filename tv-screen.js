@@ -87,7 +87,7 @@
   function competitionItemArt(control,option,summary=false){
     const source=competitionArt[option?.value];
     if(source){
-      const icon=document.createElement('img');icon.className='tv-match-comp-logo';icon.src=source;icon.alt='';icon.decoding='async';icon.referrerPolicy='no-referrer';icon.addEventListener('error',()=>icon.remove(),{once:true});control.append(icon);
+      const icon=document.createElement('img');icon.className='tv-match-comp-logo'+(option.value==='acle'?' tv-match-comp-logo--acle':'');icon.src=source;icon.alt='';icon.decoding='async';icon.referrerPolicy='no-referrer';icon.addEventListener('error',()=>icon.remove(),{once:true});control.append(icon);
     }
     const title=document.createElement('span');title.textContent=(option?.textContent||'All')+(summary?' ▾':'');control.append(title);
   }
