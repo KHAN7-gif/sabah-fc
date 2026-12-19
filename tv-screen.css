@@ -813,8 +813,8 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-jdt-hero-crest{width:clamp(45px,11vh,110px);height:clamp(45px,11vh,110px)}
 .tv-jdt-controls,.tv-jdt-controls>div{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
 .tv-jdt-controls label{display:flex;align-items:center;gap:.5rem}
-.tv-jdt-profile :is(button,select){color:#f1f7ff;background:#193459;border:1px solid #54749e;border-radius:.5rem;padding:.45em .75em;font:inherit}
-.tv-jdt-profile button[aria-pressed=true]{color:#122745;background:#a8dcff}
+.tv-jdt-profile .tv-jdt-controls :is(button,select){color:#f1f7ff;background:#193459;border:1px solid #54749e;border-radius:.5rem;padding:.45em .75em;font:inherit}
+.tv-jdt-profile .tv-jdt-controls button[aria-pressed=true]{color:#122745;background:#a8dcff}
 .tv-jdt-list{list-style:none;display:grid;gap:.35rem;padding:0}
 .tv-jdt-list li{display:flex;align-items:center;gap:.7rem;background:#132d51;border:1px solid #324e72;border-radius:.55rem;padding:.32em .6em}
 .tv-jdt-list li strong{flex:1;min-width:0}
