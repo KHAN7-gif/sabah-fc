@@ -155,7 +155,7 @@
     trigger.className='tv-menu-toggle';
     const selected = active();
     currentMenuPage = selected?.dataset.page || currentMenuPage;
-    const jdtRoster=main()?.querySelector('.tv-jdt-roster');
+    const jdtRoster=main()?.querySelector('.tv-jdt-roster,.tv-jdt-player-detail');
     const labelNav=jdtRoster?(side().find(b=>b.dataset.page==='players')||selected):selected;
     const currentLabel=jdtRoster?'Players':labelNav?.textContent.trim()||'Home';
     trigger.setAttribute('aria-label','Open TV menu · '+currentLabel);
@@ -325,7 +325,7 @@
     roster.querySelectorAll('[data-tv-position-page]').forEach(page=>{page.hidden=page!==panel;});
     panel.querySelector('.tv-position-strip')?.dispatchEvent(new Event('tv-shelf-resize'));
     if(focusNew){
-      const tile=panel.querySelector('[data-player-number],.tv-position-empty');
+      const tile=panel.querySelector('[data-player-number],[data-jdt-player],.tv-position-empty');
       tile?.focus({preventScroll:true});
       main()?.scrollTo({top:0,behavior:'instant'});
       tile?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
