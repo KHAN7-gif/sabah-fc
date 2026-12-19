@@ -75,6 +75,27 @@
   let open = false, previous, returnFocus, first = true;
   let trigger, shade, currentMenuPage = 'home';
   const shown = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility === 'visible' && !e.closest('[inert],[hidden]');
+  const matchCompetition = () => main()?.querySelector('button[data-tv-match-competition]');
+  const firstMatchCard = () => main()?.querySelector('.tv-matches-grid .tv-match-shelf button.tv-match-tile:not(:disabled)');
+  function mountMatchCompetition(){
+    const select=main()?.querySelector('.tv-jdt-controls--matches select[data-jdt-competition], select[data-tv-sabah-match-competition]');
+    if(!select||select.hidden)return;
+    const wrap=document.createElement('span'),button=document.createElement('button'),list=document.createElement('span');
+    wrap.className='tv-match-comp-picker';button.type='button';button.dataset.tvMatchCompetition='';button.setAttribute('aria-expanded','false');
+    button.textContent=(select.selectedOptions[0]?.textContent||'All')+' ▾';button.setAttribute('aria-label',(select.parentElement?.firstChild?.textContent?.trim()||'Competition')+': '+button.textContent);
+    list.className='tv-match-comp-options';list.hidden=true;
+    const show=(open,focus=true)=>{list.hidden=!open;button.setAttribute('aria-expanded',String(open));if(focus)(open?list.querySelector('[aria-pressed="true"]'):button)?.focus({preventScroll:true});};
+    for(const option of select.options){const item=document.createElement('button');item.type='button';item.textContent=option.textContent;item.setAttribute('aria-pressed',String(option.selected));item.onclick=()=>{show(false);if(select.value!==option.value){select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));}};list.append(item);}
+    button.onclick=()=>show(list.hidden);
+    list.addEventListener('keydown',e=>{
+      const all=[...list.querySelectorAll('button')],i=all.indexOf(document.activeElement);
+      if(e.key==='Escape'||e.key==='BrowserBack'||e.key==='GoBack'){show(false);e.preventDefault();e.stopPropagation();return;}
+      if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+      all[Math.min(all.length-1,Math.max(0,i+(e.key==='ArrowDown'?1:-1)))]?.focus({preventScroll:true});
+      e.preventDefault();e.stopPropagation();
+    });
+    wrap.append(button,list);select.hidden=true;select.after(wrap);
+  }
   const controls = () => [...(main()?.querySelectorAll('button:not(:disabled),a[href],summary,[role="button"][tabindex="0"],[data-tv-scroll-region][tabindex="0"]') || [])].filter(shown);
   const active = () => side().find(b => b.classList.contains('active')) || side().find(b => b.dataset.page === currentMenuPage) || side()[0];
   const focusContent = () => (controls()[0] || trigger)?.focus({preventScroll:true});
@@ -241,6 +262,7 @@
     if(!nav.length || previous===nav[0])return;
     previous=nav[0];
     enhanceAbout();
+    mountMatchCompetition();
     mountCarousel();
     mountFeaturedPeek();
     matchFeaturedHeight();
@@ -382,6 +404,13 @@
         e.preventDefault();
       }
     }else if(main()?.contains(f)){
+      const competition=matchCompetition(),firstCard=firstMatchCard();
+      if(competition&&e.key==='ArrowDown'&&f===competition&&firstCard){
+        firstCard.focus({preventScroll:true});firstCard.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});e.preventDefault();return;
+      }
+      if(competition&&e.key==='ArrowUp'&&f===firstCard){
+        competition.focus({preventScroll:true});competition.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});e.preventDefault();return;
+      }
       if(focusMatchGrid(f,e.key)){e.preventDefault();return;}
       if(rosterDirection(f,e.key)){e.preventDefault();return;}
       const horizontal=e.key==='ArrowLeft'||e.key==='ArrowRight';
