@@ -582,7 +582,11 @@ function tvJdtClubView(){
  const source=allMatches().find(m=>m.date==='2026-12-18'&&m.status==='FULL TIME'&&m.home===jdtTvName&&m.away==='Sabah FC');
  const goals=source&&selected.some(r=>r.date===source.date&&r.opponent==='Sabah FC')?matchEvents(source).filter(e=>e.type==='goal'&&e.team===jdtTvName&&e.player&&e.minute&&e.minute!=='—'):[];
  const comp=r=>homeText(...jdtTvCompetitions[r.competition]);
- const crest=(name,cls)=>clubLogoUrls[name]?clubLogo(name,cls):'<span class="'+cls+' tv-jdt-initials" aria-hidden="true">'+esc(name.split(/\s+/).slice(0,2).map(t=>t[0]).join(''))+'</span>';
+ const crest=(name,cls)=>{
+   const fallback='<span class="'+cls+' tv-jdt-initials" aria-hidden="true">'+esc(name.split(/\s+/).slice(0,2).map(t=>t[0]).join(''))+'</span>';
+   if(name==='UM-Damansara United')return '<img class="'+cls+'" src="https://the-afl.my/assets/crests/um-damansara.png" alt="" aria-hidden="true" title="UM-Damansara United · AFL" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">'+fallback.replace('<span ','<span hidden ');
+   return clubLogoUrls[name]?clubLogo(name,cls):fallback;
+ };
  const button=(mode,en,bm)=>'<button type="button" data-jdt-view="'+mode+'" aria-pressed="'+String(jdtTvTab===mode)+'">'+homeText(en,bm)+'</button>';
  const options=Object.entries(jdtTvCompetitions).map(([key,words])=>'<option value="'+key+'"'+(jdtTvCompetition===key?' selected':'')+'>'+homeText(...words)+'</option>').join('');
  const matchRows=(list,planned=false)=>list.map(r=>'<li>'+crest(r.opponent,'tv-jdt-crest')+'<strong>'+esc(r.opponent)+'</strong><small>'+esc(comp(r)+' · '+formatDate(r.date))+'</small><b>'+(planned?'VS':r.forGoals+'–'+r.against)+'</b></li>').join('');
