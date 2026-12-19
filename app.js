@@ -584,7 +584,7 @@ function tvJdtClubView(){
  const comp=r=>homeText(...jdtTvCompetitions[r.competition]);
  const crest=(name,cls)=>{
    const fallback='<span class="'+cls+' tv-jdt-initials" aria-hidden="true">'+esc(name.split(/\s+/).slice(0,2).map(t=>t[0]).join(''))+'</span>';
-   if(name==='UM-Damansara United')return '<img class="'+cls+'" src="https://the-afl.my/assets/crests/um-damansara.png" alt="" aria-hidden="true" title="UM-Damansara United · AFL" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">'+fallback.replace('<span ','<span hidden ');
+   if(name==='UM-Damansara United')return '<span class="club-logo '+cls+'"><img src="https://the-afl.my/assets/crests/um-damansara.png" alt="Logo UM-Damansara United" title="UM-Damansara United · AFL" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="club-logo-fallback" hidden>UMD</span></span>';
    return clubLogoUrls[name]?clubLogo(name,cls):fallback;
  };
  const button=(mode,en,bm)=>'<button type="button" data-jdt-view="'+mode+'" aria-pressed="'+String(jdtTvTab===mode)+'">'+homeText(en,bm)+'</button>';
