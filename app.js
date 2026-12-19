@@ -550,7 +550,11 @@ function tvHubView(section){
  if(sabahMatches.some(m=>competitionOf(m)==='malaysia'))options.push(['malaysia','Piala Malaysia','Piala Malaysia']);
  const picker=section==='matches'?'<div class="tv-jdt-controls tv-jdt-controls--matches tv-sabah-match-controls"><label>'+homeText('Competition','Pertandingan')+' <select data-tv-sabah-match-competition>'+options.map(([key,en,bm])=>'<option value="'+key+'"'+(key===tvSabahMatchCompetition?' selected':'')+'>'+homeText(en,bm)+'</option>').join('')+'</select></label></div>':'';
 
- const players=[...[...referenceSquad.starters,...referenceSquad.subs].map(p=>({...getPlayer(p),rosterKey:String(p.number)})),...data.players.map((p,i)=>({...getPlayer(p),rosterKey:'extra:'+i}))].sort((a,b)=>Number(a.number)-Number(b.number));
+ const keeperPriority=p=>{
+  if(section!=='players'||squadPositionLabel(p.position)!=='Goalkeeper')return 2;
+  return Number(p.number)===22?0:Number(p.number)===31?1:2;
+ };
+ const players=[...[...referenceSquad.starters,...referenceSquad.subs].map(p=>({...getPlayer(p),rosterKey:String(p.number)})),...data.players.map((p,i)=>({...getPlayer(p),rosterKey:'extra:'+i}))].sort((a,b)=>keeperPriority(a)-keeperPriority(b)||Number(a.number)-Number(b.number));
  const past=matches.filter(m=>m.status==='FULL TIME').sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  const featuredPlayers=()=>{
   const totals=calculatedPlayerStats().players;
