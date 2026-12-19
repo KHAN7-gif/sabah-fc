@@ -457,7 +457,7 @@ function tvPlayerProfile(jdtPlayer){
  }
  fields.push(['minutes',homeText('Minutes Played','Minit Bermain'),isJdt?(jdtStats.minutes??'—'):minutes]);
  const performanceTitle=isJdt?homeText('Super League 2026/27','Liga Super 2026/27'):homeText('Performance','Prestasi');
- const leagueCoverage=isJdt?'<p class="muted">'+homeText('MFL · 9 of 9 matches through 18 Dec 2026 · — not verified','MFL · 9 daripada 9 perlawanan hingga 18 Dis 2026 · — belum disahkan')+'</p>':'';
+ const leagueCoverage=isJdt?'<p class="muted">'+homeText('MFL · 9 of 9 matches through 18 Dec 2026 · Time in min:sec · — not verified','MFL · 9 daripada 9 perlawanan hingga 18 Dis 2026 · Masa dalam min:saat · — belum disahkan')+'</p>':'';
 
  // Sabah FC's signing statement as reported by Bernama (2585291): Juan Flere Pizzuti.
  const registeredName=String(p.name||'').trim();
@@ -615,7 +615,9 @@ const jdtSeasonStats=Object.fromEntries(Object.entries({"1":[0,0],"2":[0,0],"3":
 // MFL team totals (2393/5338). Assists from the Match Statistics tables:
  // 403766, 403770, 403775, 405153, 405363, 409308, 418575, 418576, 418877.
  // 35 player goals + 1 opposition own goal; 27 assists. Missing individual values are intentionally absent.
-const jdtLeagueStats=Object.fromEntries(Object.entries({"1":[2,0,0,0],"2":[1,0,0,0],"4":[9,0,1,0],"5":[5,0,2,0],"7":[9,8,0,0],"8":[3,0,1,0],"9":[7,8,0,0],"10":[9,2,0,0],"11":[4,1,0,0],"12":[1,0,0,0],"13":[1,0,0,0],"14":[4,0,0,0],"16":[7,0,0,0],"17":[3,1,0,0],"19":[9,2,0,0],"20":[1,0,0,0],"21":[7,0,0,0],"22":[4,0,0,0],"23":[1,1,0,0],"24":[4,2,0,0],"25":[3,2,0,0],"26":[8,0,0,0],"28":[8,0,2,0],"29":[2,1,0,0],"30":[1,0,0,0],"33":[4,0,0,0],"47":[1,0,0,0],"77":[7,1,2,0],"81":[6,1,0,0],"88":[2,0,0,0],"95":[7,5,0,0],"97":[2,0,0,0]}).map(([n,[appearances,goals,yellow,red]])=>[n,{appearances,goals,yellow,red,assists:({"4":3,"7":1,"8":2,"9":2,"10":9,"11":1,"19":2,"21":2,"22":1,"24":1,"28":1,"81":1,"88":1})[n]??0,...({"1":{"saves":1,"goalsConceded":0},"16":{"saves":6,"goalsConceded":0}})[n]}]));
+// Individual MFL competition profiles report minutes:seconds. Keeper full matches checked in official Game Logs.
+const jdtLeagueMinutes={"1":"180:00","2":"90:00","4":"383:54","5":"387:04","7":"446:27","8":"176:59","9":"442:30","10":"780:28","11":"176:44","12":"12:14","13":"31:24","14":"170:18","16":"630:00","17":"252:41","19":"404:12","20":"9:16","21":"584:49","22":"223:52","23":"90:00","24":"225:00","25":"211:05","26":"720:00","28":"428:05","29":"53:07","30":"11:03","33":"198:18","47":"69:01","77":"325:31","81":"540:00","88":"79:34","95":"506:59","97":"56:33"};
+const jdtLeagueStats=Object.fromEntries(Object.entries({"1":[2,0,0,0],"2":[1,0,0,0],"4":[9,0,1,0],"5":[5,0,2,0],"7":[9,8,0,0],"8":[3,0,1,0],"9":[7,8,0,0],"10":[9,2,0,0],"11":[4,1,0,0],"12":[1,0,0,0],"13":[1,0,0,0],"14":[4,0,0,0],"16":[7,0,0,0],"17":[3,1,0,0],"19":[9,2,0,0],"20":[1,0,0,0],"21":[7,0,0,0],"22":[4,0,0,0],"23":[1,1,0,0],"24":[4,2,0,0],"25":[3,2,0,0],"26":[8,0,0,0],"28":[8,0,2,0],"29":[2,1,0,0],"30":[1,0,0,0],"33":[4,0,0,0],"47":[1,0,0,0],"77":[7,1,2,0],"81":[6,1,0,0],"88":[2,0,0,0],"95":[7,5,0,0],"97":[2,0,0,0]}).map(([n,[appearances,goals,yellow,red]])=>[n,{minutes:jdtLeagueMinutes[n],appearances,goals,yellow,red,assists:({"4":3,"7":1,"8":2,"9":2,"10":9,"11":1,"19":2,"21":2,"22":1,"24":1,"28":1,"81":1,"88":1})[n]??0,...({"1":{"saves":1,"goalsConceded":0,"cleanSheets":2},"16":{"saves":6,"goalsConceded":0,"cleanSheets":7}})[n]}]));
 const jdtFeaturedKeeper=16; // MFL Goalkeeper of the Year 2025/26: https://www.malaysianfootballleague.com/Content/Post/Watch/6120
 const jdtRosterFlags=p=>[...new Set([p.country,p.country2].filter(Boolean))].map(countryFlag).join('');
 const jdtKitAsset=p=>['GK','GOALKEEPER'].includes(String(p.position).toUpperCase())?'assets/players/jdt-goalkeeper-jersey-silhouette.svg':'assets/players/jdt-home-jersey-silhouette.svg';
