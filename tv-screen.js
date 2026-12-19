@@ -336,14 +336,14 @@
     return winner;
   }
   function focusMatchGrid(focused,key){
-    const shelf=focused.closest('.portal-page--matches .tv-matches-grid .tv-match-shelf');
+    const shelf=focused.closest('.tv-matches-grid .tv-match-shelf');
     if(!shelf||!focused.matches('button.tv-match-tile'))return false;
     const cards=[...shelf.querySelectorAll(':scope > button.tv-match-tile:not(:disabled)')];
     const index=cards.indexOf(focused);
     if(index<0)return false;
     // The Matches layout is a CSS grid; avoid measuring every card on each D-pad press.
     const columns=getComputedStyle(shelf).gridTemplateColumns.trim().split(/\s+/).length;
-    if(columns<2)return false;
+    if(columns<1)return false;
     const col=index%columns;
     let target;
     switch(key){

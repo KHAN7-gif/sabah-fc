@@ -42,7 +42,7 @@ export function renderTvHub(section,d){
     const credit=photo?'<span class="tv-collection-credit" aria-hidden="true">'+'Photo: '+e(photo[1])+'</span>':'';
     return '<button type="button" class="tv-collection-tile tv-collection-'+i+(photo?' has-feature-photo':'')+'" '+(club?club.featureAttrs(page):'data-go="'+page+'"')+'>'+art+icon(page)+'<b>'+label+credit+'</b><small>'+description+'</small></button>';
   };
-  const upcoming=d.upcoming.map(({m})=>m), past=d.past.map(m=>{
+  const upcoming=d.upcoming.map(({m})=>m).sort(section==='matches'?(a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||String(a.time||'99:99').localeCompare(String(b.time||'99:99')):()=>0), past=d.past.map(m=>{
     const info=isLeague(m)?verifiedTvPast.get([m.date,m.home,m.away].join('|')):null;
     return info?{...m,time:m.time||info.time,venue:m.venue||info.venue}:m;
   }), live=d.live;
