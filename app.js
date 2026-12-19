@@ -394,15 +394,15 @@ function adminSummaryView(){return `<div class="admin-summary"><div><small>${hom
 function adminLoginView(){return '<section class="panel local-editor-intro"><h2>Local editor</h2><p>Changes are saved only in this browser. Export the JSON file and update published-data.json in GitHub to publish them for everyone.</p><button type="button" data-admin-demo>Open local editor</button></section>'}
 
 function openTvHighlight(m,id,trigger){
- const dialog=document.createElement('dialog');dialog.className='tv-highlight-dialog';dialog.setAttribute('aria-label','Match Highlights');
- dialog.innerHTML='<div class="tv-highlight-bar"><strong>'+esc(m.home+' vs '+m.away)+'</strong><button type="button" class="tv-highlight-close">Close ×</button></div><iframe referrerpolicy="strict-origin-when-cross-origin" title="YouTube match highlights" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
- const frame=dialog.querySelector('iframe'),close=dialog.querySelector('button');
+ const dialog=document.createElement('dialog');dialog.className='tv-highlight-dialog';dialog.setAttribute('aria-label','Match Highlights');dialog.setAttribute('aria-description',getLanguage()==='en'?'Press Back or Escape to close.':'Tekan Kembali untuk keluar.');
+ dialog.innerHTML='<span class="tv-highlight-focus" tabindex="-1" autofocus></span><iframe referrerpolicy="strict-origin-when-cross-origin" title="YouTube match highlights" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+ const frame=dialog.querySelector('iframe'),focusTarget=dialog.querySelector('.tv-highlight-focus');
  let pushed=false;
  const cleanup=()=>{if(!dialog.isConnected)return;window.removeEventListener('popstate',cleanup);dialog.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});};
  const dismiss=()=>{if(pushed&&history.state?.sabahTvHighlight)history.back();else cleanup();};
  window.addEventListener('popstate',cleanup);
- dialog.addEventListener('cancel',event=>{event.preventDefault();dismiss()});close.onclick=dismiss;
- document.body.append(dialog);dialog.showModal();close.focus({preventScroll:true});
+ dialog.addEventListener('cancel',event=>{event.preventDefault();dismiss()});
+ document.body.append(dialog);dialog.showModal();focusTarget.focus({preventScroll:true});
  try{history.pushState({...history.state,sabahTvHighlight:true},'');pushed=true;}catch{}
  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1';
 }
