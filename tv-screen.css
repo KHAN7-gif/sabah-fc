@@ -841,3 +841,8 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-jdt-profile .tv-jdt-shared-art{display:grid;place-items:center;background:linear-gradient(125deg,#0e2244,#481f3e)}
 .tv-jdt-profile .tv-jdt-shared-art>.tv-hero-crest{width:clamp(68px,17vh,180px);height:clamp(68px,17vh,180px)}
 .tv-jdt-profile .tv-jdt-player-art{display:grid;place-items:center;background:linear-gradient(150deg,#0e2244,#6e2647);color:#d3e8ff;font-size:clamp(24px,6vh,58px);font-weight:850}
+
+.tv-mode .portal-page--club-jdt .tv-jdt-profile .tv-collection-shelf{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.15vw,23px);overflow:visible;
+}
+.tv-mode .portal-page--club-jdt .tv-jdt-profile .tv-collection-shelf>.tv-collection-tile{width:100%;min-width:0;max-width:none;aspect-ratio:auto;box-sizing:border-box}
