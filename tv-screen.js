@@ -70,7 +70,7 @@
     const photoCredits=document.createElement('section');
     photoCredits.className='tv-about tv-about-photo-credits';
     photoCredits.setAttribute('aria-labelledby','tv-about-credits-title');
-    photoCredits.innerHTML="<h3 id=\"tv-about-credits-title\">Photo Credits</h3><ul><li><strong>Featured photos:</strong> Sabah FC · Matches, Players, Stats and Goals</li><li><strong>Stadium Likas:</strong> Sabah FC · Table background</li><li><strong>Hall of Fame / Honours:</strong> BERNAMA · Sabah FC Challenge Cup photo</li><li><strong>Hero Slider:</strong> GOAL · Malaysia Super League trophy; Malaysian Football League · FA Cup trophy</li><li><strong>Competition logos:</strong> AFC Champions League Elite trophy · Asian Football Confederation (reference via Wikipedia); Shopee Cup artwork by ASEAN Football Federation via Wikimedia Commons (CC BY 4.0)</li><li><strong>Club logos:</strong> Club and league sources, including Amateur Football League and ASEAN United FC</li></ul><p><a href=\"assets/competition-svg/shopee-cup-attribution.txt\">Shopee Cup attribution</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0 license</a></p>";
+    photoCredits.innerHTML="<h3 id=\"tv-about-credits-title\">Photo Credits</h3><ul><li><strong>Featured photos:</strong> Sabah FC · Matches, Players, Stats and Goals</li><li><strong>Stadium Likas:</strong> Sabah FC · Table background</li><li><strong>Hall of Fame / Honours:</strong> BERNAMA · Sabah FC Challenge Cup photo</li><li><strong>Hero Slider:</strong> GOAL · Malaysia Super League trophy; Malaysian Football League · FA Cup trophy</li><li><strong>Competition logos:</strong> AFC Champions League Elite · Asian Football Confederation; Shopee Cup · ASEAN Football Federation; Piala FA · Malaysian Football League (references via Wikipedia); Liga Super logo reference via <a href=\"https://football-logos.cc/malaysia/malaysia-super-league/\">Football Logos</a></li><li><strong>Club logos:</strong> Club and league sources, including Amateur Football League and ASEAN United FC</li></ul><p><a href=\"assets/competition-svg/competition-reference-sources.txt\">Competition logo sources</a></p>";
     const panels=[...content.querySelectorAll(':scope>.panel,:scope>.about-admin-access')];
     for(const panel of panels)left.append(panel);
     const aboutPanel=panels.find(panel=>panel.querySelector('h2')?.textContent.trim()==='About Sabah FC Fan Portal');
@@ -84,13 +84,7 @@
   const shown = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility === 'visible' && !e.closest('[inert],[hidden]');
   const matchCompetition = () => main()?.querySelector('button[data-tv-match-competition]');
   const firstMatchCard = () => main()?.querySelector('.tv-matches-grid .tv-match-shelf button.tv-match-tile:not(:disabled)');
-  const competitionArt={
-    league:'assets/competition-svg/liga-super.svg',
-    fa:'assets/competition-svg/piala-fa.svg',
-    malaysia:'assets/competition-svg/piala-malaysia.svg',
-    acle:'assets/competition-svg/afc-elite-trophy-reference.webp',
-    shopee:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Shopee_Cup_logo.svg/250px-Shopee_Cup_logo.svg.png'
-  };
+  const competitionArt={"league":"assets/competition-svg/liga-super-reference.webp","fa":"assets/competition-svg/piala-fa-reference.webp","malaysia":"assets/competition-svg/piala-malaysia.svg","shopee":"assets/competition-svg/shopee-cup-reference.webp","acle":"assets/competition-svg/afc-elite-trophy-reference.webp"};
   function competitionItemArt(control,option,summary=false){
     const source=competitionArt[option?.value];
     if(source){
