@@ -867,3 +867,6 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-sabah-match-controls{display:flex;justify-content:flex-end;align-items:center}
 .tv-mode .tv-sabah-match-controls label{display:flex;align-items:center;gap:.5rem}
 .tv-mode .tv-sabah-match-controls select{color:#f1f7ff;background:#193459;border:1px solid #54749e;border-radius:.5rem;padding:.45em .75em;font:inherit}
+
+.tv-mode .tv-sabah-matches-brand{display:flex;align-items:center;gap:1rem;margin:.65rem 0 1rem}
+.tv-mode .tv-sabah-matches-brand h1{margin:0}
