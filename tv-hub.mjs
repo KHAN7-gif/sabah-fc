@@ -80,7 +80,7 @@ export function renderTvHub(section,d){
   const hero=heroSlides.length?'<section class="tv-feature-carousel" aria-label="Featured matches">'+heroSlides.map((m,i)=>m===faArchive?faHero(i):heroSlide(m,i)).join('')+(heroSlides.length>1?'<div class="tv-carousel-controls" aria-label="Featured match controls">'+heroSlides.map((m,i)=>'<button type="button" class="tv-carousel-dot" data-tv-slide-select="'+i+'" aria-label="'+e('Slide '+(i+1)+': '+(m===faArchive?m.home+' · '+m.away:m.home+' vs '+m.away))+'"'+(i===0?' aria-current="true"':'')+'><span aria-hidden="true"></span></button>').join('')+'<button type="button" class="tv-carousel-pause" data-tv-carousel-pause aria-label="Pause automatic slides" title="Pause automatic slides"><span aria-hidden="true">Ⅱ</span></button></div>':'')+'</section>':'';
 
   // The two official bracket graphics are different seasons. Only the played final has video.
-  const extras=section==='home'?shelf('Featured',(club?[tile('stats','Stats','Team and player numbers',2)]:[
+  const extras=section==='home'?shelf('Featured',(club?[tile('matches','Matches','All results and fixtures',0),tile('standing','Table','League standings',0),tile('players','Players','Meet the squad',1)]:[
     tile('matches','Matches','All results and fixtures',0),tile('standing','Table','League standings',0),tile('players','Players','Meet the squad',1),
     tile('stats','Stats','Team and player numbers',2),tile('tree-goals','Goals','Goals and assists',3),
     tile('honor-roll','Honours','Club achievements',4)
