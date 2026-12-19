@@ -62,7 +62,7 @@ export function renderTvHub(section,d){
     d.players.forEach(p=>(known[positionLabel(p.position)]||other).push(p));
     const groups=positions.map(position=>[position+'s',known[position]]);
     if(other.length)groups.push(['Other players',other]);
-    return '<div class="tv-hub tv-squad-hub tv-position-pages">'+groups.map(([title,list],i)=>
+    return '<div class="tv-hub tv-squad-hub tv-position-pages'+(club?' tv-jdt-roster':'')+'">'+groups.map(([title,list],i)=>
       '<section class="tv-shelf tv-position-page" data-tv-position-page="'+i+'" aria-label="'+e(title)+'"'+(i?' hidden':'')+'>'+
       '<h2><span class="tv-position-heading-icon">'+(positionIcon?.(positions[i]||'ALL')||'')+'</span>'+e(title)+'</h2><span class="tv-position-index" aria-hidden="true">'+(i+1)+' / '+groups.length+'</span>'+
       '<div class="tv-shelf-cards tv-player-shelf tv-position-strip">'+(list.length?list.map(p=>player(p)).join(''):'<button type="button" class="tv-position-empty" aria-disabled="true">No players listed</button>')+'</div>'+

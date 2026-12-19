@@ -155,12 +155,14 @@
     trigger.className='tv-menu-toggle';
     const selected = active();
     currentMenuPage = selected?.dataset.page || currentMenuPage;
-    const currentLabel = selected?.textContent.trim() || 'Home';
+    const jdtRoster=main()?.querySelector('.tv-jdt-roster');
+    const labelNav=jdtRoster?(side().find(b=>b.dataset.page==='players')||selected):selected;
+    const currentLabel=jdtRoster?'Players':labelNav?.textContent.trim()||'Home';
     trigger.setAttribute('aria-label','Open TV menu · '+currentLabel);
     trigger.setAttribute('aria-controls','tv-floating-nav');
     trigger.title='Menu (←)';
     trigger.innerHTML='<svg class="tv-chip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span class="tv-chip-pill"><span class="tv-chip-icon" aria-hidden="true"></span><span class="tv-chip-name"></span></span>';
-    const crest=selected?.querySelector('svg');
+    const crest=labelNav?.querySelector('svg');
     if(crest)trigger.querySelector('.tv-chip-icon').append(crest.cloneNode(true));
     trigger.querySelector('.tv-chip-name').textContent=currentLabel;
     trigger.addEventListener('click',()=>setMenu(true));
