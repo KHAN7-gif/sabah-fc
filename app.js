@@ -86,11 +86,11 @@ const threeGoalView = () => {
     <li class="stats-goal-row${tvGroupedMinutes&&index>0&&goals[index-1].minute===minute&&goals[index-1].added===added?" stats-goal-row--same-minute":""}" data-goal-search="${esc(searchText)}" data-goal-matchday="${esc(matchday)}" data-goal-half="${half}">
       <span class="stats-goal-minute">${minute}${added ? '+' + added : ''}′</span>
       <span class="stats-goal-photo-wrap">${photo || ''}</span>
-      <strong class="stats-goal-scorer">${esc(player || 'Penjaring belum direkodkan')}<small>Matchday ${esc(matchday||'—')}</small></strong>
+      <strong class="stats-goal-scorer">${esc(player || 'Penjaring belum direkodkan')}${tvGroupedMinutes?'':`<small>Matchday ${esc(matchday||'—')}</small>`}</strong>
       <span class="stats-goal-vs">vs</span>
       <span class="stats-goal-opponent">
         ${clubLogo(opponent, 'stats-goal-crest')}
-        <span>${esc(opponent)}<small>${esc(competition)}</small><small>${esc(formatDate(date))}</small></span>
+        <span>${tvGroupedMinutes?'vs ':''}${esc(opponent)}<small>${esc(competition)}</small><small>${esc(formatDate(date))}${tvGroupedMinutes&&matchday?' · Matchday '+esc(matchday):''}</small></span>
       </span>
     </li>`).join('');
   return `<section class="stats-board" aria-label="Gol Sabah FC mengikut minit">
