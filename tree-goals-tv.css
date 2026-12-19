@@ -74,3 +74,40 @@
 .tv-mode .portal-page--tree-goals .three-goal-filters div.tv-goal-league-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 
 .tv-mode .portal-page--tree-goals .tv-goal-league-tabs>button{min-width:0;font-size:clamp(12px,2.05vh,25px);gap:clamp(4px,.65vw,10px);white-space:normal}
+
+/* TV goal cards. Existing photos, data and D-pad behavior are unchanged. */
+.tv-mode .portal-page--tree-goals .stats-goal-list{gap:clamp(6px,1vh,12px);padding-right:clamp(4px,.55vw,10px)}
+.tv-mode .portal-page--tree-goals .stats-goal-row{
+ --goal-portrait:clamp(45px,10.5vh,118px);
+ display:grid;grid-template-columns:var(--goal-portrait) clamp(56px,8.2vh,108px) minmax(0,1.16fr) minmax(0,1fr);
+ gap:clamp(8px,1.15vw,20px);min-height:calc(var(--goal-portrait) + 10px);
+ padding:5px clamp(10px,1.35vw,24px) 5px clamp(6px,.7vw,14px);
+ border:1px solid #355277;border-radius:clamp(10px,1.25vh,16px);
+ background:linear-gradient(105deg,#203d68 0%,#142b4e 47%,#112341 100%);
+ box-shadow:inset 3px 0 #436f9c;
+}
+.tv-mode .portal-page--tree-goals .stats-goal-row[hidden]{display:none!important}
+.tv-mode .portal-page--tree-goals .stats-goal-photo-wrap{
+ grid-column:1;grid-row:1;width:var(--goal-portrait);height:var(--goal-portrait);
+ border-radius:clamp(8px,1.1vh,14px);overflow:hidden;display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 38%,#365887,#1a3154 75%);
+}
+.tv-mode .portal-page--tree-goals .stats-goal-photo-wrap:empty{display:none}
+.tv-mode .portal-page--tree-goals .stats-goal-photo-wrap :is(img,svg){width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center bottom}
+.tv-mode .portal-page--tree-goals .stats-goal-minute{
+ grid-column:2;grid-row:1;justify-self:center;border-radius:999px;
+ padding:.25em .5em;border:1px solid #746957;background:#2d2d37;color:#ffd693;font-size:clamp(14px,2.7vh,32px)
+}
+.tv-mode .portal-page--tree-goals .stats-goal-scorer{
+ grid-column:3;grid-row:1;color:#f5f8ff;font-size:clamp(14px,3vh,34px);font-weight:800
+}
+.tv-mode .portal-page--tree-goals .stats-goal-row small{color:#b3c7e2;font-weight:500;margin-top:.22em}
+.tv-mode .portal-page--tree-goals .stats-goal-vs{display:none}
+.tv-mode .portal-page--tree-goals .stats-goal-opponent{
+ grid-column:4;grid-row:1;padding-left:clamp(7px,1.05vw,18px);border-left:1px solid #355277;
+ font-size:clamp(12px,2.2vh,25px);color:#deebff
+}
+@media (max-width:680px){
+ .tv-mode .portal-page--tree-goals .stats-goal-row{gap:6px;grid-template-columns:var(--goal-portrait) minmax(42px,auto) minmax(0,1fr) minmax(0,1fr)}
+ .tv-mode .portal-page--tree-goals .stats-goal-opponent{padding-left:5px}
+}
