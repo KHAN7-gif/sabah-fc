@@ -863,3 +863,7 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-jdt-controls.tv-jdt-controls--matches{justify-content:flex-end;margin-block:0 .7rem}
 .tv-mode .tv-jdt-controls--matches label{max-width:100%}
 .tv-mode .tv-jdt-controls--matches select{max-width:100%;min-width:0}
+
+.tv-mode .tv-sabah-match-controls{display:flex;justify-content:flex-end;align-items:center}
+.tv-mode .tv-sabah-match-controls label{display:flex;align-items:center;gap:.5rem}
+.tv-mode .tv-sabah-match-controls select{color:#f1f7ff;background:#193459;border:1px solid #54749e;border-radius:.5rem;padding:.45em .75em;font:inherit}
