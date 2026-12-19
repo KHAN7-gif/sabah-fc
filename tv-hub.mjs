@@ -59,10 +59,13 @@ export function renderTvHub(section,d){
   }
   const latestResult=past.find(m=>score(m));
   const [nextMatch,followingMatch]=upcoming.filter(m=>d.fixturePhase(m)!=='awaiting');
-  const featuredMatches=[...new Set([d.featuredWatch,nextMatch,latestResult,followingMatch].filter(Boolean))].slice(0,3);
+  const upcomingFaFinal=club?upcoming.find(m=>m.competition==='fa'&&m.stage==='Final'):null;
+  const featuredMatches=[...new Set([d.featuredWatch,nextMatch,latestResult,upcomingFaFinal||followingMatch].filter(Boolean))].slice(0,3);
   if(!featuredMatches.length&&live[0])featuredMatches.push(live[0]);
   const heroLine=(name,value)=>'<span class="tv-hero-line'+(value==null?'':' tv-hero-line--scored')+'">'+clubLogo(name,'tv-hero-crest')+'<span>'+e(name)+'</span>'+(value==null?'':'<strong class="tv-hero-score">'+e(value)+'</strong>')+'</span>';
-  const heroArt=m=>club?'<div class="tv-hero-split tv-jdt-shared-art" aria-hidden="true">'+clubLogo(club.name,'tv-hero-crest')+'</div>':isLeague(m)
+  const heroArt=m=>club&&m.competition==='fa'
+    ?'<figure class="tv-hero-split tv-hero-trophy tv-fa-mfl-art"><img src="assets/trophies/tv-fa-cup-mfl.jpg?v=1" alt="Trofi Piala FA Malaysia"><figcaption><strong>Piala FA</strong><small>Photo: MFL</small></figcaption></figure>'
+    :club&&!isLeague(m)?'<div class="tv-hero-split tv-jdt-shared-art" aria-hidden="true">'+clubLogo(club.name,'tv-hero-crest')+'</div>':isLeague(m)
     ?'<figure class="tv-hero-split tv-hero-trophy"><img src="assets/trophies/tv-liga-super.jpg?v=1" alt="Malaysia Super League trophy"><figcaption>Photo: GOAL</figcaption></figure>'
     :'<div class="tv-hero-split" aria-hidden="true"><strong>'+(score(m)?e(score(m).join(' – ')):'VS')+'</strong></div>';
   const heroScorers=m=>{
