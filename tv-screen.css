@@ -872,3 +872,5 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-mode .tv-sabah-matches-brand h1{margin:0}
 
 .tv-mode .tv-shelf-cards>button.tv-match-shopee{border:2px solid #ff9a4a;box-shadow:0 5px 15px #06102260,inset 0 0 0 1px #ff9a4a30}
+
+.tv-mode .tv-shelf-cards>button.tv-match-acle{border:2px solid #bd9aef;box-shadow:0 5px 15px #06102260,inset 0 0 0 1px #bd9aef3b}
