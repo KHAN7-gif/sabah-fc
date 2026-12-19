@@ -585,7 +585,8 @@ const jdtFirstTeam=[{"name":"Christian Abad Amat","number":1,"position":"Goalkee
 const jdtSeasonStats=Object.fromEntries(Object.entries({"1":[0,0],"2":[0,0],"3":[0,0],"4":[0,0],"5":[0,0],"6":[0,0],"7":[13,0],"8":[0,0],"9":[11,1],"10":[4,1],"11":[3,0],"12":[3,0],"13":[0,0],"14":[0,0],"15":[0,0],"16":[0,0],"17":[1,0],"18":[0,0],"19":[6,0],"20":[1,0],"21":[0,0],"22":[0,0],"23":[4,1],"24":[7,1],"25":[3,0],"26":[2,0],"27":[0,0],"28":[1,0],"29":[1,0],"30":[0,0],"33":[1,0],"41":[0,0],"47":[0,0],"58":[0,0],"77":[1,0],"81":[2,0],"88":[4,0],"91":[0,0],"95":[12,2],"97":[0,0]}).map(([n,[goals,assists]])=>[n,{goals,assists}]));
 const jdtFeaturedKeeper=16; // MFL Goalkeeper of the Year 2025/26: https://www.malaysianfootballleague.com/Content/Post/Watch/6120
 const jdtPlayerCountries={7:'IR',9:'BR',95:'BR',16:'MY'};
-const jdtPlayerPhoto=(p,cls)=>'<img class="'+cls+' player-photo tv-jdt-kit-photo" src="assets/players/jdt-home-jersey-silhouette.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">';
+const jdtKitAsset=p=>['GK','GOALKEEPER'].includes(String(p.position).toUpperCase())?'assets/players/jdt-goalkeeper-jersey-silhouette.svg':'assets/players/jdt-home-jersey-silhouette.svg';
+const jdtPlayerPhoto=(p,cls)=>'<img class="'+cls+' player-photo tv-jdt-kit-photo" src="'+jdtKitAsset(p)+'" alt="" aria-hidden="true" loading="lazy" decoding="async">';
 const jdtFeaturedPlayers=()=>[
  ...jdtFirstTeam.filter(p=>jdtSeasonStats[p.number]?.goals>0).map(p=>({...p,featuredGoals:jdtSeasonStats[p.number].goals})).sort((x,y)=>y.featuredGoals-x.featuredGoals||x.number-y.number).slice(0,3),
  ...jdtFirstTeam.filter(p=>p.number===jdtFeaturedKeeper).map(p=>({...p,featuredLabel:homeText('Best Goalkeeper · 2025/26','Penjaga Gol Terbaik · 2025/26')}))
