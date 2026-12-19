@@ -578,6 +578,15 @@ const jdtTvFixtures=[
 ];
 const jdtLeaguePastDetails={"1":["21:00","Stadium Sultan Ibrahim, Iskandar Puteri"],"2":["20:15","Stadium Sultan Ibrahim, Iskandar Puteri"],"3":["20:15","Stadium Sultan Ibrahim, Iskandar Puteri"],"4":["21:00","Stadium Sultan Ibrahim, Iskandar Puteri"],"5":["21:00","Stadium Sultan Mizan Zainal Abidin, Gong Badak"],"6":["20:15","Stadium Sultan Ibrahim, Iskandar Puteri"],"9":["20:15","Stadium Sultan Ibrahim, Iskandar Puteri"],"10":["17:00","Stadium Bandaraya, Pulau Pinang"]};
 const jdtFeaturedScorers=[['Jon Irazábal',17],['Marcos Guilherme',95],['Stoichkov',19],['Bérgson',9]];
+// Shopee Cup opponent crests matched against ASEAN United FC fixtures.
+const jdtShopeeCrests=Object.freeze({
+  "Lion City Sailors FC": "https://content.aseanutdfc.com/cdn-cgi/image/onerror=redirect,format=auto,metadata=none/prod/teams/59s69kmub8l3s8fvh8z0cflic-1780989228.png",
+  "Cong An Hanoi FC": "https://content.aseanutdfc.com/cdn-cgi/image/onerror=redirect,format=auto,metadata=none/prod/teams/9opgrlgkvrfhv5m4gbwfywj3b-1780989119.png",
+  "Svay Rieng FC": "https://content.aseanutdfc.com/cdn-cgi/image/onerror=redirect,format=auto,metadata=none/prod/teams/2yxsn8m4b5wx3mdq6f8hmvkyk-1780989218.png",
+  "Port FC": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250626-162005-d5a7bdee-f449-46c6-85c0-7dcdd7d22b51.jpg",
+  "Persib Bandung": "https://assets.ileague.id/uploads/images/club/lineup_PERSIB_BANDUNG_1786248601.png",
+  "Shan United FC": "https://r2.thesportsdb.com/images/media/team/badge/a09bqb1693031840.png"
+});
 function tvJdtClubView(){
  const showCompetition=jdtTvTab==='matches'||jdtTvTab==='goals';
  const matchesSelection=r=>!showCompetition||jdtTvCompetition==='all'||r.competition===jdtTvCompetition;
@@ -587,6 +596,8 @@ function tvJdtClubView(){
  const comp=r=>homeText(...jdtTvCompetitions[r.competition]);
  const crest=(name,cls)=>{
    const fallback='<span class="'+cls+' tv-jdt-initials" aria-hidden="true">'+esc(name.split(/\s+/).slice(0,2).map(t=>t[0]).join(''))+'</span>';
+   const shopeeCrest=jdtShopeeCrests[name];
+   if(shopeeCrest)return '<span class="club-logo '+cls+'"><img src="'+esc(shopeeCrest)+'" alt="Logo '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="club-logo-fallback" hidden>'+esc(name.split(/\s+/).slice(0,3).map(n=>n[0]).join(''))+'</span></span>';
    if(name==='UM-Damansara United')return '<span class="club-logo '+cls+'"><img src="https://the-afl.my/assets/crests/um-damansara.png" alt="Logo UM-Damansara United" title="UM-Damansara United · AFL" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="club-logo-fallback" hidden>UMD</span></span>';
    return clubLogoUrls[name]?clubLogo(name,cls):fallback;
  };
