@@ -13,19 +13,9 @@
     const mainBottom=list.closest('main')?.getBoundingClientRect().bottom ?? innerHeight;
     list.style.maxHeight=Math.max(60,Math.floor(Math.min(innerHeight,mainBottom)-bounds.top-22))+'px';
   };
-  const competitions=[['all','All','Semua'],['league','Super League','Liga Super'],['fa','FA Cup','Piala FA'],['malaysia','Piala Malaysia','Piala Malaysia']];
-  const competitionLogos={league:'liga-super',fa:'piala-fa',malaysia:'piala-malaysia'};
-  let pendingLeagueFocus='';
   function decorateFilters(){
     const filters=board.querySelector('.three-goal-filters');
-    const select=filters?.querySelector('#threeGoalLeague');
-    if(!select)return true;
-    if(!competitions.some(([key])=>key===select.value)){
-      select.value='league';
-      select.dispatchEvent(new Event('change',{bubbles:true}));
-      return false;
-    }
-    select.closest('label').hidden=true;
+    if(!filters)return true;
     const matchday=filters.querySelector('#threeGoalMatchday');
     if(matchday){
       matchday.closest('label').hidden=true;
@@ -35,44 +25,6 @@
     if(player){
       player.closest('label').hidden=true;
       if(player.value){player.value='';player.dispatchEvent(new Event('input',{bubbles:true}));}
-    }
-    const block=document.createElement('div');block.className='tv-goal-league-block';
-    const caption=document.createElement('span');caption.textContent=label('Competition','Pertandingan');
-    const group=document.createElement('div');group.className='tv-goal-league-tabs';group.setAttribute('role','group');
-    group.setAttribute('aria-label',caption.textContent);
-    group.addEventListener('keydown',e=>{
-      if(!['ArrowLeft','ArrowRight'].includes(e.key)||!e.target.matches('[data-tv-goal-league]'))return;
-      const next=e.key==='ArrowRight'?e.target.nextElementSibling:e.target.previousElementSibling;
-      if(!next)return;
-      e.preventDefault();e.stopPropagation();next.focus({preventScroll:true});
-    });
-    for(const [key,en,bm] of competitions){
-      const b=document.createElement('button');b.type='button';b.dataset.tvGoalLeague=key;
-      if(key==='all'){
-        b.setAttribute('aria-label',label('All competitions','Semua pertandingan'));
-        const ico=document.createElementNS('http://www.w3.org/2000/svg','svg');
-        ico.setAttribute('viewBox','0 0 24 24');ico.setAttribute('aria-hidden','true');ico.classList.add('tv-goal-time-icon');
-        ico.innerHTML='<path d="M8 4h8v6a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 1h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
-        b.append(ico);
-      }else{
-        const img=document.createElement('img');img.className='tv-goal-competition-logo';
-        img.src='assets/competition-svg/'+competitionLogos[key]+'.svg';img.alt='';
-        b.append(img);
-      }
-      const title=document.createElement('span');title.textContent=label(en,bm);b.append(title);
-      b.setAttribute('aria-pressed',String(select.value===key));
-      b.addEventListener('click',()=>{
-        if(select.value===key)return;
-        pendingLeagueFocus=key;
-        select.value=key;
-        select.dispatchEvent(new Event('change',{bubbles:true}));
-      });
-      group.append(b);
-    }
-    block.append(caption,group);filters.prepend(block);
-    if(pendingLeagueFocus){
-      group.querySelector('[data-tv-goal-league="'+pendingLeagueFocus+'"]')?.focus({preventScroll:true});
-      pendingLeagueFocus='';
     }
     return true;
   }

@@ -93,18 +93,24 @@
     const title=document.createElement('span');title.textContent=(option?.textContent||'All')+(summary?' ▾':'');control.append(title);
   }
   function mountMatchCompetition(){
-    const select=main()?.querySelector('.tv-jdt-controls--matches select[data-jdt-competition], select[data-tv-sabah-match-competition]');
+    const select=main()?.querySelector('.tv-jdt-controls--matches select[data-jdt-competition], select[data-tv-sabah-match-competition], select[data-tv-shared-competition]');
     if(!select||select.hidden)return;
     const wrap=document.createElement('span'),button=document.createElement('button'),list=document.createElement('span');
-    wrap.className='tv-match-comp-picker';button.type='button';button.dataset.tvMatchCompetition='';button.setAttribute('aria-expanded','false');
+    wrap.className='tv-match-comp-picker';button.type='button';if(select.dataset.tvSharedCompetition)button.dataset.tvFilterTrigger=select.dataset.tvSharedCompetition;else button.dataset.tvMatchCompetition='';button.setAttribute('aria-expanded','false');
     competitionItemArt(button,select.selectedOptions[0],true);button.setAttribute('aria-label',(select.parentElement?.firstChild?.textContent?.trim()||'Competition')+': '+button.textContent);
     list.className='tv-match-comp-options';list.hidden=true;
     const show=(open,focus=true)=>{list.hidden=!open;button.setAttribute('aria-expanded',String(open));if(focus)(open?list.querySelector('[aria-pressed="true"]'):button)?.focus({preventScroll:true});};
     for(const option of select.options){const item=document.createElement('button');item.type='button';competitionItemArt(item,option);item.setAttribute('aria-pressed',String(option.selected));item.onclick=()=>{show(false);if(select.value!==option.value){select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));}};list.append(item);}
     button.onclick=()=>show(list.hidden);
+    wrap.addEventListener('focusout',e=>{if(!list.hidden&&e.relatedTarget&&!wrap.contains(e.relatedTarget))show(false,false);});
+    if(select.dataset.tvSharedCompetition==='standing')button.addEventListener('keydown',e=>{
+      if(!list.hidden||!['ArrowDown','ArrowUp'].includes(e.key))return;
+      const scroll=main();
+      if(scroll?.scrollHeight>scroll.clientHeight+2){scroll.scrollBy({top:(e.key==='ArrowDown'?1:-1)*Math.max(42,Math.round(scroll.clientHeight*.14)),behavior:'auto'});e.preventDefault();e.stopPropagation();}
+    });
     list.addEventListener('keydown',e=>{
       const all=[...list.querySelectorAll('button')],i=all.indexOf(document.activeElement);
-      if(e.key==='Escape'||e.key==='BrowserBack'||e.key==='GoBack'){show(false);e.preventDefault();e.stopPropagation();return;}
+      if(e.key==='Escape'||e.key==='BrowserBack'||e.key==='GoBack'||e.key==='ArrowLeft'){show(false);e.preventDefault();e.stopPropagation();return;}
       if(!['ArrowUp','ArrowDown'].includes(e.key))return;
       all[Math.min(all.length-1,Math.max(0,i+(e.key==='ArrowDown'?1:-1)))]?.focus({preventScroll:true});
       e.preventDefault();e.stopPropagation();
