@@ -131,3 +131,33 @@
 @media (max-width:680px){
  .tv-mode .portal-page--tree-goals .stats-goal-row{--goal-minute-col:52px;--goal-column-gap:8px;--goal-left-pad:0px}
 }
+
+/* One visual time rail feeds goal cards, not an opponent table column. */
+.tv-mode .portal-page--tree-goals .stats-goal-list{--goal-row-gap:clamp(6px,1vh,12px);gap:var(--goal-row-gap);padding-block:3px}
+.tv-mode .portal-page--tree-goals .stats-goal-row{
+ --goal-node:calc(var(--goal-left-pad) + var(--goal-minute-col) / 2);
+ grid-template-columns:var(--goal-minute-col) var(--goal-portrait) minmax(0,1fr);
+ grid-template-rows:minmax(0,1fr) minmax(0,1fr);
+ row-gap:3px;
+}
+.tv-mode .portal-page--tree-goals .stats-goal-row::after{
+ content:"";position:absolute;z-index:-2;pointer-events:none;
+ top:calc(0px - var(--goal-row-gap) / 2 - 1px);bottom:calc(0px - var(--goal-row-gap) / 2 - 1px);
+ left:var(--goal-node);right:0;
+ background:linear-gradient(#6f91bf,#6f91bf) left/2px 100% no-repeat,
+ linear-gradient(#6f91bf,#6f91bf) left center/calc(var(--goal-minute-col) / 2 + var(--goal-column-gap)) 2px no-repeat;
+}
+.tv-mode .portal-page--tree-goals .stats-goal-row .stats-goal-minute,
+.tv-mode .portal-page--tree-goals .stats-goal-row .stats-goal-photo-wrap{grid-row:1 / 3}
+.tv-mode .portal-page--tree-goals .stats-goal-row .stats-goal-scorer{grid-column:3;grid-row:1;align-self:end}
+.tv-mode .portal-page--tree-goals .stats-goal-row .stats-goal-scorer small{display:inline-block;margin:0 0 0 .8em;font-size:clamp(10px,1.45vh,17px)}
+.tv-mode .portal-page--tree-goals .stats-goal-row .stats-goal-opponent{
+ grid-column:3;grid-row:2;align-self:start;border:0;padding:0;gap:.4em;
+ font-size:clamp(11px,1.85vh,22px);color:#dbe7f8
+}
+.tv-mode .portal-page--tree-goals .stats-goal-opponent .stats-goal-crest{width:clamp(17px,3vh,34px);height:clamp(17px,3vh,34px)}
+.tv-mode .portal-page--tree-goals .stats-goal-opponent>span{
+ display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.65em;row-gap:1px
+}
+.tv-mode .portal-page--tree-goals .stats-goal-opponent small{display:inline;margin:0;font-size:clamp(9px,1.5vh,17px)}
+@media(max-height:430px){.tv-mode .portal-page--tree-goals .stats-goal-row{grid-template-rows:auto auto}}
