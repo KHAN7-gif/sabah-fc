@@ -870,3 +870,5 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 
 .tv-mode .tv-sabah-matches-brand{display:flex;align-items:center;gap:1rem;margin:.65rem 0 1rem}
 .tv-mode .tv-sabah-matches-brand h1{margin:0}
+
+.tv-mode .tv-tile-competition--shopee > span{color:#ff9a4a}
