@@ -88,7 +88,7 @@
     league:'assets/competition-svg/liga-super.svg',
     fa:'assets/competition-svg/piala-fa.svg',
     malaysia:'assets/competition-svg/piala-malaysia.svg',
-    acle:'assets/competition-svg/afc-champions-league-elite.webp',
+    acle:'assets/competition-svg/afc-elite-trophy.svg',
     shopee:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Shopee_Cup_logo.svg/250px-Shopee_Cup_logo.svg.png'
   };
   function competitionItemArt(control,option,summary=false){
