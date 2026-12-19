@@ -81,8 +81,9 @@ const threeGoalView = () => {
   }
 
   goals.sort((a, b) => a.minute - b.minute || a.added - b.added);
-  const rows = goals.map(({minute, added, date, player, photo, searchText, matchday, half, opponent, competition}) => `
-    <li class="stats-goal-row" data-goal-search="${esc(searchText)}" data-goal-matchday="${esc(matchday)}" data-goal-half="${half}">
+  const tvGroupedMinutes=document.documentElement.classList.contains("tv-mode");
+  const rows = goals.map(({minute, added, date, player, photo, searchText, matchday, half, opponent, competition}, index) => `
+    <li class="stats-goal-row${tvGroupedMinutes&&index>0&&goals[index-1].minute===minute&&goals[index-1].added===added?" stats-goal-row--same-minute":""}" data-goal-search="${esc(searchText)}" data-goal-matchday="${esc(matchday)}" data-goal-half="${half}">
       <span class="stats-goal-minute">${minute}${added ? '+' + added : ''}′</span>
       <span class="stats-goal-photo-wrap">${photo || ''}</span>
       <strong class="stats-goal-scorer">${esc(player || 'Penjaring belum direkodkan')}<small>Matchday ${esc(matchday||'—')}</small></strong>
