@@ -190,15 +190,16 @@
  .tv-mode .portal-page--tree-goals .stats-goal-row{--goal-crest-size:clamp(34px,7vh,55px)}
 }
 
-/* Opponent identity is one centered stack on the right. */
+/* Opponent metadata sits beside the centered right-hand crest. */
 .tv-mode .portal-page--tree-goals .stats-goal-row{
- grid-template-columns:var(--goal-minute-col) var(--goal-portrait) minmax(0,1fr) clamp(118px,17vw,260px);
+ grid-template-columns:var(--goal-minute-col) var(--goal-portrait) minmax(0,1fr) clamp(155px,23vw,350px);
  grid-template-rows:auto;
 }
 .tv-mode .portal-page--tree-goals .stats-goal-row :is(.stats-goal-minute,.stats-goal-photo-wrap,.stats-goal-scorer,.stats-goal-opponent){grid-row:1;align-self:center}
 .tv-mode .portal-page--tree-goals .stats-goal-row .stats-goal-scorer{font-size:clamp(17px,3.75vh,42px)}
 .tv-mode .portal-page--tree-goals .stats-goal-row .stats-goal-opponent{
- grid-column:4;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.2em;padding:3px 0;
+ grid-column:4;display:flex;flex-direction:row;justify-content:flex-end;align-items:center;text-align:right;gap:clamp(7px,1vw,16px);padding:3px 0;
 }
 .tv-mode .portal-page--tree-goals .stats-goal-opponent>span:not(.stats-goal-crest){display:block;font-weight:750}
+.tv-mode .portal-page--tree-goals .stats-goal-row .stats-goal-opponent .stats-goal-crest{order:1;flex:none}
 .tv-mode .portal-page--tree-goals .stats-goal-opponent small{display:block;margin-top:.15em}
