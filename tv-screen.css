@@ -822,3 +822,14 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 .tv-jdt-crest{width:2em;height:2em;flex:none}
 .tv-jdt-goals li b{min-width:3em;color:#d6eaff}
 .tv-jdt-goals li.tv-jdt-marker{color:#c1d7f0;background:#102541}
+
+.tv-jdt-profile .tv-jdt-shelf{margin-top:1rem}
+.tv-jdt-profile .tv-jdt-shelf h2{font-size:clamp(18px,3vh,34px)}
+.tv-jdt-profile .tv-feature-carousel{margin-top:1rem}
+.tv-jdt-hero{background:linear-gradient(105deg,#0f2144 10%,#182c58 62%,#5a203d);display:flex;gap:1rem;align-items:center;justify-content:space-between}
+.tv-jdt-hero[hidden]{display:none!important}
+.tv-jdt-hero-crests{display:flex;align-items:center;gap:clamp(.4rem,2vw,1.5rem)}
+.tv-jdt-initials{display:inline-grid;place-items:center;border-radius:.5em;background:#284a77;color:#eaf2ff;font-size:.75em}
+.tv-jdt-player-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;list-style:none;padding:0}
+.tv-jdt-player-strip li{background:#142c52;border:1px solid #36557e;border-radius:.7rem;padding:.7rem;min-width:0;display:grid;gap:.25rem}
+.tv-jdt-player-strip li span{font-size:clamp(20px,4.4vh,50px);color:#a8cdff}
