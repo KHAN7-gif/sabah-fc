@@ -69,6 +69,7 @@
       const title=document.createElement('span');title.textContent=label(en,bm);b.append(title);
       b.setAttribute('aria-pressed',String(select.value===key));
       b.addEventListener('click',()=>{
+        if(key==='all')group.querySelector('button[data-goal-half][aria-pressed="true"]')?.click();
         if(select.value===key)return;
         pendingLeagueFocus=key;
         select.value=key;
