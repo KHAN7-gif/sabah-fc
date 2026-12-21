@@ -884,3 +884,33 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 
 .tv-mode .tv-jdt-kit-photo{display:block;object-fit:contain!important;object-position:center bottom!important}
 .tv-mode .tv-jdt-roster .tv-position-strip>.tv-player-tile[aria-disabled=true]{cursor:default}
+
+/* Keep the JDT browser view centered without changing the Sabah FC layouts. */
+.tv-mode #app>main:has(>.portal-page--club-jdt),
+.tv-mode.tv-float-ready #app>main:has(>.portal-page--club-jdt){
+ padding-inline:clamp(12px,3.2vw,60px)!important;
+}
+.tv-mode .portal-page--club-jdt{
+ width:100%;max-width:1760px;min-width:0;margin-inline:auto;box-sizing:border-box;
+}
+.tv-mode .portal-page--club-jdt>:is(.tv-jdt-profile,.tv-featured-heading,.tv-jdt-roster,.tv-jdt-player-detail,.tv-position-pages){
+ width:100%;min-width:0;max-width:none;box-sizing:border-box;margin-inline:auto;
+}
+.tv-mode .portal-page--club-jdt>.tv-jdt-profile{padding-inline:0}
+.tv-mode .portal-page--club-jdt :is(.tv-collection-shelf,.tv-featured-player-grid,.tv-matches-grid .tv-match-shelf){
+ align-items:stretch;grid-auto-rows:1fr;
+}
+.tv-mode .portal-page--club-jdt .tv-matches-grid .tv-match-shelf>.tv-match-tile{min-width:0;max-width:none}
+@media(max-width:960px){
+ .tv-mode .portal-page--club-jdt :is(.tv-jdt-profile .tv-collection-shelf,.tv-matches-grid .tv-match-shelf,.tv-featured-player-grid){
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+}
+@media(max-width:540px){
+ .tv-mode .portal-page--club-jdt .tv-matches-grid .tv-match-shelf{grid-template-columns:minmax(0,1fr)}
+ .tv-mode .portal-page--club-jdt .tv-jdt-profile .tv-collection-shelf>.tv-collection-tile{height:auto;min-height:120px;padding:10px}
+ .tv-mode .portal-page--club-jdt .tv-featured-player-grid .tv-featured-jersey{font-size:clamp(18px,5vw,26px)}
+ .tv-mode .portal-page--club-jdt .tv-jdt-player-detail{display:grid;grid-template-columns:minmax(0,1fr);height:auto;min-height:0;overflow:visible}
+ .tv-mode .portal-page--club-jdt .tv-jdt-player-detail>.tv-profile-portrait{height:clamp(180px,55vw,290px);min-height:0}
+ .tv-mode .portal-page--club-jdt .tv-jdt-player-detail>.tv-profile-summary{min-width:0;overflow:visible}
+}
