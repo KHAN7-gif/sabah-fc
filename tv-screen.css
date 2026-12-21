@@ -917,8 +917,11 @@ html.tv-mode{--tv-rail:clamp(174px,18vw,278px);--tv-edge:clamp(12px,2vw,40px);--
 
 /* JDT TV: reserve one third of each shelf for a card on wide and landscape screens. */
 @media (min-width:961px), (min-width:640px) and (orientation:landscape){
- .tv-mode .portal-page--club-jdt .tv-jdt-profile :is(.tv-collection-shelf,.tv-featured-player-grid,.tv-matches-grid .tv-match-shelf){
+ .tv-mode .portal-page--club-jdt .tv-jdt-profile :is(.tv-collection-shelf,.tv-matches-grid .tv-match-shelf){
   grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+ .tv-mode .portal-page--club-jdt .tv-jdt-profile .tv-featured-player-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
  }
  .tv-mode .portal-page--club-jdt .tv-jdt-profile .tv-hub:not(.tv-matches-grid) .tv-match-shelf{
   display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * clamp(8px,1.15vw,23px)) / 3);align-items:stretch;
