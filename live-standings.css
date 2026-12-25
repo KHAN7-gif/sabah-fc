@@ -1,16 +1,16 @@
-/* Live Standings is optional; the existing MFL table is unchanged. */
-#app .standing-head>.live-standing-launch{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-height:36px;padding:.38em .65em;border-radius:8px;border:1px solid #45c79599;background:#103d45;color:#e0fff2;font-weight:750;font-size:clamp(11px,2.8vw,15px);line-height:1.15;white-space:nowrap;cursor:pointer}
-.live-standing-dot{width:7px;height:7px;border-radius:50%;background:#6ee7b7;box-shadow:0 0 8px #6ee7b76b;flex:none}
-#app .standing-head>.live-standing-launch:hover{background:#175356}
-#app .live-standing-launch:focus-visible,.live-standing-back:focus-visible{outline:2px solid #facc15;outline-offset:2px}
-.live-standing-dialog{box-sizing:border-box;width:min(760px,calc(100vw - 18px));max-width:calc(100vw - 18px);max-height:calc(100dvh - 24px);padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #537aa6;border-radius:14px;background:#10243e;color:#eaf3ff;box-shadow:0 18px 70px #050814b0}
-.live-standing-dialog::backdrop{background:#050b18cb}
-.live-standing-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px;background:#10243e;border-bottom:1px solid #426184}
-.live-standing-header h2{margin:0;color:#fff;font-size:clamp(17px,4vw,23px);line-height:1.1}
-.live-standing-header small{font-size:10px;color:#9db9d4;font-weight:750;letter-spacing:.035em}
-.live-standing-back{background:#233f61;color:#f2f7ff;min-height:40px;border:1px solid #7a9bbe;padding:7px 11px;border-radius:7px;font-weight:700;cursor:pointer}
-.live-standing-body{padding:8px}
-.live-standing-note{font-size:12px;line-height:1.4;color:#b4c9df;margin:0 4px 8px}
+/* Single provider-hosted table with an official MFL reference link. */
+#app .live-standing-panel{width:100%;min-width:0;box-sizing:border-box;padding:clamp(8px,1.5vw,18px);margin:0 auto;border-radius:14px}
+.live-standing-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.live-standing-title{display:flex;align-items:center;gap:7px;min-width:0}
+.live-standing-title h2{margin:0;font-size:clamp(15px,3.5vw,23px);line-height:1.1;color:#eff8ff}
+.live-standing-dot{width:8px;height:8px;border-radius:50%;background:#6ee7b7;box-shadow:0 0 8px #6ee7b76b;flex:none}
+#app .live-standing-official{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:.32em .62em;border:1px solid #7199c2;border-radius:7px;background:#1d3b62;color:#edf6ff;text-decoration:none;white-space:nowrap;font-size:clamp(11px,2.8vw,15px);font-weight:700}
+#app .live-standing-official:focus-visible{outline:2px solid #facc15;outline-offset:2px}
 .live-standing-frame{width:100%;height:640px;display:block;border:0;background:#101827;border-radius:8px}
-@media(max-width:480px){#app .standing-head{flex-wrap:wrap;gap:6px}#app .standing-head>.live-standing-launch{min-height:38px} .live-standing-header{padding:9px;gap:7px}.live-standing-back{font-size:11px;min-height:36px}}
-.tv-mode #app .standing-head>.live-standing-launch{min-height:clamp(28px,3.7vh,44px);font-size:clamp(11px,1.6vh,17px);padding:.24em .55em}
+.live-standing-note{font-size:11px;line-height:1.25;color:#b4c9df;margin:6px 2px 0}
+.tv-mode #app .live-standing-panel{padding:6px clamp(6px,1vw,14px)}
+.tv-mode .live-standing-head{margin-bottom:4px}
+.tv-mode .live-standing-title h2{font-size:clamp(13px,2.15vh,24px)}
+.tv-mode #app .live-standing-official{min-height:clamp(26px,3.8vh,44px);font-size:clamp(11px,1.48vh,17px)}
+.tv-mode .live-standing-note{font-size:clamp(9px,1.36vh,14px)}
+@media(max-width:480px){#app .live-standing-panel{padding:9px}.live-standing-title h2{font-size:16px}.live-standing-frame{height:520px}}
